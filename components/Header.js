@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import { services } from "@/lib/site";
 
 const links = [
   ["About", "/about"],
-  ["Services", "/services"],
+  ["Blog", "/blog"],
   ["For Referrers", "/refer-a-client"],
   ["FAQs", "/faq"],
   ["Contact", "/contact"],
@@ -24,13 +25,27 @@ export default function Header() {
             <Image src="/images/stone-oak-logo.png" alt="Stone Oak Health and Wellness" width={476} height={150} priority />
           </Link>
           <nav className="desktop-nav" aria-label="Primary navigation">
-            {links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
+            <Link href="/about">About</Link>
+            <details className="nav-dropdown">
+              <summary>Services</summary>
+              <div className="nav-dropdown-panel">
+                <Link className="nav-dropdown-all" href="/services">View All Services</Link>
+                {services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.title}</Link>)}
+              </div>
+            </details>
+            {links.slice(1).map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
           </nav>
           <Link className="button button-small desktop-cta" href="/start">Start Intake</Link>
           <details className="mobile-menu">
             <summary aria-label="Open navigation">Menu</summary>
             <nav aria-label="Mobile navigation">
-              {links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
+              <Link href="/about">About</Link>
+              <details className="mobile-services-menu">
+                <summary>Services</summary>
+                <Link href="/services">View All Services</Link>
+                {services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.title}</Link>)}
+              </details>
+              {links.slice(1).map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
               <Link href="/start">Start Intake</Link>
             </nav>
           </details>

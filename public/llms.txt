@@ -6,6 +6,7 @@
 - [Home](https://stoneoakbh.com/)
 - [About](https://stoneoakbh.com/about)
 - [Services](https://stoneoakbh.com/services)
+- [Behavioral health blog](https://stoneoakbh.com/blog)
 - [Secure intake paths](https://stoneoakbh.com/start)
 - [Frequently asked questions](https://stoneoakbh.com/faq)
 - [Contact](https://stoneoakbh.com/contact)
@@ -14,6 +15,9 @@
 
 ## Insurance
 Stone Oak accepts Aetna, Cigna, Blue Cross Blue Shield, and Medicaid, subject to benefit verification, network status, authorization, eligibility, clinical fit, and service availability.
+
+## Service area
+Stone Oak provides local behavioral health services in Greater Houston and nearby Gulf Coast communities, with telehealth options across Texas when appropriate for the client and requested service.
 
 ## Important safety information
 Stone Oak Behavioral Health is not an emergency department. For immediate danger, call 911. In the United States, call or text 988 for the Suicide & Crisis Lifeline.

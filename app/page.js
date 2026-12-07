@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import CTA from "@/components/CTA";
+import OwnerProfiles from "@/components/OwnerProfiles";
 import { faqs, insurances, services } from "@/lib/site";
+import { posts } from "@/lib/blog";
 
 export default function Home() {
   const featuredServices = [
@@ -17,10 +19,10 @@ export default function Home() {
         <div className="editorial-hero-overlay" />
         <div className="shell editorial-hero-inner">
           <div className="editorial-hero-copy">
-            <p className="eyebrow">Houston &amp; the Texas Gulf Coast</p>
+            <p className="eyebrow">Houston Care &amp; Texas Telehealth</p>
             <span className="eyebrow-rule" aria-hidden="true" />
             <h1>Behavioral Health Care Built Around Real Life</h1>
-            <p className="lede">Compassionate, structured support for individuals and families—in homes, schools, and communities.</p>
+            <p className="lede">Compassionate behavioral health support for individuals and families—locally in Greater Houston and through telehealth across Texas.</p>
             <div className="button-row">
               <Link className="button button-square" href="/start">Start Secure Intake</Link>
               <Link className="button button-square button-ghost-light" href="/contact">Contact Our Team</Link>
@@ -84,6 +86,8 @@ export default function Home() {
         </div>
       </section>
 
+      <OwnerProfiles compact />
+
       <section className="section home-insurance">
         <div className="shell">
           <div className="section-heading centered editorial-heading">
@@ -115,6 +119,14 @@ export default function Home() {
           <div><p className="eyebrow">Common Questions</p><h2>Clarity Before Care Begins</h2><p>Starting behavioral-health services can feel like a lot. These answers cover the most common first steps.</p><Link className="text-link" href="/faq">Read All FAQs →</Link></div>
           <div className="accordion-list">
             {faqs.slice(0, 4).map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
+          </div>
+        </div>
+      </section>
+      <section className="section">
+        <div className="shell">
+          <div className="section-heading split-heading"><div><p className="eyebrow">Helpful Resources</p><h2>Guidance for the Next Step</h2></div><Link className="text-link" href="/blog">View the Behavioral Health Blog</Link></div>
+          <div className="blog-grid home-blog-grid">
+            {posts.slice(0, 2).map((post) => <article className="blog-card" key={post.slug}><p className="eyebrow small">{post.category}</p><h2><Link href={`/blog/${post.slug}`}>{post.title}</Link></h2><p>{post.description}</p><Link className="text-link" href={`/blog/${post.slug}`}>Read Article</Link></article>)}
           </div>
         </div>
       </section>

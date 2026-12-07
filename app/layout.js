@@ -6,14 +6,14 @@ import { site } from "@/lib/site";
 export const metadata = {
   metadataBase: new URL(site.url),
   title: { default: "Behavioral Health Services in Houston | Stone Oak", template: "%s | Stone Oak Behavioral Health" },
-  description: "In-home, school, and community behavioral health services for individuals and families across Houston and the Texas Gulf Coast.",
+  description: "Local behavioral health services in Houston and telehealth support across Texas for individuals and families.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: site.name,
     title: "Behavioral Health Services in Houston | Stone Oak",
-    description: "Compassionate, structured behavioral health support for individuals and families across the Texas Gulf Coast.",
+    description: "Local behavioral health services in Houston and secure telehealth support for individuals and families across Texas.",
     url: site.url,
     images: [{ url: "/images/hero-counseling.jpg", width: 1800, height: 1200, alt: "A Black client meeting with a behavioral health professional" }],
   },
@@ -30,7 +30,7 @@ const organizationSchema = {
   logo: `${site.url}/images/stone-oak-logo.png`,
   email: site.email,
   telephone: "+1-281-896-3537",
-  areaServed: ["Houston", "Galveston", "Texas Gulf Coast"],
+  areaServed: ["Houston", "Galveston", "Texas Gulf Coast", "Texas"],
   address: { "@type": "PostalAddress", addressLocality: "Houston", addressRegion: "TX", addressCountry: "US" },
   openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "17:00" }],
 };

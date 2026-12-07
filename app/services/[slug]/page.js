@@ -17,7 +17,7 @@ export default async function ServiceDetail({ params }) {
   const { slug } = await params;
   const service = services.find(item => item.slug === slug);
   if (!service) notFound();
-  const schema = { "@context": "https://schema.org", "@type": "Service", name: service.title, description: service.short, provider: { "@id": `${site.url}/#organization` }, areaServed: ["Houston", "Galveston", "Texas Gulf Coast"], url: `${site.url}/services/${service.slug}` };
+  const schema = { "@context": "https://schema.org", "@type": "Service", name: service.title, description: service.short, provider: { "@id": `${site.url}/#organization` }, areaServed: ["Houston", "Galveston", "Texas Gulf Coast", "Texas"], availableChannel: { "@type": "ServiceChannel", serviceUrl: `${site.url}/start/service/${service.slug}` }, url: `${site.url}/services/${service.slug}` };
   return (
     <>
       <PageHero eyebrow={service.eyebrow} title={service.title} intro={service.intro} />
