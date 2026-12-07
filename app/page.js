@@ -4,26 +4,27 @@ import CTA from "@/components/CTA";
 import { faqs, services, site } from "@/lib/site";
 
 export default function Home() {
+  const featuredServices = [
+    { ...services[0], image: "/images/therapist-child.jpg", alt: "A behavioral health professional supporting a child" },
+    { ...services[3], image: "/images/family-support.jpg", alt: "A family spending time together outdoors" },
+    { ...services[2], image: "/images/care-session.jpg", alt: "A supportive behavioral health care session" },
+  ];
+
   return (
     <>
-      <section className="hero">
-        <div className="shell hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow">Rooted in purpose. Growing in strength.</p>
-            <h1>Behavioral health support that meets families where they are.</h1>
-            <p className="lede">Stone Oak provides structured, compassionate services in homes, schools, and communities across Houston and the Texas Gulf Coast.</p>
+      <section className="editorial-hero">
+        <Image className="editorial-hero-image" src="/images/hero-family.jpg" alt="" fill priority sizes="100vw" />
+        <div className="editorial-hero-overlay" />
+        <div className="shell editorial-hero-inner">
+          <div className="editorial-hero-copy">
+            <p className="eyebrow">Houston &amp; the Texas Gulf Coast</p>
+            <span className="eyebrow-rule" aria-hidden="true" />
+            <h1>Behavioral health care built around real life.</h1>
+            <p className="lede">Compassionate, structured support for individuals and families—in homes, schools, and communities.</p>
             <div className="button-row">
-              <a className="button" href={site.intakeUrl} target="_blank" rel="noreferrer">Start secure intake</a>
-              <Link className="button button-ghost" href="/services">Explore services</Link>
+              <a className="button button-square" href={site.intakeUrl} target="_blank" rel="noreferrer">Start secure intake</a>
+              <Link className="button button-square button-ghost-light" href="/contact">Contact our team</Link>
             </div>
-            <ul className="trust-list" aria-label="Care highlights">
-              <li>Family-centered</li><li>Community-based</li><li>Medicaid support</li>
-            </ul>
-          </div>
-          <div className="hero-visual">
-            <div className="hero-shape" aria-hidden="true" />
-            <Image src="/images/hero-family.jpg" alt="A Houston family sharing a joyful community moment" width={600} height={500} priority sizes="(max-width: 860px) 100vw, 48vw" />
-            <div className="hero-card"><strong>Care with a clear next step</strong><span>Assessment • Planning • Ongoing support</span></div>
           </div>
         </div>
       </section>
@@ -36,43 +37,50 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section services-editorial">
         <div className="shell">
-          <div className="section-heading split-heading">
-            <div><p className="eyebrow">Our services</p><h2>Support for every stage</h2></div>
-            <Link className="text-link" href="/services">View all services →</Link>
+          <div className="section-heading centered editorial-heading">
+            <p className="eyebrow">What we offer</p>
+            <span className="eyebrow-rule centered-rule" aria-hidden="true" />
+            <h2>Support for every stage</h2>
+            <p>Care begins with understanding what is happening now—and building a practical path forward together.</p>
           </div>
-          <div className="service-grid">
-            {services.map((service, index) => (
-              <article className="service-card" key={service.slug}>
-                <span className="card-number">{String(index + 1).padStart(2, "0")}</span>
-                <p className="eyebrow small">{service.eyebrow}</p>
-                <h3><Link href={`/services/${service.slug}`}>{service.title}</Link></h3>
-                <p>{service.short}</p>
-                <Link className="card-link" href={`/services/${service.slug}`} aria-label={`Learn about ${service.title}`}>Learn more →</Link>
+          <div className="editorial-service-grid">
+            {featuredServices.map((service) => (
+              <article className="editorial-service-card" key={service.slug}>
+                <Link className="editorial-service-image" href={`/services/${service.slug}`} aria-label={`Learn about ${service.title}`}>
+                  <Image src={service.image} alt={service.alt} width={720} height={470} sizes="(max-width: 760px) 100vw, 33vw" />
+                </Link>
+                <div className="editorial-service-copy">
+                  <p className="eyebrow small">{service.eyebrow}</p>
+                  <h3><Link href={`/services/${service.slug}`}>{service.title}</Link></h3>
+                  <p>{service.short}</p>
+                  <Link className="card-link-inline" href={`/services/${service.slug}`}>Learn more →</Link>
+                </div>
               </article>
             ))}
           </div>
+          <div className="centered service-action"><Link className="button button-square button-outline" href="/services">View all services</Link></div>
         </div>
       </section>
 
-      <section className="section soft-section">
-        <div className="shell image-copy-grid">
-          <div className="image-stack">
-            <Image src="/images/about-care.jpg" alt="A young oak tree held carefully in two hands" width={1024} height={1200} sizes="(max-width: 860px) 100vw, 44vw" />
-            <div className="image-note"><strong>Purpose-driven care</strong><span>Built around strengths, goals, and family life.</span></div>
-          </div>
-          <div>
+      <section className="approach-split">
+        <div className="approach-copy">
+          <div className="approach-copy-inner">
             <p className="eyebrow">Why Stone Oak</p>
-            <h2>Care that builds more than short-term relief.</h2>
+            <span className="eyebrow-rule" aria-hidden="true" />
+            <h2>Care with strong roots and a clear direction.</h2>
             <p className="lede-small">Like an oak, lasting stability grows through strong roots: trustworthy relationships, practical skills, consistent support, and a plan families understand.</p>
-            <div className="feature-list">
-              <div><span>01</span><h3>Clinically guided</h3><p>Services are shaped by qualified professionals and an individualized plan.</p></div>
-              <div><span>02</span><h3>Connected to real life</h3><p>We work across the settings where daily challenges and progress happen.</p></div>
-              <div><span>03</span><h3>Clear and collaborative</h3><p>Families stay informed, involved, and connected to the next step.</p></div>
+            <div className="approach-points">
+              <p><strong>Clinically guided</strong><span>Services follow an individualized plan shaped by qualified professionals.</span></p>
+              <p><strong>Connected to real life</strong><span>Support happens across the settings where challenges and progress occur.</span></p>
+              <p><strong>Clear and collaborative</strong><span>Families stay informed, involved, and connected to the next step.</span></p>
             </div>
-            <Link className="button button-ghost dark" href="/about">Our story and approach</Link>
+            <Link className="button button-square button-outline" href="/about">Our approach</Link>
           </div>
+        </div>
+        <div className="approach-image">
+          <Image src="/images/about-care.jpg" alt="A young oak tree held carefully in two hands" fill sizes="(max-width: 760px) 100vw, 50vw" />
         </div>
       </section>
 
