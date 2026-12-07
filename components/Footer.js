@@ -7,36 +7,44 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="shell footer-grid">
         <div>
-          <Image className="footer-logo" src="/images/stone-oak-logo.png" alt="Stone Oak Health and Wellness" width={476} height={150} />
-          <p>Purpose-driven behavioral health support for individuals and families across the Texas Gulf Coast.</p>
-          <p className="footer-note">Stone Oak is not an emergency department. For immediate danger, call 911. Call or text 988 for crisis support.</p>
-        </div>
-        <div>
-          <h2>Explore</h2>
-          <Link href="/about">About Us</Link>
-          <Link href="/services">Services</Link>
-          <Link href="/blog">Blog</Link>
-          <Link href="/refer-a-client">Refer a Client</Link>
-          <Link href="/faq">FAQs</Link>
+          <Image className="footer-logo" src="/images/stone-oak-logo.png" alt="Stone Oak Behavioral Health" width={476} height={150} />
+          <p>{site.tagline} In-home, in-school, and community behavioral health services for children and families in Houston, Galveston, and the Texas Gulf Coast.</p>
+          <p className="footer-note">Stone Oak is not an emergency service. For immediate danger, call 911. For a mental health crisis, call or text 988.</p>
         </div>
         <div>
           <h2>Services</h2>
-          {services.slice(0, 4).map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.title}</Link>)}
+          {services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.title}</Link>)}
         </div>
         <div>
-          <h2>Connect</h2>
+          <h2>Get Started</h2>
           <Link href="/start">Start Secure Intake</Link>
-          <a href={site.phoneHref}>{site.phone}</a>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-          <span>Houston, Texas</span>
-          <span>Monday–Friday, 9 AM–5 PM</span>
+          <Link href="/insurance">Verify Insurance</Link>
+          <Link href="/find-care">Find the Right Support</Link>
+          <Link href="/refer-a-client">Refer a Client</Link>
+          <Link href="/faq">FAQs</Link>
+          <Link href="/blog">Resources</Link>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <address className="footer-nap">
+            <strong>{site.name}</strong>
+            <span>{site.city}, Texas</span>
+            <a href={site.phoneHref} data-track="click-to-call">{site.phone}</a>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <span>{site.hours}</span>
+          </address>
+          <Link href="/service-area">Service Area</Link>
+          <Link href="/about">About Us</Link>
+          <Link href="/contact">Contact Us</Link>
         </div>
       </div>
       <div className="shell footer-bottom">
-        <span>© {new Date().getFullYear()} Stone Oak Behavioral Health</span>
+        <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
         <div>
+          <Link href="/privacy">Privacy Policy</Link>
+          <Link href="/terms">Terms &amp; Conditions</Link>
+          <Link href="/disclaimer">Disclaimer</Link>
           <Link href="/image-credits">Image Credits</Link>
-          <Link href="/privacy">Privacy</Link>
         </div>
       </div>
     </footer>

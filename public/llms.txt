@@ -1,23 +1,39 @@
 # Stone Oak Behavioral Health
 
-> Stone Oak Behavioral Health provides structured, community-based behavioral health services for individuals and families across Houston, Galveston, and nearby Texas Gulf Coast communities.
+> Stone Oak Behavioral Health is a Houston, Texas behavioral health provider offering in-home, in-school, community, and telehealth services for children, adolescents, adults, and families (ages 4 to 74) in Houston, Galveston, and surrounding Texas Gulf Coast communities. Tagline: "Rooted in purpose. Grown into strength."
 
-## Primary pages
-- [Home](https://stoneoakbh.com/)
-- [About](https://stoneoakbh.com/about)
-- [Services](https://stoneoakbh.com/services)
-- [Behavioral health blog](https://stoneoakbh.com/blog)
-- [Secure intake paths](https://stoneoakbh.com/start)
-- [Frequently asked questions](https://stoneoakbh.com/faq)
+## Key facts
+- Phone: 281-896-3537
+- Email: info@stoneoakbh.com
+- Location: Houston, Texas
+- Hours: Monday–Friday, 9 AM–5 PM
+- Ages served: 4 to 74
+- Service settings: home, school, community, telehealth (when appropriate)
+- Service area: Houston, Galveston, Harris County, Galveston County, Texas Gulf Coast; telehealth across Texas when appropriate
+- Insurance: Texas Medicaid, Texas Children's Health Plan, and other plans (Aetna, Cigna, Blue Cross Blue Shield), subject to verification, network status, authorization, and eligibility
+- Owners: Darius Batton (Owner & Professional Mentor, former QMHP) and Tamar Batton (Owner, Registered Nurse & Psychiatric Nurse Practitioner)
+- Clinical model: services guided by licensed clinicians, overseen by medical providers, and provided by qualified mental health professionals; HIPAA-compliant practices
+
+## Services
+- [Behavioral Health Assessments](https://stoneoakbh.com/services/behavioral-health-assessments): intake, strengths and needs review, individualized care planning, ongoing monitoring
+- [Skills Training & Development](https://stoneoakbh.com/services/skills-training): emotional regulation, communication, daily living and social skills
+- [Targeted Case Management](https://stoneoakbh.com/services/targeted-case-management): care coordination, referral and linkage, resource navigation, Medicaid onboarding support
+- [Individual & Family Counseling](https://stoneoakbh.com/services/counseling-services)
+- [Psychosocial Rehabilitation](https://stoneoakbh.com/services/psychosocial-rehabilitation): symptom self-management, social skills, community integration
+- [Crisis Support & Stabilization](https://stoneoakbh.com/services/crisis-support): rapid assessment, de-escalation, stabilization (not an emergency service)
+
+## Get started
+- [Start secure intake](https://stoneoakbh.com/start)
+- [Insurance & free verification](https://stoneoakbh.com/insurance)
+- [Find the right support (interactive guide)](https://stoneoakbh.com/find-care)
+- [Refer a client](https://stoneoakbh.com/refer-a-client)
 - [Contact](https://stoneoakbh.com/contact)
-- [Referral information](https://stoneoakbh.com/refer-a-client)
-- [Image credits](https://stoneoakbh.com/image-credits)
 
-## Insurance
-Stone Oak accepts Aetna, Cigna, Blue Cross Blue Shield, and Medicaid, subject to benefit verification, network status, authorization, eligibility, clinical fit, and service availability.
+## More
+- [About, owners, mission and values](https://stoneoakbh.com/about)
+- [Service area](https://stoneoakbh.com/service-area)
+- [FAQs](https://stoneoakbh.com/faq)
+- [Resources blog](https://stoneoakbh.com/blog)
 
-## Service area
-Stone Oak provides local behavioral health services in Greater Houston and nearby Gulf Coast communities, with telehealth options across Texas when appropriate for the client and requested service.
-
-## Important safety information
-Stone Oak Behavioral Health is not an emergency department. For immediate danger, call 911. In the United States, call or text 988 for the Suicide & Crisis Lifeline.
+## Safety
+Stone Oak Behavioral Health is not an emergency service. For immediate danger, call 911. For a mental health crisis in the United States, call or text 988 (Suicide & Crisis Lifeline, 24/7).

@@ -1,10 +1,19 @@
 import CTA from "@/components/CTA";
 import PageHero from "@/components/PageHero";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import FaqSearch from "@/components/FaqSearch";
+import JsonLd from "@/components/JsonLd";
+import { faqSchema } from "@/lib/schema";
 import { faqs } from "@/lib/site";
 
-export const metadata = { title: "Behavioral Health FAQs", description: "Answers about Stone Oak services, Medicaid, eligibility, service locations, assessments, and how to begin care.", alternates: { canonical: "/faq" } };
+export const metadata = { title: "Behavioral Health FAQs: Medicaid, Ages & Intake", description: "Answers about Stone Oak services, ages served (4–74), Medicaid and insurance, assessments, in-home and school services, and how to start care in Houston.", alternates: { canonical: "/faq" } };
 
 export default function FAQPage() {
-  const schema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
-  return <><PageHero eyebrow="Frequently Asked Questions" title="Clear Answers for the First Step" intro="Learn about eligibility, service settings, Medicaid, assessments, and what to do during an emergency." /><section className="section"><div className="shell narrow accordion-list large">{faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></section><CTA /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} /></>;
+  return <>
+    <Breadcrumbs items={[["FAQs", "/faq"]]} />
+    <PageHero eyebrow="Frequently Asked Questions" title="Answers to Help Families Understand Our Services" intro="Starting behavioral health services can bring questions. These answers help you feel informed and confident about connecting with our team." />
+    <section className="section"><div className="shell narrow"><FaqSearch items={faqs} /></div></section>
+    <CTA />
+    <JsonLd data={faqSchema(faqs)} />
+  </>;
 }

@@ -14,7 +14,6 @@ export default function SecureIntakeForm({ fixedService, fixedInsurance }) {
             {insurances.map((insurance) => (
               <label key={insurance.slug}><input type="radio" name="insurance" value={insurance.name} required /> <span>{insurance.name}</span></label>
             ))}
-            <label><input type="radio" name="insurance" value="Medicaid" required /> <span>Medicaid</span></label>
             <label><input type="radio" name="insurance" value="Other or not sure" required /> <span>Other or Not Sure</span></label>
           </div>
         </fieldset>

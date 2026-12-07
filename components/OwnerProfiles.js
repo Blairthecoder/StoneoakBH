@@ -7,8 +7,8 @@ export default function OwnerProfiles({ compact = false }) {
       <div className="shell">
         <div className="section-heading centered editorial-heading">
           <p className="eyebrow">Meet the Owners</p>
-          <h2>Leadership Grounded in Care and Service</h2>
-          <p>Darius and Tamar Batton bring mentoring, nursing, behavioral health, and lived purpose to the work of helping families find a clearer path forward.</p>
+          <h2>The Dedicated Hearts Behind Stone Oak</h2>
+          <p>From our roots in Louisiana to the heart of Houston, Darius and Tamar Batton bring mentoring, nursing, and psychiatric care experience to helping families find a clearer path forward.</p>
         </div>
         <div className="owner-grid">
           {owners.map((owner) => (

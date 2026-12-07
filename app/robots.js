@@ -1,5 +1,12 @@
 import { site } from "@/lib/site";
 
 export default function robots() {
-  return { rules: [{ userAgent: "*", allow: "/", disallow: ["/thank-you"] }, { userAgent: "OAI-SearchBot", allow: "/" }, { userAgent: "PerplexityBot", allow: "/" }], sitemap: `${site.url}/sitemap.xml`, host: site.url };
+  return {
+    rules: [
+      { userAgent: "*", allow: "/", disallow: ["/thank-you", "/__forms.html"] },
+      { userAgent: ["OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot"], allow: "/" },
+    ],
+    sitemap: `${site.url}/sitemap.xml`,
+    host: site.url,
+  };
 }

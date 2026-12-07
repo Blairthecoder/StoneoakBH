@@ -22,3 +22,112 @@
 
 [context.deploy-preview.environment]
   NEXT_PUBLIC_DEPLOY_CONTEXT = "preview"
+
+# Legacy WordPress URLs -> new site (single-hop 301). Trailing-slash variants are matched by Netlify.
+[[redirects]]
+  from = "/about-us"
+  to = "/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/values"
+  to = "/about#values"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/owners"
+  to = "/about#owners"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/intake-form"
+  to = "/start"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/faqs"
+  to = "/faq"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact-us"
+  to = "/contact"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy-policy"
+  to = "/privacy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cookies-policy"
+  to = "/privacy#cookies"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/terms-conditions"
+  to = "/terms"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/hello-world"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/category/*"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/author/*"
+  to = "/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/feed"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/feed/*"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/comments/feed"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/wp-sitemap.xml"
+  to = "/sitemap.xml"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/wp-sitemap-*"
+  to = "/sitemap.xml"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sitemap_index.xml"
+  to = "/sitemap.xml"
+  status = 301
+  force = true

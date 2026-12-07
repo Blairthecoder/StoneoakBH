@@ -1,0 +1,20 @@
+old_url,old_title,new_url,status,notes
+https://stoneoakbh.com/,Stone Oak Behavioral Health – Rooted in purpose. Grown into strength.,/,200,Same URL
+https://stoneoakbh.com/about-us/,About Us – Stone Oak Behavioral Health,/about,301,Story/mission/vision/video merged
+https://stoneoakbh.com/services/,Services – Stone Oak Behavioral Health,/services,308 (trailing slash),Next.js strips trailing slash; 6 service child pages added
+https://stoneoakbh.com/values/,Values – Stone Oak Behavioral Health,/about#values,301,5 values ported to About
+https://stoneoakbh.com/owners/,Owners – Stone Oak Behavioral Health,/about#owners,301,Owner bios + Our Story & Calling ported
+https://stoneoakbh.com/intake-form/,Intake Form – Stone Oak Behavioral Health,/start,301,Secure intake (Jotform) hub
+https://stoneoakbh.com/faqs/,FAQs – Stone Oak Behavioral Health,/faq,301,All 10 legacy FAQs merged (13 total) + per-service FAQs
+https://stoneoakbh.com/contact-us/,Contact Us – Stone Oak Behavioral Health,/contact,301,Netlify form
+https://stoneoakbh.com/privacy-policy/,Privacy Policy – Stone Oak Behavioral Health,/privacy,301,Merged with cookies policy
+https://stoneoakbh.com/cookies-policy/,Cookies Policy – Stone Oak Behavioral Health,/privacy#cookies,301,
+https://stoneoakbh.com/terms-conditions/,Terms & Conditions – Stone Oak Behavioral Health,/terms,301,Ported
+https://stoneoakbh.com/disclaimer/,Disclaimer – Stone Oak Behavioral Health,/disclaimer,308 (trailing slash),Ported
+https://stoneoakbh.com/thank-you/,Thank You – Stone Oak Behavioral Health,/thank-you,308 (trailing slash),noindex
+https://stoneoakbh.com/refer-a-client/,Referral Form – Stone Oak Behavioral Health,/refer-a-client,308 (trailing slash),Partner form (no PHI)
+https://stoneoakbh.com/hello-world/,Hello world! – Stone Oak Behavioral Health,/blog,301,WordPress placeholder post
+https://stoneoakbh.com/category/uncategorized/,,/blog,301,Pattern /category/*
+https://stoneoakbh.com/author/*,,/about,301,Pattern /author/*
+https://stoneoakbh.com/feed/,,/blog,301,
+https://stoneoakbh.com/wp-sitemap.xml,,/sitemap.xml,301,Also /wp-sitemap-*

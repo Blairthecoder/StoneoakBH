@@ -2,16 +2,20 @@ import Image from "next/image";
 import Link from "next/link";
 import CTA from "@/components/CTA";
 import OwnerProfiles from "@/components/OwnerProfiles";
-import { faqs, insurances, services } from "@/lib/site";
+import FaqList from "@/components/FaqList";
+import { faqs, insurances, services, site } from "@/lib/site";
 import { posts } from "@/lib/blog";
 
-export default function Home() {
-  const featuredServices = [
-    { ...services[0], image: "/images/assessment-session.jpg", alt: "A behavioral health professional listening during an assessment session" },
-    { ...services[3], image: "/images/case-management-session.jpg", alt: "A Black client speaking with a behavioral health professional" },
-    { ...services[2], image: "/images/counseling-session.jpg", alt: "A Black woman speaking with a counselor during a therapy session" },
-  ];
+export const metadata = { alternates: { canonical: "/" } };
 
+const whoWeServe = [
+  ["Children & Adolescents", "Children and teens experiencing emotional or behavioral challenges at home or school."],
+  ["Families", "Parents and caregivers looking for guidance, structure, and support."],
+  ["Medicaid-Eligible Individuals", "Clients with Texas Medicaid or Texas Children’s Health Plan coverage."],
+  ["Adults Building Life Skills", "Individuals who need support with daily functioning, symptoms, and independence."],
+];
+
+export default function Home() {
   return (
     <>
       <section className="editorial-hero">
@@ -19,23 +23,40 @@ export default function Home() {
         <div className="editorial-hero-overlay" />
         <div className="shell editorial-hero-inner">
           <div className="editorial-hero-copy">
-            <p className="eyebrow">Houston Care &amp; Texas Telehealth</p>
+            <p className="eyebrow">Houston · Galveston · Texas Gulf Coast</p>
             <span className="eyebrow-rule" aria-hidden="true" />
-            <h1>Behavioral Health Care Built Around Real Life</h1>
-            <p className="lede">Compassionate behavioral health support for individuals and families—locally in Greater Houston and through telehealth across Texas.</p>
+            <h1>In-Home, School &amp; Community Behavioral Health in Houston</h1>
+            <p className="lede">Compassionate, structured support for children, teens, adults, and families. Medicaid accepted. Serving {site.ages}.</p>
             <div className="button-row">
               <Link className="button button-square" href="/start">Start Secure Intake</Link>
-              <Link className="button button-square button-ghost-light" href="/contact">Contact Our Team</Link>
+              <a className="button button-square button-ghost-light" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
             </div>
+            <p className="hero-tool-link"><Link href="/find-care">Not sure what you need? Find the right support in 1 minute →</Link></p>
           </div>
+        </div>
+      </section>
+
+      <section className="trust-strip" aria-label="Highlights">
+        <div className="shell trust-strip-grid">
+          <p><strong>Medicaid &amp; TCHP</strong><span>Accepted, with benefits verified for you</span></p>
+          <p><strong>Ages 4–74</strong><span>Children, teens, adults, and families</span></p>
+          <p><strong>Home, School &amp; Community</strong><span>Care where life happens</span></p>
+          <p><strong>Telehealth</strong><span>Available when appropriate</span></p>
         </div>
       </section>
 
       <section className="intro-band">
         <div className="shell band-grid">
-          <p className="eyebrow">Whole-person care</p>
-          <h2>Stability Today. Confidence for What Comes Next.</h2>
-          <p>We partner with individuals, parents, caregivers, schools, and providers to make support practical, coordinated, and grounded in everyday life.</p>
+          <p className="eyebrow">Growing stronger every day</p>
+          <h2>Where Care Meets Real Growth</h2>
+          <div>
+            <p>Stone Oak Behavioral Health provides in-home, in-school, and community behavioral health services for children and families. Our approach focuses on long-term growth, emotional stability, and building strong foundations for the future.</p>
+            <ul className="check-list">
+              <li>Improved behavior in school and at home</li>
+              <li>Helping children manage emotions with confidence</li>
+              <li>Supporting families with structure and stability</li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -44,45 +65,63 @@ export default function Home() {
           <div className="section-heading centered editorial-heading">
             <p className="eyebrow">What we offer</p>
             <span className="eyebrow-rule centered-rule" aria-hidden="true" />
-            <h2>Support for Every Stage</h2>
-            <p>Care begins with understanding what is happening now—and building a practical path forward together.</p>
+            <h2>Behavioral Health Services for Every Stage</h2>
+            <p>Structured services that support children and families in achieving stability, growth, and long-term emotional well-being.</p>
           </div>
-          <div className="editorial-service-grid">
-            {featuredServices.map((service) => (
-              <article className="editorial-service-card" key={service.slug}>
-                <Link className="editorial-service-image" href={`/services/${service.slug}`} aria-label={`Learn about ${service.title}`}>
-                  <Image src={service.image} alt={service.alt} width={720} height={470} sizes="(max-width: 760px) 100vw, 33vw" />
-                </Link>
-                <div className="editorial-service-copy">
-                  <p className="eyebrow small">{service.eyebrow}</p>
-                  <h3><Link href={`/services/${service.slug}`}>{service.title}</Link></h3>
-                  <p>{service.short}</p>
-                  <Link className="card-link-inline" href={`/services/${service.slug}`}>Learn more →</Link>
-                </div>
+          <div className="service-grid wide">
+            {services.map((service, index) => (
+              <article className="service-card" key={service.slug}>
+                <span className="card-number">{String(index + 1).padStart(2, "0")}</span>
+                <p className="eyebrow small">{service.eyebrow}</p>
+                <h3><Link href={`/services/${service.slug}`}>{service.title}</Link></h3>
+                <p>{service.short}</p>
+                <Link className="card-link" href={`/services/${service.slug}`}>Explore {service.title} →</Link>
               </article>
             ))}
           </div>
-          <div className="centered service-action"><Link className="button button-square button-outline" href="/services">View all services</Link></div>
+        </div>
+      </section>
+
+      <section className="section quiz-promo">
+        <div className="shell quiz-promo-card">
+          <div>
+            <p className="eyebrow light">Interactive guide</p>
+            <h2>Not Sure Which Service Fits?</h2>
+            <p>Answer six quick questions and get a suggested starting point, with no names or health details required.</p>
+          </div>
+          <Link className="button button-light" href="/find-care">Find the Right Support</Link>
         </div>
       </section>
 
       <section className="approach-split">
         <div className="approach-copy">
           <div className="approach-copy-inner">
-            <p className="eyebrow">Why Stone Oak</p>
+            <p className="eyebrow">The Stone Oak Difference</p>
             <span className="eyebrow-rule" aria-hidden="true" />
-            <h2>Care With Strong Roots and a Clear Direction</h2>
-            <p className="lede-small">Like an oak, lasting stability grows through strong roots: trustworthy relationships, practical skills, consistent support, and a plan families understand.</p>
+            <h2>Setting New Standards in Clinical Care</h2>
+            <p className="lede-small">Like an oak, lasting stability grows from strong roots: trusted relationships, practical skills, consistent support, and a plan families understand.</p>
             <div className="approach-points">
-              <p><strong>Clinically guided</strong><span>Services follow an individualized plan shaped by qualified professionals.</span></p>
-              <p><strong>Connected to real life</strong><span>Support happens across the settings where challenges and progress occur.</span></p>
-              <p><strong>Clear and collaborative</strong><span>Families stay informed, involved, and connected to the next step.</span></p>
+              <p><strong>Clinically guided</strong><span>Services are guided by licensed clinicians, overseen by medical providers, and provided by qualified mental health professionals.</span></p>
+              <p><strong>Privacy &amp; professional standards</strong><span>We follow HIPAA-compliant practices to protect the privacy and security of client information.</span></p>
+              <p><strong>Connected to real life</strong><span>Support happens at home, at school, and in the community, where challenges and progress occur.</span></p>
             </div>
-            <Link className="button button-square button-outline" href="/about">Our Approach</Link>
+            <Link className="button button-square button-outline" href="/about">Our Story</Link>
           </div>
         </div>
         <div className="approach-image">
-          <Image src="/images/case-management-session.jpg" alt="A Black client and counselor having a supportive conversation" fill sizes="(max-width: 760px) 100vw, 50vw" />
+          <Image src="/images/case-management-session.jpg" alt="A client and Stone Oak counselor having a supportive conversation" fill sizes="(max-width: 760px) 100vw, 50vw" />
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="shell">
+          <div className="section-heading centered editorial-heading">
+            <p className="eyebrow">Who we serve</p>
+            <span className="eyebrow-rule centered-rule" aria-hidden="true" />
+            <h2>Supporting Diverse Families and Communities</h2>
+            <p>We serve individuals ages 4 to 74 and are committed to working with diverse communities across Houston and the Gulf Coast.</p>
+          </div>
+          <div className="principles-grid">{whoWeServe.map(([t, d]) => <article key={t}><h3>{t}</h3><p>{d}</p></article>)}</div>
         </div>
       </section>
 
@@ -91,42 +130,51 @@ export default function Home() {
       <section className="section home-insurance">
         <div className="shell">
           <div className="section-heading centered editorial-heading">
-            <p className="eyebrow">Accepted Insurance</p>
+            <p className="eyebrow">Insurance</p>
             <span className="eyebrow-rule centered-rule" aria-hidden="true" />
             <h2>Coverage That Helps Open the Door to Care</h2>
-            <p>Stone Oak accepts the plans below. Benefits, authorization, network status, and eligibility are verified before enrollment.</p>
+            <p>We work with Texas Medicaid, Texas Children’s Health Plan, and other plans. We verify benefits, authorization, and eligibility before services begin.</p>
           </div>
           <div className="insurance-grid">
             {insurances.map((insurance) => <Link className="insurance-card" key={insurance.slug} href={`/start/insurance/${insurance.slug}`}><span>Accepted Plan</span><strong>{insurance.name}</strong><small>Start With This Plan →</small></Link>)}
           </div>
-          <div className="centered insurance-action"><Link className="button button-square button-outline" href="/start">View All Intake Options</Link></div>
+          <div className="centered insurance-action"><Link className="button button-square" href="/insurance#verify">Verify My Insurance</Link></div>
         </div>
       </section>
 
       <section className="section">
         <div className="shell process-wrap">
-          <div className="section-heading centered"><p className="eyebrow">Getting Started</p><h2>A Simple Path Into Care</h2></div>
+          <div className="section-heading centered"><p className="eyebrow">Getting Started</p><h2>Simple Steps to Get Started</h2></div>
           <div className="process-grid">
-            {[["Share What You Need", "Complete the secure intake form or call our team."], ["Confirm the Fit", "We review eligibility, benefits, needs, and service availability."], ["Build the Plan", "An assessment guides individualized goals and recommendations."], ["Grow With Support", "Care is coordinated, monitored, and adjusted as needs change."]].map(([title, text], index) => (
+            {[["Submit Your Inquiry", "Complete our secure intake form or call our team to share your needs."], ["Initial Review", "We review your information, insurance, and the most appropriate next steps."], ["Assessment & Planning", "A detailed assessment shapes a personalized plan for your child and family."], ["Ongoing Support", "Continuous guidance and monitoring support progress and long-term stability."]].map(([title, text], index) => (
               <article key={title}><span>{index + 1}</span><h3>{title}</h3><p>{text}</p></article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section faq-preview">
-        <div className="shell faq-grid">
-          <div><p className="eyebrow">Common Questions</p><h2>Clarity Before Care Begins</h2><p>Starting behavioral-health services can feel like a lot. These answers cover the most common first steps.</p><Link className="text-link" href="/faq">Read All FAQs →</Link></div>
-          <div className="accordion-list">
-            {faqs.slice(0, 4).map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
+      <section className="section soft-section">
+        <div className="shell two-column">
+          <div><p className="eyebrow">Service Area</p><h2>Proudly Serving the Gulf Coast Region of Texas</h2></div>
+          <div>
+            <p>Stone Oak provides behavioral health services to children and families in Houston, Galveston, and surrounding communities, with telehealth available across Texas when appropriate. We are committed to accessible, reliable, and compassionate local care.</p>
+            <Link className="button button-outline" href="/service-area">See Our Service Area</Link>
           </div>
         </div>
       </section>
+
+      <section className="section faq-preview">
+        <div className="shell faq-grid">
+          <div><p className="eyebrow">Common Questions</p><h2>Clarity Before Care Begins</h2><p>Starting behavioral health services can bring questions. These answers cover the most common first steps.</p><Link className="text-link" href="/faq">Read All FAQs →</Link></div>
+          <FaqList items={faqs.slice(0, 5)} />
+        </div>
+      </section>
+
       <section className="section">
         <div className="shell">
-          <div className="section-heading split-heading"><div><p className="eyebrow">Helpful Resources</p><h2>Guidance for the Next Step</h2></div><Link className="text-link" href="/blog">View the Behavioral Health Blog</Link></div>
+          <div className="section-heading split-heading"><div><p className="eyebrow">Helpful Resources</p><h2>Guidance for the Next Step</h2></div><Link className="text-link" href="/blog">View All Resources</Link></div>
           <div className="blog-grid home-blog-grid">
-            {posts.slice(0, 2).map((post) => <article className="blog-card" key={post.slug}><p className="eyebrow small">{post.category}</p><h2><Link href={`/blog/${post.slug}`}>{post.title}</Link></h2><p>{post.description}</p><Link className="text-link" href={`/blog/${post.slug}`}>Read Article</Link></article>)}
+            {posts.slice(0, 2).map((post) => <article className="blog-card" key={post.slug}><p className="eyebrow small">{post.category}</p><h3><Link href={`/blog/${post.slug}`}>{post.title}</Link></h3><p>{post.description}</p><Link className="text-link" href={`/blog/${post.slug}`}>Read Article</Link></article>)}
           </div>
         </div>
       </section>
