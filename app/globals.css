@@ -218,9 +218,10 @@ p { color: var(--muted); }
 .cta-card h2, .cta-card p { color: white; }
 .cta-card .button-row { align-items: flex-start; flex-direction: column; }
 
-.page-hero { padding: 58px 0 62px; text-align: center; background: radial-gradient(circle at 50% -20%, #dcecea, transparent 45%), var(--cream); }
-.page-hero h1 { margin-bottom: 18px; font-size: clamp(2.55rem, 5vw, 4.05rem); }
+.page-hero { padding: 40px 0 44px; text-align: center; background: radial-gradient(circle at 50% -20%, #dcecea, transparent 45%), var(--cream); }
+.page-hero h1 { margin-bottom: 16px; font-size: clamp(2.45rem, 4.5vw, 3.65rem); }
 .page-hero .lede { margin-inline: auto; }
+.page-hero + .section { padding-top: 68px; }
 .values-grid, .principles-grid { display: grid; gap: 24px; }
 .values-grid { grid-template-columns: 1fr 1fr; }
 .values-grid article { padding: 45px; background: white; border-radius: 20px; }
@@ -280,9 +281,9 @@ p { color: var(--muted); }
 .blog-card h2 { margin-bottom: 18px; font-size: clamp(1.75rem, 3vw, 2.35rem); }
 .blog-card .text-link { margin-top: auto; }
 .post-meta { display: flex; flex-wrap: wrap; gap: 12px 22px; margin: 18px 0 24px; color: var(--muted); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
-.article-hero { padding: 64px 0; background: var(--cream); }
+.article-hero { padding: 36px 0 40px; background: var(--cream); }
 .article-shell { max-width: 900px; }
-.article-hero h1 { max-width: 860px; margin-bottom: 22px; font-size: clamp(2.7rem, 6vw, 4.8rem); }
+.article-hero h1 { max-width: 860px; margin-bottom: 18px; font-size: clamp(2.55rem, 5vw, 3.75rem); }
 .article-layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 80px; align-items: start; padding-block: 80px 105px; }
 .article-body { max-width: 760px; }
 .article-intro { color: var(--ink-dark); font-size: 1.25rem; }
@@ -359,7 +360,9 @@ p { color: var(--muted); }
   .process-grid article:first-child { border-top: 0; }
   .faq-grid, .two-column, .service-detail-grid, .referral-grid { gap: 45px; }
   .cta-card { padding: 42px 28px; gap: 30px; }
-  .page-hero { padding: 44px 0 48px; }
+  .page-hero { padding: 32px 0 36px; }
+  .page-hero + .section { padding-top: 52px; }
+  .article-hero { padding: 32px 0 36px; }
   .owner-grid, .blog-grid, .article-layout, .trust-contact { grid-template-columns: 1fr; }
   .trust-contact { gap: 30px; }
   .owner-card { padding: 34px 24px; }
