@@ -33,7 +33,10 @@ export default function Footer() {
       </div>
       <div className="shell footer-bottom">
         <span>© {new Date().getFullYear()} Stone Oak Behavioral Health</span>
-        <Link href="/privacy">Privacy</Link>
+        <div>
+          <Link href="/image-credits">Image Credits</Link>
+          <Link href="/privacy">Privacy</Link>
+        </div>
       </div>
     </footer>
   );

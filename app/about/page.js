@@ -15,7 +15,7 @@ export default function AboutPage() {
       <section className="section">
         <div className="shell image-copy-grid reverse">
           <div><p className="eyebrow">Our Story</p><h2>Planting the Seeds of Lasting Stability</h2><p className="lede-small">Stone Oak was founded on a simple belief: people grow stronger when clinical guidance is paired with consistency, dignity, and care that reaches into everyday life.</p><p>Our work extends beyond a single appointment. We collaborate with families, caregivers, schools, healthcare professionals, and community resources to build a practical foundation for growth.</p></div>
-          <Image className="rounded-image" src="/images/care-session.jpg" alt="A supportive behavioral health conversation" width={1024} height={1024} sizes="(max-width: 860px) 100vw, 46vw" />
+          <Image className="rounded-image" src="/images/counseling-session.jpg" alt="A Black woman speaking with a counselor during a therapy session" width={1024} height={1024} sizes="(max-width: 860px) 100vw, 46vw" />
         </div>
       </section>
       <section className="section soft-section">

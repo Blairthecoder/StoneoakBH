@@ -255,6 +255,7 @@ p { color: var(--muted); }
 .footer-logo { width: 220px; margin-bottom: 14px; filter: brightness(0) invert(1); opacity: .9; }
 .footer-note { font-size: .76rem; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding: 22px 0; border-top: 1px solid rgba(255,255,255,.1); font-size: .78rem; }
+.footer-bottom > div { display: flex; gap: 20px; }
 
 @media (max-width: 1020px) {
   .desktop-nav { display: none; }

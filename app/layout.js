@@ -15,7 +15,7 @@ export const metadata = {
     title: "Behavioral Health Services in Houston | Stone Oak",
     description: "Compassionate, structured behavioral health support for individuals and families across the Texas Gulf Coast.",
     url: site.url,
-    images: [{ url: "/images/hero-family.jpg", width: 600, height: 500, alt: "Stone Oak family and community gathering" }],
+    images: [{ url: "/images/hero-counseling.jpg", width: 1800, height: 1200, alt: "A Black client meeting with a behavioral health professional" }],
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },

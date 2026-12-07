@@ -5,15 +5,15 @@ import { faqs, insurances, services } from "@/lib/site";
 
 export default function Home() {
   const featuredServices = [
-    { ...services[0], image: "/images/therapist-child.jpg", alt: "A behavioral health professional supporting a child" },
-    { ...services[3], image: "/images/family-support.jpg", alt: "A family spending time together outdoors" },
-    { ...services[2], image: "/images/care-session.jpg", alt: "A supportive behavioral health care session" },
+    { ...services[0], image: "/images/assessment-session.jpg", alt: "A behavioral health professional listening during an assessment session" },
+    { ...services[3], image: "/images/case-management-session.jpg", alt: "A Black client speaking with a behavioral health professional" },
+    { ...services[2], image: "/images/counseling-session.jpg", alt: "A Black woman speaking with a counselor during a therapy session" },
   ];
 
   return (
     <>
       <section className="editorial-hero">
-        <Image className="editorial-hero-image" src="/images/hero-family.jpg" alt="" fill priority sizes="100vw" />
+        <Image className="editorial-hero-image" src="/images/hero-counseling.jpg" alt="" fill priority sizes="100vw" />
         <div className="editorial-hero-overlay" />
         <div className="shell editorial-hero-inner">
           <div className="editorial-hero-copy">
@@ -80,7 +80,7 @@ export default function Home() {
           </div>
         </div>
         <div className="approach-image">
-          <Image src="/images/about-care.jpg" alt="A young oak tree held carefully in two hands" fill sizes="(max-width: 760px) 100vw, 50vw" />
+          <Image src="/images/case-management-session.jpg" alt="A Black client and counselor having a supportive conversation" fill sizes="(max-width: 760px) 100vw, 50vw" />
         </div>
       </section>
 
