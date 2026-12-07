@@ -480,3 +480,8 @@ p { color: var(--muted); }
 .h3-size { font-size: clamp(1.7rem, 3vw, 2.4rem); }
 @media (max-width: 1020px) { .related-grid, .how-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) { .related-grid, .how-grid { grid-template-columns: 1fr; } }
+
+.tele-note { margin-top: 22px; padding: 20px 22px; background: #edf4f1; border-left: 4px solid var(--teal); border-radius: 0 12px 12px 0; }
+.tele-note p { margin: 6px 0 0; }
+.card-h { font-family: var(--font-serif), Georgia, serif; font-weight: 400; font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.15; }
+.values-grid article .button { margin-top: 10px; }

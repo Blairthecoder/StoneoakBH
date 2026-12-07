@@ -33,7 +33,7 @@ export default function ServiceAreaPage() {
       <section className="section soft-section">
         <div className="shell two-column">
           <div><p className="eyebrow">Telehealth</p><h2>Telehealth Across Texas</h2></div>
-          <div><p>When it fits the person’s needs and the service plan, telehealth can make support easier to reach for families across Texas. <Link className="text-link" href="/blog/how-telehealth-behavioral-health-works-in-texas">Learn how telehealth works</Link>.</p></div>
+          <div><p>When it fits the person’s needs and the service plan, telehealth can make support easier to reach for families across Texas. <Link className="text-link" href="/telehealth">See telehealth services</Link> or read <Link className="text-link" href="/blog/how-telehealth-behavioral-health-works-in-texas">how telehealth works in Texas</Link>.</p></div>
         </div>
       </section>
       <section className="section">

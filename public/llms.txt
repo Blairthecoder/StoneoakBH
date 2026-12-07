@@ -1,6 +1,6 @@
 # Stone Oak Behavioral Health
 
-> Stone Oak Behavioral Health is a Houston, Texas behavioral health provider offering in-home, in-school, community, and telehealth services for children, adolescents, adults, and families (ages 4 to 74) in Houston, Galveston, and surrounding Texas Gulf Coast communities. Tagline: "Rooted in purpose. Grown into strength."
+> Stone Oak Behavioral Health is a Houston, Texas behavioral health provider offering telehealth across Texas plus in-home, in-school, and community services for children, adolescents, adults, and families (ages 4 to 74) in Houston, Galveston, and surrounding Texas Gulf Coast communities. Tagline: "Rooted in purpose. Grown into strength."
 
 ## Key facts
 - Phone: 281-896-3537
@@ -8,7 +8,8 @@
 - Location: Houston, Texas
 - Hours: Monday–Friday, 9 AM–5 PM
 - Ages served: 4 to 74
-- Service settings: home, school, community, telehealth (when appropriate)
+- Telehealth: secure video visits for clients located anywhere in Texas; individual and family counseling plus select assessment, intake, case management, and follow-up appointments (https://stoneoakbh.com/telehealth)
+- In-person settings: home, school, community in Houston, Galveston, and nearby Gulf Coast communities
 - Service area: Houston, Galveston, Harris County, Galveston County, Texas Gulf Coast; telehealth across Texas when appropriate
 - Insurance: Texas Medicaid, Texas Children's Health Plan, and other plans (Aetna, Cigna, Blue Cross Blue Shield), subject to verification, network status, authorization, and eligibility
 - Owners: Darius Batton (Owner & Professional Mentor, former QMHP) and Tamar Batton (Owner, Registered Nurse & Psychiatric Nurse Practitioner)
@@ -23,6 +24,7 @@
 - [Crisis Support & Stabilization](https://stoneoakbh.com/services/crisis-support): rapid assessment, de-escalation, stabilization (not an emergency service)
 
 ## Get started
+- [Telehealth services and visit request](https://stoneoakbh.com/telehealth)
 - [Start secure intake](https://stoneoakbh.com/start)
 - [Insurance & free verification](https://stoneoakbh.com/insurance)
 - [Find the right support (interactive guide)](https://stoneoakbh.com/find-care)
@@ -30,6 +32,8 @@
 - [Contact](https://stoneoakbh.com/contact)
 
 ## Guides (topic clusters)
+- [Telehealth vs. in-person behavioral health](https://stoneoakbh.com/blog/telehealth-vs-in-person-behavioral-health)
+- [Does Texas Medicaid cover telehealth behavioral health](https://stoneoakbh.com/blog/does-texas-medicaid-cover-telehealth-behavioral-health)
 - [Child behavioral health assessments: what to expect](https://stoneoakbh.com/blog/what-to-expect-child-behavioral-health-assessment)
 - [Emotional regulation skills for kids](https://stoneoakbh.com/blog/emotional-regulation-skills-for-kids)
 - [What is targeted case management](https://stoneoakbh.com/blog/what-is-targeted-case-management)

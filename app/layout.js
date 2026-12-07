@@ -10,8 +10,8 @@ import { site } from "@/lib/site";
 const sans = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
 const serif = Marcellus({ subsets: ["latin"], weight: "400", variable: "--font-serif", display: "swap" });
 
-const defaultTitle = "Stone Oak Behavioral Health | Houston In-Home & School Services";
-const defaultDescription = "In-home, school, and community behavioral health for children, teens, adults, and families in Houston and Galveston. Medicaid accepted. Call 281-896-3537.";
+const defaultTitle = "Telehealth & In-Home Behavioral Health Houston | Stone Oak";
+const defaultDescription = "Behavioral health for ages 4–74 by secure telehealth across Texas, or at home, school, and in the community in Houston and Galveston. Medicaid accepted.";
 
 export const metadata = {
   metadataBase: new URL(site.url),

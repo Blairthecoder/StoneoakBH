@@ -18,6 +18,7 @@ export default function Footer() {
         <div>
           <h2>Get Started</h2>
           <Link href="/start">Start Secure Intake</Link>
+          <Link href="/telehealth">Telehealth Across Texas</Link>
           <Link href="/insurance">Verify Insurance</Link>
           <Link href="/find-care">Find the Right Support</Link>
           <Link href="/refer-a-client">Refer a Client</Link>

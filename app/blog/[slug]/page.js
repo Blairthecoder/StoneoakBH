@@ -86,6 +86,14 @@ export default async function BlogPost({ params }) {
                 <div className="button-row"><Link className="button" href="/insurance#verify">Verify My Insurance</Link></div>
               </aside>
             )}
+            {post.topic === "telehealth" && (
+              <aside className="service-callout">
+                <p className="eyebrow small">Telehealth Across Texas</p>
+                <h2><Link href="/telehealth">Stone Oak Telehealth Services</Link></h2>
+                <p>Secure video visits for counseling and select behavioral health services, for clients located anywhere in Texas. Medicaid accepted.</p>
+                <div className="button-row"><Link className="button" href="/telehealth#request">Request a Telehealth Visit</Link></div>
+              </aside>
+            )}
             {post.faqs?.length > 0 && (
               <section className="article-faqs">
                 <h2>Frequently Asked Questions</h2>

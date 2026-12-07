@@ -23,10 +23,10 @@ export default function Home() {
         <div className="editorial-hero-overlay" />
         <div className="shell editorial-hero-inner">
           <div className="editorial-hero-copy">
-            <p className="eyebrow">Houston · Galveston · Texas Gulf Coast</p>
+            <p className="eyebrow">Telehealth Across Texas · In Person in Houston &amp; Galveston</p>
             <span className="eyebrow-rule" aria-hidden="true" />
-            <h1>In-Home, School &amp; Community Behavioral Health in Houston</h1>
-            <p className="lede">Compassionate, structured support for children, teens, adults, and families. Medicaid accepted. Serving {site.ages}.</p>
+            <h1>Telehealth &amp; In-Home Behavioral Health in Houston</h1>
+            <p className="lede">Support for children, teens, adults, and families by secure video from anywhere in Texas, or in person at home, at school, and in the community. Medicaid and Texas Children’s Health Plan accepted.</p>
             <div className="button-row">
               <Link className="button button-square" href="/start">Start Secure Intake</Link>
               <a className="button button-square button-ghost-light" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
@@ -38,10 +38,10 @@ export default function Home() {
 
       <section className="trust-strip" aria-label="Highlights">
         <div className="shell trust-strip-grid">
+          <p><strong>Telehealth Across Texas</strong><span>Secure video visits from home</span></p>
+          <p><strong>Home, School &amp; Community</strong><span>In person in Houston &amp; Galveston</span></p>
           <p><strong>Medicaid &amp; TCHP</strong><span>Accepted, with benefits verified for you</span></p>
           <p><strong>Ages 4–74</strong><span>Children, teens, adults, and families</span></p>
-          <p><strong>Home, School &amp; Community</strong><span>Care where life happens</span></p>
-          <p><strong>Telehealth</strong><span>Available when appropriate</span></p>
         </div>
       </section>
 
@@ -78,6 +78,31 @@ export default function Home() {
                 <Link className="card-link" href={`/services/${service.slug}`}>Explore {service.title} →</Link>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section soft-section">
+        <div className="shell">
+          <div className="section-heading centered editorial-heading">
+            <p className="eyebrow">Two ways to get care</p>
+            <span className="eyebrow-rule centered-rule" aria-hidden="true" />
+            <h2>Online or In Person, Your Family Chooses</h2>
+            <p>Many families use both: telehealth for counseling and check-ins, and in-person support where skills need to be practiced.</p>
+          </div>
+          <div className="values-grid">
+            <article>
+              <p className="eyebrow small">Telehealth · Across Texas</p>
+              <h3 className="card-h">Secure Video Visits From Home</h3>
+              <ul className="check-list"><li>Individual and family counseling</li><li>Select assessment and intake appointments</li><li>Case management check-ins and follow-up care</li><li>No commute, easier to fit around school and work</li></ul>
+              <Link className="button" href="/telehealth">How Telehealth Works</Link>
+            </article>
+            <article>
+              <p className="eyebrow small">In Person · Houston &amp; Galveston</p>
+              <h3 className="card-h">At Home, at School, in the Community</h3>
+              <ul className="check-list"><li>Skills training where challenges happen</li><li>Psychosocial rehabilitation in the community</li><li>School coordination and in-home support</li><li>Crisis stabilization support for clients in care</li></ul>
+              <Link className="button button-outline" href="/service-area">See Our Service Area</Link>
+            </article>
           </div>
         </div>
       </section>

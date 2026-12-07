@@ -14,6 +14,7 @@ export const metadata = {
 
 export default function BlogPage() {
   const clusters = [
+    { id: "telehealth", label: clusterLabels.telehealth, pillar: "/telehealth", pillarLabel: "Telehealth Services", items: postsForTopic("telehealth") },
     ...services.map((s) => ({ id: s.slug, label: clusterLabels[s.slug], pillar: `/services/${s.slug}`, pillarLabel: s.title, items: postsForService(s.slug) })),
     { id: "insurance", label: clusterLabels.insurance, pillar: "/insurance", pillarLabel: "Insurance & Medicaid", items: postsForTopic("insurance") },
   ].filter((c) => c.items.length);

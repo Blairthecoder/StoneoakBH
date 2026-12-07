@@ -79,7 +79,7 @@ export default function CareQuiz() {
       commercial: "We will check whether your plan is in network and what your benefits cover.",
       unsure: "Not sure about coverage? Our team can help you check your options.",
     }[answers.coverage];
-    const settingNote = answers.setting === "telehealth" ? "Telehealth may be available when it fits the person’s needs and the service plan." : answers.setting && answers.setting !== "any" ? `Many services can be provided ${answers.setting === "home" ? "in the home" : answers.setting === "school" ? "at school" : "in the community"} when eligible.` : null;
+    const settingNote = answers.setting === "telehealth" ? (primary.telehealth || "Telehealth may be available when it fits the person’s needs and the service plan.") : answers.setting && answers.setting !== "any" ? `Many services can be provided ${answers.setting === "home" ? "in the home" : answers.setting === "school" ? "at school" : "in the community"} when eligible.` : null;
     return (
       <div className="quiz-card">
         <p className="eyebrow">Your suggested starting point</p>
@@ -93,7 +93,7 @@ export default function CareQuiz() {
         </ul>
         <div className="button-row">
           <Link className="button" href={`/start/service/${(needsAssessment ? assessment : primary).slug}`}>Start Secure Intake</Link>
-          <Link className="button button-outline" href="/insurance#verify">Verify My Insurance</Link>
+          {answers.setting === "telehealth" ? <Link className="button button-outline" href="/telehealth#request">Request a Telehealth Visit</Link> : <Link className="button button-outline" href="/insurance#verify">Verify My Insurance</Link>}
           <a className="button button-outline" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
         </div>
         <p className="note">This tool offers general guidance only. It is not a diagnosis or medical advice, and your answers are not saved or sent anywhere.</p>
