@@ -6,9 +6,13 @@
 - [Home](https://stoneoakbh.com/)
 - [About](https://stoneoakbh.com/about)
 - [Services](https://stoneoakbh.com/services)
+- [Secure intake paths](https://stoneoakbh.com/start)
 - [Frequently asked questions](https://stoneoakbh.com/faq)
 - [Contact](https://stoneoakbh.com/contact)
 - [Referral information](https://stoneoakbh.com/refer-a-client)
+
+## Insurance
+Stone Oak accepts Aetna, Cigna, Blue Cross Blue Shield, and Medicaid, subject to benefit verification, network status, authorization, eligibility, clinical fit, and service availability.
 
 ## Important safety information
 Stone Oak Behavioral Health is not an emergency department. For immediate danger, call 911. In the United States, call or text 988 for the Suicide & Crisis Lifeline.

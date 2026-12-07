@@ -1,7 +1,12 @@
-import { services, site } from "@/lib/site";
+import { insurances, services, site } from "@/lib/site";
 
 export default function sitemap() {
   const now = new Date();
-  const pages = ["", "/about", "/services", "/refer-a-client", "/faq", "/contact", "/privacy"].map(path => ({ url: `${site.url}${path}`, lastModified: now, changeFrequency: path === "" ? "weekly" : "monthly", priority: path === "" ? 1 : 0.7 }));
-  return [...pages, ...services.map(service => ({ url: `${site.url}/services/${service.slug}`, lastModified: now, changeFrequency: "monthly", priority: 0.8 }))];
+  const pages = ["", "/about", "/services", "/start", "/refer-a-client", "/faq", "/contact", "/privacy"].map(path => ({ url: `${site.url}${path}`, lastModified: now, changeFrequency: path === "" ? "weekly" : "monthly", priority: path === "" ? 1 : 0.7 }));
+  const servicePages = services.flatMap(service => [
+    { url: `${site.url}/services/${service.slug}`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${site.url}/start/service/${service.slug}`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+  ]);
+  const insurancePages = insurances.map(insurance => ({ url: `${site.url}/start/insurance/${insurance.slug}`, lastModified: now, changeFrequency: "monthly", priority: 0.6 }));
+  return [...pages, ...servicePages, ...insurancePages];
 }

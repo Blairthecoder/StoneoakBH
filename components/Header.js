@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { site } from "@/lib/site";
 
 const links = [
   ["About", "/about"],
@@ -27,12 +26,12 @@ export default function Header() {
           <nav className="desktop-nav" aria-label="Primary navigation">
             {links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
           </nav>
-          <a className="button button-small desktop-cta" href={site.intakeUrl} target="_blank" rel="noreferrer">Start intake</a>
+          <Link className="button button-small desktop-cta" href="/start">Start Intake</Link>
           <details className="mobile-menu">
             <summary aria-label="Open navigation">Menu</summary>
             <nav aria-label="Mobile navigation">
               {links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
-              <a href={site.intakeUrl} target="_blank" rel="noreferrer">Start intake</a>
+              <Link href="/start">Start Intake</Link>
             </nav>
           </details>
         </div>

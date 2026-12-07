@@ -13,9 +13,9 @@ export default function Footer() {
         </div>
         <div>
           <h2>Explore</h2>
-          <Link href="/about">About us</Link>
+          <Link href="/about">About Us</Link>
           <Link href="/services">Services</Link>
-          <Link href="/refer-a-client">Refer a client</Link>
+          <Link href="/refer-a-client">Refer a Client</Link>
           <Link href="/faq">FAQs</Link>
         </div>
         <div>
@@ -24,6 +24,7 @@ export default function Footer() {
         </div>
         <div>
           <h2>Connect</h2>
+          <Link href="/start">Start Secure Intake</Link>
           <a href={site.phoneHref}>{site.phone}</a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <span>Houston, Texas</span>

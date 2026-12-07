@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import CTA from "@/components/CTA";
-import { faqs, services, site } from "@/lib/site";
+import { faqs, insurances, services } from "@/lib/site";
 
 export default function Home() {
   const featuredServices = [
@@ -19,11 +19,11 @@ export default function Home() {
           <div className="editorial-hero-copy">
             <p className="eyebrow">Houston &amp; the Texas Gulf Coast</p>
             <span className="eyebrow-rule" aria-hidden="true" />
-            <h1>Behavioral health care built around real life.</h1>
+            <h1>Behavioral Health Care Built Around Real Life</h1>
             <p className="lede">Compassionate, structured support for individuals and families—in homes, schools, and communities.</p>
             <div className="button-row">
-              <a className="button button-square" href={site.intakeUrl} target="_blank" rel="noreferrer">Start secure intake</a>
-              <Link className="button button-square button-ghost-light" href="/contact">Contact our team</Link>
+              <Link className="button button-square" href="/start">Start Secure Intake</Link>
+              <Link className="button button-square button-ghost-light" href="/contact">Contact Our Team</Link>
             </div>
           </div>
         </div>
@@ -32,7 +32,7 @@ export default function Home() {
       <section className="intro-band">
         <div className="shell band-grid">
           <p className="eyebrow">Whole-person care</p>
-          <h2>Stability today. Confidence for what comes next.</h2>
+          <h2>Stability Today. Confidence for What Comes Next.</h2>
           <p>We partner with individuals, parents, caregivers, schools, and providers to make support practical, coordinated, and grounded in everyday life.</p>
         </div>
       </section>
@@ -42,7 +42,7 @@ export default function Home() {
           <div className="section-heading centered editorial-heading">
             <p className="eyebrow">What we offer</p>
             <span className="eyebrow-rule centered-rule" aria-hidden="true" />
-            <h2>Support for every stage</h2>
+            <h2>Support for Every Stage</h2>
             <p>Care begins with understanding what is happening now—and building a practical path forward together.</p>
           </div>
           <div className="editorial-service-grid">
@@ -69,14 +69,14 @@ export default function Home() {
           <div className="approach-copy-inner">
             <p className="eyebrow">Why Stone Oak</p>
             <span className="eyebrow-rule" aria-hidden="true" />
-            <h2>Care with strong roots and a clear direction.</h2>
+            <h2>Care With Strong Roots and a Clear Direction</h2>
             <p className="lede-small">Like an oak, lasting stability grows through strong roots: trustworthy relationships, practical skills, consistent support, and a plan families understand.</p>
             <div className="approach-points">
               <p><strong>Clinically guided</strong><span>Services follow an individualized plan shaped by qualified professionals.</span></p>
               <p><strong>Connected to real life</strong><span>Support happens across the settings where challenges and progress occur.</span></p>
               <p><strong>Clear and collaborative</strong><span>Families stay informed, involved, and connected to the next step.</span></p>
             </div>
-            <Link className="button button-square button-outline" href="/about">Our approach</Link>
+            <Link className="button button-square button-outline" href="/about">Our Approach</Link>
           </div>
         </div>
         <div className="approach-image">
@@ -84,11 +84,26 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section home-insurance">
+        <div className="shell">
+          <div className="section-heading centered editorial-heading">
+            <p className="eyebrow">Accepted Insurance</p>
+            <span className="eyebrow-rule centered-rule" aria-hidden="true" />
+            <h2>Coverage That Helps Open the Door to Care</h2>
+            <p>Stone Oak accepts the plans below. Benefits, authorization, network status, and eligibility are verified before enrollment.</p>
+          </div>
+          <div className="insurance-grid">
+            {insurances.map((insurance) => <Link className="insurance-card" key={insurance.slug} href={`/start/insurance/${insurance.slug}`}><span>Accepted Plan</span><strong>{insurance.name}</strong><small>Start With This Plan →</small></Link>)}
+          </div>
+          <div className="centered insurance-action"><Link className="button button-square button-outline" href="/start">View All Intake Options</Link></div>
+        </div>
+      </section>
+
       <section className="section">
         <div className="shell process-wrap">
-          <div className="section-heading centered"><p className="eyebrow">Getting started</p><h2>A simple path into care</h2></div>
+          <div className="section-heading centered"><p className="eyebrow">Getting Started</p><h2>A Simple Path Into Care</h2></div>
           <div className="process-grid">
-            {[["Share what you need", "Complete the secure intake form or call our team."], ["Confirm the fit", "We review eligibility, benefits, needs, and service availability."], ["Build the plan", "An assessment guides individualized goals and recommendations."], ["Grow with support", "Care is coordinated, monitored, and adjusted as needs change."]].map(([title, text], index) => (
+            {[["Share What You Need", "Complete the secure intake form or call our team."], ["Confirm the Fit", "We review eligibility, benefits, needs, and service availability."], ["Build the Plan", "An assessment guides individualized goals and recommendations."], ["Grow With Support", "Care is coordinated, monitored, and adjusted as needs change."]].map(([title, text], index) => (
               <article key={title}><span>{index + 1}</span><h3>{title}</h3><p>{text}</p></article>
             ))}
           </div>
@@ -97,7 +112,7 @@ export default function Home() {
 
       <section className="section faq-preview">
         <div className="shell faq-grid">
-          <div><p className="eyebrow">Common questions</p><h2>Clarity before care begins.</h2><p>Starting behavioral-health services can feel like a lot. These answers cover the most common first steps.</p><Link className="text-link" href="/faq">Read all FAQs →</Link></div>
+          <div><p className="eyebrow">Common Questions</p><h2>Clarity Before Care Begins</h2><p>Starting behavioral-health services can feel like a lot. These answers cover the most common first steps.</p><Link className="text-link" href="/faq">Read All FAQs →</Link></div>
           <div className="accordion-list">
             {faqs.slice(0, 4).map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
           </div>
