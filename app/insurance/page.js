@@ -5,6 +5,8 @@ import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import NetlifyForm from "@/components/NetlifyForm";
 import { faqSchema } from "@/lib/schema";
+import RelatedPosts from "@/components/RelatedPosts";
+import { postsForTopic } from "@/lib/blog";
 import { insurances, services, site } from "@/lib/site";
 
 export const metadata = {
@@ -63,6 +65,7 @@ export default function InsurancePage() {
           <FaqList items={insuranceFaqs} />
         </div>
       </section>
+      <RelatedPosts posts={postsForTopic("insurance")} eyebrow="Insurance Guides" title="Understand Your Coverage" />
       <JsonLd data={faqSchema(insuranceFaqs)} />
     </>
   );

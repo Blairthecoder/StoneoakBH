@@ -7,6 +7,8 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import { faqSchema, orgId } from "@/lib/schema";
+import RelatedPosts from "@/components/RelatedPosts";
+import { postsForService } from "@/lib/blog";
 import { getService, services, site } from "@/lib/site";
 
 export function generateStaticParams() { return services.map(({ slug }) => ({ slug })); }
@@ -28,6 +30,7 @@ export default async function ServiceDetail({ params }) {
   const service = getService(slug);
   if (!service) notFound();
   const related = service.related.map(getService).filter(Boolean);
+  const guides = postsForService(service.slug);
   const schema = {
     "@context": "https://schema.org",
     "@type": ["Service", "MedicalTherapy"],
@@ -66,14 +69,17 @@ export default async function ServiceDetail({ params }) {
         </div>
       </section>
       <section className="section soft-section">
-        <div className="shell two-column">
-          <div><p className="eyebrow">What to Expect</p><h2>A Clear, Collaborative Process</h2></div>
-          <ol className="steps-list">
-            <li><span>1</span><div><h3>Submit Your Inquiry</h3><p>Complete the secure intake form or call our team.</p></div></li>
-            <li><span>2</span><div><h3>Initial Review</h3><p>We review eligibility, insurance, and the most appropriate next step.</p></div></li>
-            <li><span>3</span><div><h3>Assessment &amp; Planning</h3><p>A detailed assessment shapes a personalized care plan.</p></div></li>
-            <li><span>4</span><div><h3>Ongoing Support</h3><p>Continuous guidance and monitoring keep progress on track.</p></div></li>
+        <div className="shell">
+          <div className="section-heading centered"><p className="eyebrow">How It Works</p><h2>How {service.title} Works at Stone Oak</h2></div>
+          <ol className="how-grid">
+            {service.howItWorks.map(([title, text], i) => <li key={title}><span>{i + 1}</span><h3>{title}</h3><p>{text}</p></li>)}
           </ol>
+        </div>
+      </section>
+      <section className="section">
+        <div className="shell two-column">
+          <div><p className="eyebrow">What to Expect</p><h2>What Families Can Expect</h2>{service.expect.map((p) => <p key={p}>{p}</p>)}</div>
+          <div><p className="eyebrow">Potential Benefits</p><h2 className="h3-size">How {service.title} May Help</h2><ul className="large-check-list single">{service.benefits.map((b) => <li key={b}>{b}</li>)}</ul><p className="note">Every person is different. Goals and progress are reviewed together and are not guaranteed.</p></div>
         </div>
       </section>
       <section className="section">
@@ -91,6 +97,7 @@ export default async function ServiceDetail({ params }) {
           </div>
         </div>
       </section>
+      <RelatedPosts posts={guides} eyebrow={`${service.title} Guides`} title={`Learn More About ${service.title}`} intro="Plain-language articles from our team to help you prepare and decide on next steps." />
       <CTA />
       <JsonLd data={schema} />
       <JsonLd data={faqSchema(service.faqs)} />

@@ -1,22 +1,36 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import CTA from "@/components/CTA";
-import { formatPostDate, posts } from "@/lib/blog";
-import { site } from "@/lib/site";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import FaqList from "@/components/FaqList";
+import JsonLd from "@/components/JsonLd";
+import RelatedPosts from "@/components/RelatedPosts";
+import RichText, { plainText } from "@/components/RichText";
+import { formatPostDate, getPost, posts, relatedPosts } from "@/lib/blog";
+import { faqSchema, orgId } from "@/lib/schema";
+import { getService, site } from "@/lib/site";
 
 export function generateStaticParams() { return posts.map(({ slug }) => ({ slug })); }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const post = posts.find((item) => item.slug === slug);
+  const post = getPost(slug);
   if (!post) return {};
-  return { title: post.title, description: post.description, alternates: { canonical: `/blog/${slug}` }, openGraph: { type: "article", title: post.title, description: post.description, publishedTime: post.date } };
+  return {
+    title: post.title,
+    description: post.description,
+    alternates: { canonical: `/blog/${slug}` },
+    openGraph: { type: "article", title: post.title, description: post.description, publishedTime: post.date, url: `${site.url}/blog/${slug}` },
+  };
 }
 
 export default async function BlogPost({ params }) {
   const { slug } = await params;
-  const post = posts.find((item) => item.slug === slug);
+  const post = getPost(slug);
   if (!post) notFound();
+  const service = post.service ? getService(post.service) : null;
+  const related = relatedPosts(post, 3);
+  const url = `${site.url}/blog/${post.slug}`;
   const schema = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -25,19 +39,26 @@ export default async function BlogPost({ params }) {
     datePublished: post.date,
     dateModified: post.date,
     author: { "@type": "Organization", name: site.name, url: site.url },
-    publisher: { "@id": `${site.url}/#organization` },
-    mainEntityOfPage: `${site.url}/blog/${post.slug}`,
+    publisher: { "@id": orgId },
+    mainEntityOfPage: url,
+    url,
+    keywords: post.keyword,
+    articleSection: post.category,
+    inLanguage: "en-US",
+    ...(service ? { about: { "@type": "Service", name: service.title, url: `${site.url}/services/${service.slug}`, provider: { "@id": orgId } } } : {}),
+    articleBody: [post.intro, ...post.sections.flatMap((s) => s.paragraphs.map(plainText))].join(" "),
   };
 
   return (
     <>
+      <Breadcrumbs items={[["Resources", "/blog"], [post.title, `/blog/${post.slug}`]]} />
       <article>
         <header className="article-hero">
           <div className="shell article-shell">
             <p className="eyebrow">{post.category}</p>
             <h1>{post.title}</h1>
             <p className="lede">{post.description}</p>
-            <div className="post-meta"><time dateTime={post.date}>{formatPostDate(post.date)}</time><span>{post.readTime}</span></div>
+            <div className="post-meta"><time dateTime={post.date}>{formatPostDate(post.date)}</time><span>{post.readTime}</span><span>By the {site.name} team</span></div>
           </div>
         </header>
         <div className="shell article-layout">
@@ -46,22 +67,47 @@ export default async function BlogPost({ params }) {
             {post.sections.map((section) => (
               <section key={section.heading}>
                 <h2>{section.heading}</h2>
-                {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                {section.paragraphs.map((paragraph) => <RichText key={paragraph} text={paragraph} />)}
               </section>
             ))}
-            <div className="medical-note"><strong>General Information Only</strong><p>This article is educational and is not medical advice, diagnosis, treatment, or a substitute for emergency care.</p></div>
+            {service && (
+              <aside className="service-callout">
+                <p className="eyebrow small">Related Service</p>
+                <h2><Link href={`/services/${service.slug}`}>{service.title} in Houston</Link></h2>
+                <p>{service.short}</p>
+                <div className="button-row"><Link className="button" href={`/services/${service.slug}`}>Learn About {service.title}</Link><Link className="text-link" href={`/start/service/${service.slug}`}>Start Secure Intake →</Link></div>
+              </aside>
+            )}
+            {post.topic === "insurance" && (
+              <aside className="service-callout">
+                <p className="eyebrow small">Check Your Coverage</p>
+                <h2><Link href="/insurance">Free Insurance &amp; Medicaid Verification</Link></h2>
+                <p>Stone Oak works with Texas Medicaid, Texas Children’s Health Plan, and other plans. We confirm benefits and authorization for you.</p>
+                <div className="button-row"><Link className="button" href="/insurance#verify">Verify My Insurance</Link></div>
+              </aside>
+            )}
+            {post.faqs?.length > 0 && (
+              <section className="article-faqs">
+                <h2>Frequently Asked Questions</h2>
+                <FaqList items={post.faqs} />
+              </section>
+            )}
+            <div className="medical-note"><strong>General Information Only</strong><p>This article is educational and is not medical advice, diagnosis, or treatment. If anyone is in immediate danger, call 911. For a mental health crisis, call or text 988.</p></div>
           </div>
           <aside className="article-sidebar">
             <p className="eyebrow small">Take the Next Step</p>
             <h2>Talk With Stone Oak</h2>
             <p>Tell us what support you are looking for. We will review service fit, location, insurance, and availability.</p>
-            <Link className="button" href="/start">Start Secure Intake</Link>
-            <Link className="text-link" href="/services">Explore Services</Link>
+            <Link className="button" href={service ? `/start/service/${service.slug}` : "/start"}>Start Secure Intake</Link>
+            <a className="text-link" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
+            <Link className="text-link" href="/find-care">Find the Right Support →</Link>
           </aside>
         </div>
       </article>
+      <RelatedPosts posts={related} title="Keep Reading" />
       <CTA />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <JsonLd data={schema} />
+      {post.faqs?.length > 0 && <JsonLd data={faqSchema(post.faqs)} />}
     </>
   );
 }

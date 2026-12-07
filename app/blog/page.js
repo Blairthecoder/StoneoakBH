@@ -1,32 +1,52 @@
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import CTA from "@/components/CTA";
-import { formatPostDate, posts } from "@/lib/blog";
+import JsonLd from "@/components/JsonLd";
+import { clusterLabels, posts, postsForService, postsForTopic } from "@/lib/blog";
+import { services, site } from "@/lib/site";
 
 export const metadata = {
-  title: "Behavioral Health Blog for Houston and Texas",
-  description: "Practical guidance about telehealth, counseling, behavioral health services, insurance, and getting started with care in Houston and across Texas.",
+  title: "Behavioral Health Resources for Houston Families",
+  description: "Guides on behavioral health assessments, skills training, case management, counseling, psychosocial rehabilitation, crisis support, and Medicaid in Houston.",
   alternates: { canonical: "/blog" },
 };
 
 export default function BlogPage() {
+  const clusters = [
+    ...services.map((s) => ({ id: s.slug, label: clusterLabels[s.slug], pillar: `/services/${s.slug}`, pillarLabel: s.title, items: postsForService(s.slug) })),
+    { id: "insurance", label: clusterLabels.insurance, pillar: "/insurance", pillarLabel: "Insurance & Medicaid", items: postsForTopic("insurance") },
+  ].filter((c) => c.items.length);
+  const listSchema = { "@context": "https://schema.org", "@type": "CollectionPage", name: "Stone Oak Behavioral Health Resources", url: `${site.url}/blog`, hasPart: posts.map((p) => ({ "@type": "Article", headline: p.title, url: `${site.url}/blog/${p.slug}` })) };
   return (
     <>
-      <PageHero eyebrow="Stone Oak Resources" title="Behavioral Health Guidance for Texas Families" intro="Clear, practical information about telehealth, services, insurance, and the first steps into behavioral health care." />
-      <section className="section">
-        <div className="shell blog-grid">
-          {posts.map((post) => (
-            <article className="blog-card" key={post.slug}>
-              <p className="eyebrow small">{post.category}</p>
-              <h2><Link href={`/blog/${post.slug}`}>{post.title}</Link></h2>
-              <p>{post.description}</p>
-              <div className="post-meta"><time dateTime={post.date}>{formatPostDate(post.date)}</time><span>{post.readTime}</span></div>
-              <Link className="text-link" href={`/blog/${post.slug}`}>Read Article</Link>
-            </article>
-          ))}
-        </div>
-      </section>
+      <Breadcrumbs items={[["Resources", "/blog"]]} />
+      <PageHero eyebrow="Stone Oak Resources" title="Behavioral Health Guidance for Texas Families" intro="Practical, plain-language guides organized by service, so you can learn what each type of support involves and who it helps." />
+      <nav className="shell cluster-nav" aria-label="Resource topics">
+        {clusters.map((c) => <a key={c.id} href={`#${c.id}`}>{c.label}</a>)}
+      </nav>
+      {clusters.map((c, idx) => (
+        <section className={`section cluster-section${idx % 2 ? " soft-section" : ""}`} id={c.id} key={c.id}>
+          <div className="shell">
+            <div className="section-heading split-heading">
+              <div><p className="eyebrow">{c.label}</p><h2>{c.label} Guides</h2></div>
+              <Link className="text-link" href={c.pillar}>Explore {c.pillarLabel} →</Link>
+            </div>
+            <div className="related-grid">
+              {c.items.map((post) => (
+                <article className="blog-card compact" key={post.slug}>
+                  <p className="eyebrow small">{post.readTime}</p>
+                  <h3><Link href={`/blog/${post.slug}`}>{post.title}</Link></h3>
+                  <p>{post.description}</p>
+                  <Link className="text-link" href={`/blog/${post.slug}`} aria-label={`Read: ${post.title}`}>Read Article →</Link>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      ))}
       <CTA />
+      <JsonLd data={listSchema} />
     </>
   );
 }
