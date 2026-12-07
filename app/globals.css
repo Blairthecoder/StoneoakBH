@@ -283,7 +283,7 @@ p { color: var(--muted); }
   .desktop-cta { display: none; }
   .hero { padding: 65px 0 75px; }
   .editorial-hero { min-height: 690px; }
-  .editorial-hero-image { object-position: 66% center; }
+  .editorial-hero-image { object-position: 88% center; }
   .editorial-hero-overlay { background: linear-gradient(90deg, rgba(251,246,238,.98) 0%, rgba(251,246,238,.91) 62%, rgba(251,246,238,.48) 100%); }
   .editorial-hero-inner { align-items: end; padding-block: 80px; }
   .editorial-hero-copy { max-width: 540px; }
