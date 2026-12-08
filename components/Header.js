@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useRef } from "react";
 import { services } from "@/lib/site";
 
 const links = [
@@ -11,6 +14,19 @@ const links = [
 ];
 
 export default function Header() {
+  const desktopServicesMenu = useRef(null);
+  const mobileMenu = useRef(null);
+  const mobileServicesMenu = useRef(null);
+
+  const closeDesktopServices = () => {
+    if (desktopServicesMenu.current) desktopServicesMenu.current.open = false;
+  };
+
+  const closeMobileNavigation = () => {
+    if (mobileServicesMenu.current) mobileServicesMenu.current.open = false;
+    if (mobileMenu.current) mobileMenu.current.open = false;
+  };
+
   return (
     <>
       <div className="crisis-bar">
@@ -26,27 +42,27 @@ export default function Header() {
           </Link>
           <nav className="desktop-nav" aria-label="Primary navigation">
             <Link href="/about">About</Link>
-            <details className="nav-dropdown">
+            <details className="nav-dropdown" ref={desktopServicesMenu}>
               <summary>Services</summary>
               <div className="nav-dropdown-panel">
-                <Link className="nav-dropdown-all" href="/services">View All Services</Link>
-                {services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.navTitle}</Link>)}
+                <Link className="nav-dropdown-all" href="/services" onClick={closeDesktopServices}>View All Services</Link>
+                {services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`} onClick={closeDesktopServices}>{service.navTitle}</Link>)}
               </div>
             </details>
             {links.slice(1).map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
           </nav>
           <Link className="button button-small desktop-cta" href="/start">Start Intake</Link>
-          <details className="mobile-menu">
+          <details className="mobile-menu" ref={mobileMenu}>
             <summary aria-label="Open navigation">Menu</summary>
             <nav aria-label="Mobile navigation">
-              <Link href="/about">About</Link>
-              <details className="mobile-services-menu">
+              <Link href="/about" onClick={closeMobileNavigation}>About</Link>
+              <details className="mobile-services-menu" ref={mobileServicesMenu}>
                 <summary>Services</summary>
-                <Link href="/services">View All Services</Link>
-                {services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.navTitle}</Link>)}
+                <Link href="/services" onClick={closeMobileNavigation}>View All Services</Link>
+                {services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`} onClick={closeMobileNavigation}>{service.navTitle}</Link>)}
               </details>
-              {links.slice(1).map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
-              <Link href="/start">Start Intake</Link>
+              {links.slice(1).map(([label, href]) => <Link key={href} href={href} onClick={closeMobileNavigation}>{label}</Link>)}
+              <Link href="/start" onClick={closeMobileNavigation}>Start Intake</Link>
             </nav>
           </details>
         </div>
