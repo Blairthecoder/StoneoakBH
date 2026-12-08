@@ -13,6 +13,16 @@
 - [Referral information](https://stoneoakbh.com/refer-a-client)
 - [Image credits](https://stoneoakbh.com/image-credits)
 
+## Service pages
+- [Behavioral health assessments](https://stoneoakbh.com/services/behavioral-health-assessments)
+- [Skills training and development](https://stoneoakbh.com/services/skills-training)
+- [Targeted case management](https://stoneoakbh.com/services/targeted-case-management)
+- [Individual and family counseling](https://stoneoakbh.com/services/counseling-services)
+- [Psychosocial rehabilitation](https://stoneoakbh.com/services/psychosocial-rehabilitation)
+- [Crisis support and stabilization](https://stoneoakbh.com/services/crisis-support)
+
+Each service is subject to assessment, eligibility, clinical fit, coverage, authorization, telehealth appropriateness, and availability. Stone Oak does not provide in-person services or emergency care.
+
 ## Insurance
 Stone Oak accepts Aetna, Cigna, Blue Cross Blue Shield, and Medicaid, subject to benefit verification, network status, authorization, eligibility, clinical fit, and service availability.
 
