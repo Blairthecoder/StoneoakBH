@@ -48,7 +48,7 @@ export default function Home() {
             <p className="eyebrow">What we offer</p>
             <span className="eyebrow-rule centered-rule" aria-hidden="true" />
             <h2>Support for Every Stage</h2>
-            <p>Care begins with understanding what is happening now—and building a practical path forward together.</p>
+            <p>Care begins with understanding what is happening now and building a practical path forward together.</p>
           </div>
           <div className="editorial-service-grid">
             {featuredServices.map((service) => (

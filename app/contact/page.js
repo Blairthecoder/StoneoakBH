@@ -5,7 +5,7 @@ export const metadata = { title: "Contact Stone Oak Behavioral Health", descript
 
 export default function ContactPage() {
   return <>
-    <PageHero eyebrow="Contact Stone Oak" title="Let’s Talk About the Next Step" intro="Call, email, or send a general inquiry. Please use the secure intake form—not this contact form—for clinical or health information." />
+    <PageHero eyebrow="Contact Stone Oak" title="Let’s Talk About the Next Step" intro="Call, email, or send a general inquiry. Please use the secure intake form, not this contact form, for clinical or health information." />
     <section className="section"><div className="shell contact-grid">
       <div className="contact-panel">
         <p className="eyebrow light">Connect With Us</p><h2>We’re Here to Help You Understand Your Options</h2>
