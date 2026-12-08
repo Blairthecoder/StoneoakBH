@@ -3,7 +3,7 @@ import CTA from "@/components/CTA";
 import PageHero from "@/components/PageHero";
 import { site } from "@/lib/site";
 
-export const metadata = { title: "Refer a Client", description: "Referral information for schools, pediatricians, case managers, community organizations, and other partners serving Houston-area families.", alternates: { canonical: "/refer-a-client" } };
+export const metadata = { title: "Refer a Client", description: "Referral information for schools, pediatricians, case managers, and other partners connecting Texas clients with telehealth behavioral health services.", alternates: { canonical: "/refer-a-client" } };
 
 export default function ReferClientPage() {
   return <>
@@ -11,7 +11,7 @@ export default function ReferClientPage() {
     <section className="section"><div className="shell referral-grid">
       <div>
         <p className="eyebrow">Before Referring</p><h2>Help Us Make the Handoff Clear</h2>
-        <p>Confirm that the individual or legal guardian is aware of the referral and agrees to be contacted. Our team will review service fit, geographic availability, insurance, authorization, and next steps.</p>
+        <p>Confirm that the individual or legal guardian is aware of the referral and agrees to be contacted. Our team will review telehealth fit, the client’s Texas location, insurance, authorization, and next steps.</p>
         <ol className="steps-list">
           <li><span>1</span><div><h3>Share the Secure Intake</h3><p>The individual or guardian can complete the secure intake form directly.</p></div></li>
           <li><span>2</span><div><h3>Call With General Questions</h3><p>Partners may call {site.phone} to discuss service categories and referral workflow without sharing protected health information.</p></div></li>

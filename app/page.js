@@ -19,10 +19,10 @@ export default function Home() {
         <div className="editorial-hero-overlay" />
         <div className="shell editorial-hero-inner">
           <div className="editorial-hero-copy">
-            <p className="eyebrow">Houston Care &amp; Texas Telehealth</p>
+            <p className="eyebrow">Houston-Based &amp; Texas-Wide Telehealth</p>
             <span className="eyebrow-rule" aria-hidden="true" />
             <h1>Behavioral Health Care Built Around Real Life</h1>
-            <p className="lede">Compassionate behavioral health support for individuals and families—locally in Greater Houston and through telehealth across Texas.</p>
+            <p className="lede">Compassionate behavioral health support delivered by secure telehealth across Texas. Stone Oak is based in Houston and does not provide in-person services.</p>
             <div className="button-row">
               <Link className="button button-square" href="/start">Start Secure Intake</Link>
               <Link className="button button-square button-ghost-light" href="/contact">Contact Our Team</Link>
@@ -75,7 +75,7 @@ export default function Home() {
             <p className="lede-small">Like an oak, lasting stability grows through strong roots: trustworthy relationships, practical skills, consistent support, and a plan families understand.</p>
             <div className="approach-points">
               <p><strong>Clinically guided</strong><span>Services follow an individualized plan shaped by qualified professionals.</span></p>
-              <p><strong>Connected to real life</strong><span>Support happens across the settings where challenges and progress occur.</span></p>
+              <p><strong>Designed for real life</strong><span>Secure telehealth makes it easier to connect care with the challenges and progress of everyday life.</span></p>
               <p><strong>Clear and collaborative</strong><span>Families stay informed, involved, and connected to the next step.</span></p>
             </div>
             <Link className="button button-square button-outline" href="/about">Our Approach</Link>

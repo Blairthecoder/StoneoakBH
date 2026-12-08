@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 export const metadata = {
   title: "About Our Behavioral Health Team",
-  description: "Learn about Stone Oak Behavioral Health’s mission, approach, and commitment to individuals and families across Houston and the Gulf Coast.",
+  description: "Learn about Stone Oak Behavioral Health’s mission, Houston-based team, and telehealth care for individuals and families across Texas.",
   alternates: { canonical: "/about" },
 };
 
@@ -32,7 +32,7 @@ export default function AboutPage() {
       </section>
       <section className="section soft-section">
         <div className="shell trust-contact">
-          <div><p className="eyebrow">Contact Information</p><h2>A Local Team With Texas-Wide Telehealth Access</h2><p>Connect with Stone Oak for general questions about services, insurance, eligibility, or the intake process.</p></div>
+          <div><p className="eyebrow">Contact Information</p><h2>Based in Houston. Serving Texas by Telehealth.</h2><p>Stone Oak provides services by secure telehealth only; in-person appointments are not available. Connect with us for questions about services, insurance, eligibility, or intake.</p></div>
           <address>
             <a href={`mailto:${site.email}`}>{site.email}</a>
             <a href={site.phoneHref}>{site.phone}</a>

@@ -5,15 +5,15 @@ import { site } from "@/lib/site";
 
 export const metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "Behavioral Health Services in Houston | Stone Oak", template: "%s | Stone Oak Behavioral Health" },
-  description: "Local behavioral health services in Houston and telehealth support across Texas for individuals and families.",
+  title: { default: "Texas Telehealth Behavioral Health | Stone Oak", template: "%s | Stone Oak Behavioral Health" },
+  description: "Houston-based Stone Oak provides secure telehealth behavioral health services for individuals and families across Texas. No in-person services.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: site.name,
-    title: "Behavioral Health Services in Houston | Stone Oak",
-    description: "Local behavioral health services in Houston and secure telehealth support for individuals and families across Texas.",
+    title: "Texas Telehealth Behavioral Health | Stone Oak",
+    description: "Houston-based behavioral health care delivered by secure telehealth across Texas. No in-person services.",
     url: site.url,
     images: [{ url: "/images/hero-counseling.jpg", width: 1800, height: 1200, alt: "A Black client meeting with a behavioral health professional" }],
   },
@@ -23,14 +23,14 @@ export const metadata = {
 
 const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": ["Organization", "MedicalBusiness"],
+  "@type": ["Organization", "MedicalOrganization"],
   "@id": `${site.url}/#organization`,
   name: site.name,
   url: site.url,
   logo: `${site.url}/images/stone-oak-logo-behavioral-health.png`,
   email: site.email,
   telephone: "+1-281-896-3537",
-  areaServed: ["Houston", "Galveston", "Texas Gulf Coast", "Texas"],
+  areaServed: "Texas",
   address: { "@type": "PostalAddress", addressLocality: "Houston", addressRegion: "TX", addressCountry: "US" },
   openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "17:00" }],
 };

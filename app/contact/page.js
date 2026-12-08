@@ -1,7 +1,7 @@
 import PageHero from "@/components/PageHero";
 import { site } from "@/lib/site";
 
-export const metadata = { title: "Contact Stone Oak Behavioral Health", description: "Contact Stone Oak Behavioral Health in Houston. Call 281-896-3537 or send a general inquiry about services and eligibility.", alternates: { canonical: "/contact" } };
+export const metadata = { title: "Contact Stone Oak Behavioral Health", description: "Contact our Houston-based telehealth behavioral health team. Call 281-896-3537 or send a general inquiry about Texas services and eligibility.", alternates: { canonical: "/contact" } };
 
 export default function ContactPage() {
   return <>
@@ -10,7 +10,7 @@ export default function ContactPage() {
       <div className="contact-panel">
         <p className="eyebrow light">Connect With Us</p><h2>We’re Here to Help You Understand Your Options</h2>
         <a href={site.phoneHref}>{site.phone}</a><a href={`mailto:${site.email}`}>{site.email}</a>
-        <p>Houston, Texas<br />Monday–Friday, 9 AM–5 PM</p>
+        <p>Based in Houston, Texas<br />Telehealth services only<br />Monday–Friday, 9 AM–5 PM</p>
         <div className="emergency-note"><strong>Need Immediate Help?</strong><span>Call 911 for immediate danger. Call or text 988 for crisis support.</span></div>
       </div>
       <form className="contact-form" name="general-inquiry" method="POST" action="/thank-you" data-netlify="true">

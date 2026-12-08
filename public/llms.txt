@@ -1,6 +1,6 @@
 # Stone Oak Behavioral Health
 
-> Stone Oak Behavioral Health provides structured, community-based behavioral health services for individuals and families across Houston, Galveston, and nearby Texas Gulf Coast communities.
+> Stone Oak Behavioral Health is based in Houston, Texas, and provides structured behavioral health services exclusively by secure telehealth to eligible clients across Texas.
 
 ## Primary pages
 - [Home](https://stoneoakbh.com/)
@@ -17,7 +17,7 @@
 Stone Oak accepts Aetna, Cigna, Blue Cross Blue Shield, and Medicaid, subject to benefit verification, network status, authorization, eligibility, clinical fit, and service availability.
 
 ## Service area
-Stone Oak provides local behavioral health services in Greater Houston and nearby Gulf Coast communities, with telehealth options across Texas when appropriate for the client and requested service.
+Stone Oak is based in Houston and serves eligible clients across Texas exclusively through secure telehealth. Stone Oak does not provide in-person services.
 
 ## Important safety information
 Stone Oak Behavioral Health is not an emergency department. For immediate danger, call 911. In the United States, call or text 988 for the Suicide & Crisis Lifeline.
