@@ -1,3 +1,5 @@
+@font-face { font-family: "Public Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/public-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("/fonts/source-serif-4-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
   --ink: #143b3d;
@@ -64,6 +66,7 @@ p { color: var(--muted); }
 .nav-dropdown-panel a::after { display: none; }
 .nav-dropdown-panel .nav-dropdown-all { margin-bottom: 4px; color: var(--teal); font-weight: 600; }
 .mobile-menu { display: none; }
+.mobile-action-bar { display: none; }
 .header-phone { color: var(--ink-dark); font-size: .95rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .header-phone:hover { color: var(--teal); }
 .hero-proof { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 36px 0 0; padding: 22px 0 0; list-style: none; border-top: 1px solid rgba(8,43,45,.14); color: var(--ink); font-size: .92rem; }
@@ -436,6 +439,10 @@ p { color: var(--muted); }
   .nav-wrap { min-height: 72px; }
   .brand { width: 185px; }
   .desktop-cta, .header-phone { display: none; }
+  .mobile-action-bar { position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,253,249,.97); border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(8,43,45,.06); }
+  .mobile-action-bar .button { min-height: 46px; padding-inline: 10px; font-size: .9rem; white-space: nowrap; }
+  .mobile-action-bar .button-outline { background: white; }
+  body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
   .hero-proof { gap: 8px; flex-direction: column; }
   .hero-proof-phone { display: list-item; }
   .hero { padding: 65px 0 75px; }
