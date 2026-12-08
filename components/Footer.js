@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="shell footer-grid">
         <div>
           <Image className="footer-logo" src="/images/stone-oak-logo.png" alt="Stone Oak Behavioral Health" width={476} height={150} />
-          <p>{site.tagline} In-home, in-school, and community behavioral health services for children and families in Houston, Galveston, and the Texas Gulf Coast.</p>
+          <p>{site.tagline} Telehealth behavioral health services for children, adults, and families. Houston-based, serving clients across Texas.</p>
           <p className="footer-note">Stone Oak is not an emergency service. For immediate danger, call 911. For a mental health crisis, call or text 988.</p>
         </div>
         <div>

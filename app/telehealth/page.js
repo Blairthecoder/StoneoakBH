@@ -8,12 +8,12 @@ import NetlifyForm from "@/components/NetlifyForm";
 import RelatedPosts from "@/components/RelatedPosts";
 import { faqSchema, orgId } from "@/lib/schema";
 import { postsForTopic } from "@/lib/blog";
-import { telehealthFaqs } from "@/lib/telehealth";
+import { telehealthBenefits, telehealthFaqs } from "@/lib/telehealth";
 import { insurances, services, site } from "@/lib/site";
 
 export const metadata = {
   title: "Telehealth Behavioral Health Services in Texas",
-  description: "Secure telehealth counseling and behavioral health visits for children, teens, adults, and families anywhere in Texas. Medicaid accepted. Request a visit.",
+  description: "All Stone Oak services by secure telehealth: counseling, assessments, skills training, and case management for ages 4–74 across Texas. Medicaid accepted.",
   alternates: { canonical: "/telehealth" },
 };
 
@@ -31,17 +31,17 @@ export default function TelehealthPage() {
     "@id": `${site.url}/telehealth#service`,
     name: "Telehealth Behavioral Health Services",
     serviceType: "Telehealth behavioral health",
-    description: "Secure video visits for counseling and select assessment, case management, and follow-up behavioral health services for clients located in Texas.",
+    description: "Telehealth-only behavioral health services by secure video and phone, including assessments, counseling, skills training, case management, psychosocial rehabilitation, and crisis support for clients located in Texas.",
     provider: { "@id": orgId },
     areaServed: { "@type": "State", name: "Texas" },
     audience: { "@type": "PeopleAudience", suggestedMinAge: 4, suggestedMaxAge: 74 },
-    availableChannel: { "@type": "ServiceChannel", name: "Telehealth (secure video)", serviceUrl: `${site.url}/telehealth`, servicePhone: site.phoneE164, serviceLocation: { "@type": "VirtualLocation", url: `${site.url}/telehealth` } },
+    availableChannel: { "@type": "ServiceChannel", name: "Telehealth (secure video and phone)", serviceUrl: `${site.url}/telehealth`, servicePhone: site.phoneE164, serviceLocation: { "@type": "VirtualLocation", url: `${site.url}/telehealth` } },
     url: `${site.url}/telehealth`,
   };
   return (
     <>
       <Breadcrumbs items={[["Telehealth", "/telehealth"]]} />
-      <PageHero eyebrow="Telehealth Across Texas" title="Telehealth Behavioral Health Services in Texas" intro="Meet with a Stone Oak professional by secure video from home, anywhere in Texas. Counseling and select assessment, case management, and follow-up visits, for ages 4 to 74. Medicaid accepted." />
+      <PageHero eyebrow="Telehealth Across Texas" title="Telehealth Behavioral Health Services in Texas" intro="Stone Oak is a telehealth-only practice. Every service happens by secure video from home, for ages 4 to 74, anywhere in Texas. No commute, no waiting room. Medicaid accepted." />
       <section className="section">
         <div className="shell">
           <div className="section-heading centered"><p className="eyebrow">How It Works</p><h2>Getting Started With Telehealth</h2></div>
@@ -50,22 +50,17 @@ export default function TelehealthPage() {
       </section>
       <section className="section soft-section">
         <div className="shell">
-          <div className="section-heading centered"><p className="eyebrow">Services</p><h2>What You Can Do by Telehealth</h2><p>Your care team recommends the best format for each service. Many families combine telehealth with in-person support.</p></div>
+          <div className="section-heading centered"><p className="eyebrow">Services</p><h2>Every Service, by Telehealth</h2><p>Here is how each service works by secure video.</p></div>
           <div className="service-grid wide">
             {services.map((s) => <article className="service-card" key={s.slug}><p className="eyebrow small">{s.eyebrow}</p><h3><Link href={`/services/${s.slug}`}>{s.title}</Link></h3><p>{s.telehealth}</p><Link className="card-link" href={`/services/${s.slug}`}>Explore {s.title} →</Link></article>)}
           </div>
         </div>
       </section>
       <section className="section">
-        <div className="shell two-column">
-          <div><p className="eyebrow">Is Telehealth Right for You?</p><h2>When Telehealth Fits, and When In Person Is Better</h2></div>
-          <div>
-            <h3>Telehealth often works well for</h3>
-            <ul className="check-list"><li>Counseling for teens, adults, and families</li><li>Busy schedules, school, and work</li><li>Families outside Houston or without reliable transportation</li><li>Follow-up and check-in appointments</li></ul>
-            <h3>In-person care may be better for</h3>
-            <ul className="check-list"><li>Young children who need hands-on skills practice</li><li>Goals that need to be practiced at home, school, or in the community</li><li>Situations where privacy at home is hard to find</li><li>Any situation involving immediate safety concerns (call 911 or 988)</li></ul>
-            <p>Read more: <Link className="inline-link" href="/blog/telehealth-vs-in-person-behavioral-health">telehealth vs. in-person care</Link>.</p>
-          </div>
+        <div className="shell">
+          <div className="section-heading centered"><p className="eyebrow">Benefits</p><h2>Why Families Choose Telehealth</h2></div>
+          <div className="benefit-grid">{telehealthBenefits.map(([t, d]) => <article key={t}><h3>{t}</h3><p>{d}</p></article>)}</div>
+          <p className="centered note">Read more: <Link className="inline-link" href="/blog/benefits-of-telehealth-behavioral-health">the benefits of telehealth behavioral health</Link>.</p>
         </div>
       </section>
       <section className="section soft-section" id="request">

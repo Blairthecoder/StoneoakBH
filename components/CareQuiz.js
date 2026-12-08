@@ -16,7 +16,7 @@ const steps = [
     ["unsure", "I’m not sure what kind of help is needed"],
   ] },
   { id: "assessed", q: "Has there been a behavioral health assessment in the past year?", options: [["yes", "Yes"], ["no", "No"], ["unsure", "Not sure"]] },
-  { id: "setting", q: "Where would support work best?", options: [["home", "At home"], ["school", "At school"], ["community", "In the community"], ["telehealth", "Telehealth (video)"], ["any", "No preference"]] },
+  { id: "setting", q: "When do video sessions work best for you?", options: [["school-day", "During the school or work day"], ["after", "After school or work"], ["flexible", "I’m flexible"]] },
   { id: "coverage", q: "How do you plan to pay for care?", options: [["medicaid", "Texas Medicaid / CHIP"], ["tchp", "Texas Children’s Health Plan"], ["commercial", "Private insurance"], ["unsure", "Not sure yet"]] },
 ];
 
@@ -79,7 +79,7 @@ export default function CareQuiz() {
       commercial: "We will check whether your plan is in network and what your benefits cover.",
       unsure: "Not sure about coverage? Our team can help you check your options.",
     }[answers.coverage];
-    const settingNote = answers.setting === "telehealth" ? (primary.telehealth || "Telehealth may be available when it fits the person’s needs and the service plan.") : answers.setting && answers.setting !== "any" ? `Many services can be provided ${answers.setting === "home" ? "in the home" : answers.setting === "school" ? "at school" : "in the community"} when eligible.` : null;
+    const settingNote = `${primary.telehealth} We’ll share available appointment times during intake.`;
     return (
       <div className="quiz-card">
         <p className="eyebrow">Your suggested starting point</p>
@@ -89,11 +89,11 @@ export default function CareQuiz() {
         <ul className="check-list">
           {settingNote && <li>{settingNote}</li>}
           {coverageNote && <li>{coverageNote}</li>}
-          <li>We serve {site.ages} in Houston, Galveston, and nearby Gulf Coast communities.</li>
+          <li>All services are by secure telehealth for {site.ages} located in Texas. No commute needed.</li>
         </ul>
         <div className="button-row">
           <Link className="button" href={`/start/service/${(needsAssessment ? assessment : primary).slug}`}>Start Secure Intake</Link>
-          {answers.setting === "telehealth" ? <Link className="button button-outline" href="/telehealth#request">Request a Telehealth Visit</Link> : <Link className="button button-outline" href="/insurance#verify">Verify My Insurance</Link>}
+          <Link className="button button-outline" href="/telehealth#request">Request a Telehealth Visit</Link>
           <a className="button button-outline" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
         </div>
         <p className="note">This tool offers general guidance only. It is not a diagnosis or medical advice, and your answers are not saved or sent anywhere.</p>

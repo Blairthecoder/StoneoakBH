@@ -1,6 +1,6 @@
 # Stone Oak Behavioral Health
 
-> Stone Oak Behavioral Health is a Houston, Texas behavioral health provider offering telehealth across Texas plus in-home, in-school, and community services for children, adolescents, adults, and families (ages 4 to 74) in Houston, Galveston, and surrounding Texas Gulf Coast communities. Tagline: "Rooted in purpose. Grown into strength."
+> Stone Oak Behavioral Health is a Houston, Texas behavioral health provider offering telehealth-only behavioral health services across Texas for children, adolescents, adults, and families (ages 4 to 74) in Houston, Galveston, and surrounding Texas Gulf Coast communities. Tagline: "Rooted in purpose. Grown into strength."
 
 ## Key facts
 - Phone: 281-896-3537
@@ -8,9 +8,9 @@
 - Location: Houston, Texas
 - Hours: Monday–Friday, 9 AM–5 PM
 - Ages served: 4 to 74
-- Telehealth: secure video visits for clients located anywhere in Texas; individual and family counseling plus select assessment, intake, case management, and follow-up appointments (https://stoneoakbh.com/telehealth)
-- In-person settings: home, school, community in Houston, Galveston, and nearby Gulf Coast communities
-- Service area: Houston, Galveston, Harris County, Galveston County, Texas Gulf Coast; telehealth across Texas when appropriate
+- Delivery: telehealth only (secure video and phone). No in-person visits. All services are available by telehealth for clients located in Texas (https://stoneoakbh.com/telehealth)
+- Telehealth benefits: no commute or waiting room, flexible scheduling, care from a private familiar space, family members can join from different locations
+- Service area: Houston-based; serves Houston, Galveston, the Gulf Coast, and clients across Texas by telehealth
 - Insurance: Texas Medicaid, Texas Children's Health Plan, and other plans (Aetna, Cigna, Blue Cross Blue Shield), subject to verification, network status, authorization, and eligibility
 - Owners: Darius Batton (Owner & Professional Mentor, former QMHP) and Tamar Batton (Owner, Registered Nurse & Psychiatric Nurse Practitioner)
 - Clinical model: services guided by licensed clinicians, overseen by medical providers, and provided by qualified mental health professionals; HIPAA-compliant practices
@@ -20,7 +20,7 @@
 - [Skills Training & Development](https://stoneoakbh.com/services/skills-training): emotional regulation, communication, daily living and social skills
 - [Targeted Case Management](https://stoneoakbh.com/services/targeted-case-management): care coordination, referral and linkage, resource navigation, Medicaid onboarding support
 - [Individual & Family Counseling](https://stoneoakbh.com/services/counseling-services)
-- [Psychosocial Rehabilitation](https://stoneoakbh.com/services/psychosocial-rehabilitation): symptom self-management, social skills, community integration
+- [Psychosocial Rehabilitation](https://stoneoakbh.com/services/psychosocial-rehabilitation): symptom self-management, social skills, independence
 - [Crisis Support & Stabilization](https://stoneoakbh.com/services/crisis-support): rapid assessment, de-escalation, stabilization (not an emergency service)
 
 ## Get started
@@ -32,7 +32,7 @@
 - [Contact](https://stoneoakbh.com/contact)
 
 ## Guides (topic clusters)
-- [Telehealth vs. in-person behavioral health](https://stoneoakbh.com/blog/telehealth-vs-in-person-behavioral-health)
+- [Benefits of telehealth behavioral health](https://stoneoakbh.com/blog/benefits-of-telehealth-behavioral-health)
 - [Does Texas Medicaid cover telehealth behavioral health](https://stoneoakbh.com/blog/does-texas-medicaid-cover-telehealth-behavioral-health)
 - [Child behavioral health assessments: what to expect](https://stoneoakbh.com/blog/what-to-expect-child-behavioral-health-assessment)
 - [Emotional regulation skills for kids](https://stoneoakbh.com/blog/emotional-regulation-skills-for-kids)

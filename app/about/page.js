@@ -8,7 +8,7 @@ import { ownersStory, site, values } from "@/lib/site";
 
 export const metadata = {
   title: "About Us: Owners, Mission & Values",
-  description: "Meet Darius and Tamar Batton, owners of Stone Oak Behavioral Health in Houston. Learn our mission, vision, and values for in-home and community care.",
+  description: "Meet Darius and Tamar Batton, owners of Stone Oak Behavioral Health in Houston. Learn our mission, vision, and values for telehealth care across Texas.",
   alternates: { canonical: "/about" },
 };
 
@@ -16,7 +16,7 @@ export default function AboutPage() {
   return (
     <>
       <Breadcrumbs items={[["About", "/about"]]} />
-      <PageHero eyebrow="About Stone Oak" title="Built on Purpose and Compassion" intro="In-home, school, and community behavioral health services for children and families, centered on long-term growth, stability, and meaningful transformation." />
+      <PageHero eyebrow="About Stone Oak" title="Built on Purpose and Compassion" intro="Telehealth behavioral health services for children and families across Texas, centered on long-term growth, stability, and meaningful transformation." />
       <section className="section">
         <div className="shell image-copy-grid reverse">
           <div>
@@ -41,7 +41,7 @@ export default function AboutPage() {
       </section>
       <section className="section soft-section">
         <div className="shell values-grid">
-          <article><p className="eyebrow small">Our Mission</p><h2>Support That Strengthens Daily Life</h2><p>To provide in-home, in-school, and community behavioral health services that support children and families in achieving emotional stability, personal growth, and independence through structured care, guidance, and meaningful long-term support.</p></article>
+          <article><p className="eyebrow small">Our Mission</p><h2>Support That Strengthens Daily Life</h2><p>To provide accessible telehealth behavioral health services that support children and families in achieving emotional stability, personal growth, and independence through structured care, guidance, and meaningful long-term support.</p></article>
           <article><p className="eyebrow small">Our Vision</p><h2>Stronger Generations</h2><p>To build a trusted behavioral health foundation where individuals and families grow with confidence, develop resilience, and achieve lasting stability through consistent support, community impact, and purpose-driven care.</p></article>
         </div>
       </section>
@@ -53,7 +53,7 @@ export default function AboutPage() {
       </section>
       <section className="section">
         <div className="shell trust-contact">
-          <div><p className="eyebrow">Contact Information</p><h2>A Local Houston Team</h2><p>Questions about services, Medicaid onboarding, insurance, or intake? We are here to help.</p></div>
+          <div><p className="eyebrow">Contact Information</p><h2>A Houston-Based Telehealth Team</h2><p>Questions about services, Medicaid onboarding, insurance, or intake? We are here to help.</p></div>
           <address>
             <a href={site.phoneHref} data-track="click-to-call">{site.phone}</a>
             <a href={`mailto:${site.email}`}>{site.email}</a>

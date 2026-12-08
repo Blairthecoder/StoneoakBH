@@ -5,7 +5,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import NetlifyForm from "@/components/NetlifyForm";
 import { services, site } from "@/lib/site";
 
-export const metadata = { title: "Refer a Client: Schools, Doctors & Agencies", description: "Schools, pediatricians, case managers, and community partners can refer children and families in Houston and Galveston to Stone Oak Behavioral Health.", alternates: { canonical: "/refer-a-client" } };
+export const metadata = { title: "Refer a Client: Schools, Doctors & Agencies", description: "Schools, pediatricians, case managers, and community partners can refer children and families in Houston and across Texas to Stone Oak telehealth services.", alternates: { canonical: "/refer-a-client" } };
 
 export default function ReferClientPage() {
   return <>

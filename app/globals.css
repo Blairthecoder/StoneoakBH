@@ -485,3 +485,9 @@ p { color: var(--muted); }
 .tele-note p { margin: 6px 0 0; }
 .card-h { font-family: var(--font-serif), Georgia, serif; font-weight: 400; font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.15; }
 .values-grid article .button { margin-top: 10px; }
+
+.benefit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.benefit-grid article { padding: 30px; background: white; border-radius: 16px; border-top: 3px solid var(--teal); }
+.benefit-grid h3 { margin-bottom: 8px; }
+@media (max-width: 1020px) { .benefit-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .benefit-grid { grid-template-columns: 1fr; } }

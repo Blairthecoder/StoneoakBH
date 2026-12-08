@@ -9,7 +9,7 @@ import { posts } from "@/lib/blog";
 export const metadata = { alternates: { canonical: "/" } };
 
 const whoWeServe = [
-  ["Children & Adolescents", "Children and teens experiencing emotional or behavioral challenges at home or school."],
+  ["Children & Adolescents", "Children and teens experiencing emotional or behavioral challenges at home or school, supported by video with a caregiver nearby."],
   ["Families", "Parents and caregivers looking for guidance, structure, and support."],
   ["Medicaid-Eligible Individuals", "Clients with Texas Medicaid or Texas Children’s Health Plan coverage."],
   ["Adults Building Life Skills", "Individuals who need support with daily functioning, symptoms, and independence."],
@@ -23,10 +23,10 @@ export default function Home() {
         <div className="editorial-hero-overlay" />
         <div className="shell editorial-hero-inner">
           <div className="editorial-hero-copy">
-            <p className="eyebrow">Telehealth Across Texas · In Person in Houston &amp; Galveston</p>
+            <p className="eyebrow">Houston-Based · Telehealth Across Texas</p>
             <span className="eyebrow-rule" aria-hidden="true" />
-            <h1>Telehealth &amp; In-Home Behavioral Health in Houston</h1>
-            <p className="lede">Support for children, teens, adults, and families by secure video from anywhere in Texas, or in person at home, at school, and in the community. Medicaid and Texas Children’s Health Plan accepted.</p>
+            <h1>Telehealth Behavioral Health for Houston Families, From Home</h1>
+            <p className="lede">Counseling, assessments, skills training, and care coordination for ages 4–74 by secure video. No commute, no waiting room, and flexible times that fit school and work. Medicaid and Texas Children’s Health Plan accepted.</p>
             <div className="button-row">
               <Link className="button button-square" href="/start">Start Secure Intake</Link>
               <a className="button button-square button-ghost-light" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
@@ -38,8 +38,8 @@ export default function Home() {
 
       <section className="trust-strip" aria-label="Highlights">
         <div className="shell trust-strip-grid">
-          <p><strong>Telehealth Across Texas</strong><span>Secure video visits from home</span></p>
-          <p><strong>Home, School &amp; Community</strong><span>In person in Houston &amp; Galveston</span></p>
+          <p><strong>100% Telehealth</strong><span>Secure video visits from home</span></p>
+          <p><strong>No Commute</strong><span>Flexible times around school and work</span></p>
           <p><strong>Medicaid &amp; TCHP</strong><span>Accepted, with benefits verified for you</span></p>
           <p><strong>Ages 4–74</strong><span>Children, teens, adults, and families</span></p>
         </div>
@@ -50,7 +50,7 @@ export default function Home() {
           <p className="eyebrow">Growing stronger every day</p>
           <h2>Where Care Meets Real Growth</h2>
           <div>
-            <p>Stone Oak Behavioral Health provides in-home, in-school, and community behavioral health services for children and families. Our approach focuses on long-term growth, emotional stability, and building strong foundations for the future.</p>
+            <p>Stone Oak Behavioral Health provides telehealth behavioral health services for children and families. Care happens by secure video from the comfort of home, and our approach focuses on long-term growth, emotional stability, and building strong foundations for the future.</p>
             <ul className="check-list">
               <li>Improved behavior in school and at home</li>
               <li>Helping children manage emotions with confidence</li>
@@ -85,25 +85,20 @@ export default function Home() {
       <section className="section soft-section">
         <div className="shell">
           <div className="section-heading centered editorial-heading">
-            <p className="eyebrow">Two ways to get care</p>
+            <p className="eyebrow">Why telehealth</p>
             <span className="eyebrow-rule centered-rule" aria-hidden="true" />
-            <h2>Online or In Person, Your Family Chooses</h2>
-            <p>Many families use both: telehealth for counseling and check-ins, and in-person support where skills need to be practiced.</p>
+            <h2>Care That Comes to You</h2>
+            <p>Every Stone Oak service is delivered by secure video, so getting support fits into real family life.</p>
           </div>
-          <div className="values-grid">
-            <article>
-              <p className="eyebrow small">Telehealth · Across Texas</p>
-              <h3 className="card-h">Secure Video Visits From Home</h3>
-              <ul className="check-list"><li>Individual and family counseling</li><li>Select assessment and intake appointments</li><li>Case management check-ins and follow-up care</li><li>No commute, easier to fit around school and work</li></ul>
-              <Link className="button" href="/telehealth">How Telehealth Works</Link>
-            </article>
-            <article>
-              <p className="eyebrow small">In Person · Houston &amp; Galveston</p>
-              <h3 className="card-h">At Home, at School, in the Community</h3>
-              <ul className="check-list"><li>Skills training where challenges happen</li><li>Psychosocial rehabilitation in the community</li><li>School coordination and in-home support</li><li>Crisis stabilization support for clients in care</li></ul>
-              <Link className="button button-outline" href="/service-area">See Our Service Area</Link>
-            </article>
+          <div className="benefit-grid">
+            {[["No Commute or Waiting Room", "Join from home, so there is no traffic, parking, or time lost getting to an office."],
+              ["Scheduling That Fits", "Easier to fit sessions around school, work, and caregiving without taking a full day off."],
+              ["Comfort and Privacy", "Meet from a familiar, private space where children and adults often feel more at ease."],
+              ["Family Can Join", "Parents and caregivers can take part from home, or from different locations, so everyone stays involved."],
+              ["Skills Practiced at Home", "Children practice new skills in the same space where many challenges happen."],
+              ["Statewide Access", "Houston-based team serving eligible clients located anywhere in Texas."]].map(([t, d]) => <article key={t}><h3>{t}</h3><p>{d}</p></article>)}
           </div>
+          <div className="centered service-action"><Link className="button" href="/telehealth">How Telehealth Works</Link></div>
         </div>
       </section>
 
@@ -128,7 +123,7 @@ export default function Home() {
             <div className="approach-points">
               <p><strong>Clinically guided</strong><span>Services are guided by licensed clinicians, overseen by medical providers, and provided by qualified mental health professionals.</span></p>
               <p><strong>Privacy &amp; professional standards</strong><span>We follow HIPAA-compliant practices to protect the privacy and security of client information.</span></p>
-              <p><strong>Connected to real life</strong><span>Support happens at home, at school, and in the community, where challenges and progress occur.</span></p>
+              <p><strong>Connected to real life</strong><span>Video sessions from home keep care practical and connected to the routines where challenges and progress happen.</span></p>
             </div>
             <Link className="button button-square button-outline" href="/about">Our Story</Link>
           </div>
@@ -180,9 +175,9 @@ export default function Home() {
 
       <section className="section soft-section">
         <div className="shell two-column">
-          <div><p className="eyebrow">Service Area</p><h2>Proudly Serving the Gulf Coast Region of Texas</h2></div>
+          <div><p className="eyebrow">Service Area</p><h2>Rooted in Houston, Serving All of Texas</h2></div>
           <div>
-            <p>Stone Oak provides behavioral health services to children and families in Houston, Galveston, and surrounding communities, with telehealth available across Texas when appropriate. We are committed to accessible, reliable, and compassionate local care.</p>
+            <p>Stone Oak is a Houston-based telehealth practice serving children and families in Houston, Galveston, the Gulf Coast, and across Texas. We are committed to accessible, reliable, and compassionate local care.</p>
             <Link className="button button-outline" href="/service-area">See Our Service Area</Link>
           </div>
         </div>

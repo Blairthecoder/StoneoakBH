@@ -10,8 +10,8 @@ import { site } from "@/lib/site";
 const sans = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
 const serif = Marcellus({ subsets: ["latin"], weight: "400", variable: "--font-serif", display: "swap" });
 
-const defaultTitle = "Telehealth & In-Home Behavioral Health Houston | Stone Oak";
-const defaultDescription = "Behavioral health for ages 4–74 by secure telehealth across Texas, or at home, school, and in the community in Houston and Galveston. Medicaid accepted.";
+const defaultTitle = "Telehealth Behavioral Health for Houston & Texas | Stone Oak";
+const defaultDescription = "Counseling, assessments, and family support by secure telehealth for ages 4–74. Houston-based, serving all of Texas. No commute. Medicaid accepted.";
 
 export const metadata = {
   metadataBase: new URL(site.url),

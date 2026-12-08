@@ -40,16 +40,13 @@ export default async function ServiceDetail({ params }) {
     provider: { "@id": orgId },
     areaServed: site.areaServed.map((name) => ({ "@type": "Place", name })),
     audience: { "@type": "PeopleAudience", suggestedMinAge: 4, suggestedMaxAge: 74 },
-    availableChannel: [
-      { "@type": "ServiceChannel", name: "In person (home, school, community)", serviceUrl: `${site.url}/start/service/${service.slug}`, servicePhone: site.phoneE164, serviceLocation: { "@type": "Place", name: "Houston, Galveston, and Texas Gulf Coast", address: { "@type": "PostalAddress", addressLocality: site.city, addressRegion: site.region, addressCountry: "US" } } },
-      { "@type": "ServiceChannel", name: "Telehealth (secure video)", serviceUrl: `${site.url}/telehealth`, servicePhone: site.phoneE164, serviceLocation: { "@type": "VirtualLocation", url: `${site.url}/telehealth` } },
-    ],
+    availableChannel: { "@type": "ServiceChannel", name: "Telehealth (secure video and phone)", serviceUrl: `${site.url}/start/service/${service.slug}`, servicePhone: site.phoneE164, serviceLocation: { "@type": "VirtualLocation", url: `${site.url}/telehealth` } },
     url: `${site.url}/services/${service.slug}`,
   };
   return (
     <>
       <Breadcrumbs items={[["Services", "/services"], [service.title, `/services/${service.slug}`]]} />
-      <PageHero eyebrow={service.eyebrow} title={`${service.title} in Houston`} intro={service.intro} />
+      <PageHero eyebrow={service.eyebrow} title={`Telehealth ${service.title}`} intro={service.intro} />
       <section className="section">
         <div className="shell service-detail-grid">
           <div>
@@ -58,9 +55,9 @@ export default async function ServiceDetail({ params }) {
             <ul className="large-check-list">{service.bullets.map((item) => <li key={item}>{item}</li>)}</ul>
             <h2 className="subhead">Who {service.title} May Help</h2>
             <ul className="check-list">{service.whoFor.map((item) => <li key={item}>{item}</li>)}</ul>
-            <h2 className="subhead">Where Services Happen</h2>
-            <p>Depending on eligibility and the care plan, services may be provided {site.settings.join(", ").replace(/, ([^,]*)$/, ", or $1")}. We serve {site.ages} across <Link className="inline-link" href="/service-area">Houston, Galveston, and nearby Gulf Coast communities</Link>.</p>
-            <div className="tele-note"><strong>Telehealth availability</strong><p>{service.telehealth} <Link className="inline-link" href="/telehealth">How telehealth works →</Link></p></div>
+            <h2 className="subhead">How It Works by Telehealth</h2>
+            <p>{service.telehealth}</p>
+            <div className="tele-note"><strong>Telehealth only</strong><p>All Stone Oak services are provided by secure video and phone for eligible clients ages 4–74 located in Texas, including <Link className="inline-link" href="/service-area">Houston, Galveston, and the Gulf Coast</Link>. <Link className="inline-link" href="/telehealth">See how telehealth works →</Link></p></div>
           </div>
           <aside className="info-card">
             <Image className="rounded-image" src={service.image} alt={service.imageAlt} width={640} height={480} sizes="(max-width: 760px) 100vw, 380px" />

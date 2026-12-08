@@ -6,7 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import { faqSchema } from "@/lib/schema";
 import { faqs } from "@/lib/site";
 
-export const metadata = { title: "Behavioral Health FAQs: Medicaid, Ages & Intake", description: "Answers about Stone Oak services, ages served (4–74), Medicaid and insurance, assessments, in-home and school services, and how to start care in Houston.", alternates: { canonical: "/faq" } };
+export const metadata = { title: "Telehealth Behavioral Health FAQs: Medicaid & Ages", description: "Answers about Stone Oak services, ages served (4–74), Medicaid and insurance, assessments, telehealth benefits, and how to start care.", alternates: { canonical: "/faq" } };
 
 export default function FAQPage() {
   return <>
