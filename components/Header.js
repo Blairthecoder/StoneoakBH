@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { services } from "@/lib/site";
+import { services, site } from "@/lib/site";
 
 const links = [
   ["About", "/about"],
@@ -51,6 +51,7 @@ export default function Header() {
             </details>
             {links.slice(1).map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
           </nav>
+          <a className="header-phone" href={site.phoneHref}>{site.phone}</a>
           <Link className="button button-small desktop-cta" href="/start">Start Intake</Link>
           <details className="mobile-menu" ref={mobileMenu}>
             <summary aria-label="Open navigation">Menu</summary>
@@ -62,7 +63,8 @@ export default function Header() {
                 {services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`} onClick={closeMobileNavigation}>{service.navTitle}</Link>)}
               </details>
               {links.slice(1).map(([label, href]) => <Link key={href} href={href} onClick={closeMobileNavigation}>{label}</Link>)}
-              <Link href="/start" onClick={closeMobileNavigation}>Start Intake</Link>
+              <a href={site.phoneHref} onClick={closeMobileNavigation}>Call {site.phone}</a>
+              <Link className="mobile-nav-cta" href="/start" onClick={closeMobileNavigation}>Start Intake</Link>
             </nav>
           </details>
         </div>

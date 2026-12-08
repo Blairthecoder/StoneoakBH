@@ -26,7 +26,7 @@ export default function StartPage() {
         <div className="shell">
           <div className="section-heading centered"><p className="eyebrow">Accepted Insurance</p><h2>Begin With Your Health Plan</h2><p>Choose a plan to select a service and continue to secure intake.</p></div>
           <div className="insurance-grid">
-            {insurances.map((insurance) => <Link className="insurance-card" key={insurance.slug} href={`/start/insurance/${insurance.slug}`}><span>Accepted Plan</span><strong>{insurance.name}</strong><small>Start Insurance Intake →</small></Link>)}
+            {insurances.map((insurance) => <Link className="insurance-card" key={insurance.slug} href={`/start/insurance/${insurance.slug}`}><strong>{insurance.name}</strong><small>Start intake with this plan →</small></Link>)}
           </div>
           <p className="coverage-disclaimer">Benefits and network participation can change. Stone Oak verifies coverage, authorization requirements, and eligibility before services begin.</p>
         </div>

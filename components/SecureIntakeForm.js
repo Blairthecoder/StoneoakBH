@@ -37,7 +37,7 @@ export default function SecureIntakeForm({ fixedService, fixedInsurance }) {
         <strong>No Personal or Clinical Details Here</strong>
         <span>Your selection opens Stone Oak’s secure intake form in a new tab. Coverage, authorization, eligibility, and service availability are confirmed before enrollment.</span>
       </div>
-      <button className="button button-square" type="submit">Continue to Secure Intake</button>
+      <button className="button" type="submit">Continue to Secure Intake</button>
     </form>
   );
 }

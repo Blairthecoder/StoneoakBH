@@ -13,15 +13,16 @@ export default function OwnerProfiles({ compact = false }) {
         <div className="owner-grid">
           {owners.map((owner) => (
             <article className="owner-card" key={owner.name}>
-              <div className="owner-monogram" aria-hidden="true">{owner.initials}</div>
-              <p className="eyebrow small">{owner.role}</p>
-              <h3>{owner.name}</h3>
+              <div className="owner-head">
+                <div className="owner-monogram" aria-hidden="true">{owner.initials}</div>
+                <div><h3>{owner.name}</h3><p className="owner-role">{owner.role}</p></div>
+              </div>
               <ul>{owner.credentials.map((credential) => <li key={credential}>{credential}</li>)}</ul>
               {!compact && <div className="owner-story"><h4>{owner.heading}</h4><p>{owner.story}</p></div>}
             </article>
           ))}
         </div>
-        {compact && <div className="centered owner-action"><Link className="button button-square button-outline" href="/about#owners">Meet Darius and Tamar</Link></div>}
+        {compact && <div className="centered owner-action"><Link className="button button-outline" href="/about#owners">Meet Darius and Tamar</Link></div>}
       </div>
     </section>
   );
