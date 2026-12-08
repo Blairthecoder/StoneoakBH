@@ -7,8 +7,8 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="shell footer-grid">
         <div>
-          <Image className="footer-logo" src="/images/stone-oak-logo.png" alt="Stone Oak Health and Wellness" width={476} height={150} />
-          <p>Purpose-driven behavioral health support for individuals and families across the Texas Gulf Coast.</p>
+          <Image className="footer-logo" src="/images/stone-oak-logo-behavioral-health.png" alt="Stone Oak Behavioral Health" width={2164} height={727} />
+          <p>Houston-based behavioral health support delivered through secure telehealth across Texas. No in-person services.</p>
           <p className="footer-note">Stone Oak is not an emergency department. For immediate danger, call 911. Call or text 988 for crisis support.</p>
         </div>
         <div>
@@ -21,7 +21,7 @@ export default function Footer() {
         </div>
         <div>
           <h2>Services</h2>
-          {services.slice(0, 4).map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.title}</Link>)}
+          {services.slice(0, 4).map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.navTitle}</Link>)}
         </div>
         <div>
           <h2>Connect</h2>

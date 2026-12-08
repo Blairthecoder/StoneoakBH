@@ -1,6 +1,6 @@
 # Stone Oak Behavioral Health
 
-> Stone Oak Behavioral Health provides structured, community-based behavioral health services for individuals and families across Houston, Galveston, and nearby Texas Gulf Coast communities.
+> Stone Oak Behavioral Health is based in Houston, Texas, and provides structured behavioral health services exclusively by secure telehealth to eligible clients across Texas.
 
 ## Primary pages
 - [Home](https://stoneoakbh.com/)
@@ -13,11 +13,31 @@
 - [Referral information](https://stoneoakbh.com/refer-a-client)
 - [Image credits](https://stoneoakbh.com/image-credits)
 
+## Service pages
+- [Behavioral health assessments](https://stoneoakbh.com/services/behavioral-health-assessments)
+- [Skills training and development](https://stoneoakbh.com/services/skills-training)
+- [Targeted case management](https://stoneoakbh.com/services/targeted-case-management)
+- [Individual and family counseling](https://stoneoakbh.com/services/counseling-services)
+- [Psychosocial rehabilitation](https://stoneoakbh.com/services/psychosocial-rehabilitation)
+- [Crisis support and stabilization](https://stoneoakbh.com/services/crisis-support)
+
+Each service is subject to assessment, eligibility, clinical fit, coverage, authorization, telehealth appropriateness, and availability. Stone Oak does not provide in-person services or emergency care.
+
 ## Insurance
 Stone Oak accepts Aetna, Cigna, Blue Cross Blue Shield, and Medicaid, subject to benefit verification, network status, authorization, eligibility, clinical fit, and service availability.
 
+## Practice registry information
+- Legal name: STONEOAK BEHAVIORAL HEALTH LLC
+- Organization NPI: 1336096387
+- NPI status: Active organization record
+- Registered taxonomy: Community/Behavioral Health (251S00000X)
+- Authorized official: Tamar Batton, RN, Owner
+- Official record: https://npiregistry.cms.hhs.gov/provider-view/1336096387
+
+An NPI identifies the organization in the federal registry; it does not, by itself, validate professional licensure or credentialing.
+
 ## Service area
-Stone Oak provides local behavioral health services in Greater Houston and nearby Gulf Coast communities, with telehealth options across Texas when appropriate for the client and requested service.
+Stone Oak is based in Houston and serves eligible clients across Texas exclusively through secure telehealth. Stone Oak does not provide in-person services.
 
 ## Important safety information
 Stone Oak Behavioral Health is not an emergency department. For immediate danger, call 911. In the United States, call or text 988 for the Suicide & Crisis Lifeline.

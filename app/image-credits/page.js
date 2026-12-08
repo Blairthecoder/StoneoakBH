@@ -40,7 +40,7 @@ export default function ImageCreditsPage() {
           <ul>
             {credits.map((credit) => (
               <li key={credit.href}>
-                <a href={credit.href} target="_blank" rel="noreferrer">{credit.title}</a> — Photo by {credit.photographer} on Pexels
+                <a href={credit.href} target="_blank" rel="noreferrer">{credit.title}</a> | Photo by {credit.photographer} on Pexels
               </li>
             ))}
           </ul>

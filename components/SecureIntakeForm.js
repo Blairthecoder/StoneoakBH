@@ -26,7 +26,7 @@ export default function SecureIntakeForm({ fixedService, fixedInsurance }) {
           <p>Choose the service that best matches the support you are seeking.</p>
           <div className="intake-options service-options">
             {services.map((service) => (
-              <label key={service.slug}><input type="radio" name="service" value={service.title} required /> <span>{service.title}</span></label>
+              <label key={service.slug}><input type="radio" name="service" value={service.title} required /> <span><strong>{service.plainTitle}</strong><small>{service.title}</small></span></label>
             ))}
             <label><input type="radio" name="service" value="Not sure" required /> <span>Not Sure Yet</span></label>
           </div>

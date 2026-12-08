@@ -1,5 +1,6 @@
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import GuidedIntake from "@/components/GuidedIntake";
 import { insurances, services } from "@/lib/site";
 
 export const metadata = {
@@ -11,12 +12,13 @@ export const metadata = {
 export default function StartPage() {
   return (
     <>
-      <PageHero eyebrow="Secure Intake" title="Choose Your Intake Path" intro="Start with the service you need or the insurance plan you want us to verify. You will enter personal and health information only in Stone Oak’s secure intake form." />
+      <PageHero eyebrow="Secure Intake" title="Find the Right Starting Point" intro="Answer a few nonclinical routing questions, review your selections, and continue to Stone Oak’s secure intake form. Nothing entered in this guide is saved." />
+      <section className="section guided-intake-section"><div className="shell"><GuidedIntake /></div></section>
       <section className="section intake-hub">
         <div className="shell">
-          <div className="section-heading centered"><p className="eyebrow">Start by Service</p><h2>Which Support Are You Looking For?</h2></div>
+          <div className="section-heading centered"><p className="eyebrow">Prefer a Direct Path?</p><h2>Start With a Specific Service</h2><p>Each path includes information about the service before opening the secure intake form.</p></div>
           <div className="intake-link-grid">
-            {services.map((service) => <Link className="intake-link-card" key={service.slug} href={`/start/service/${service.slug}`}><span>{service.eyebrow}</span><strong>{service.title}</strong><small>Open This Intake Path →</small></Link>)}
+            {services.map((service) => <Link className="intake-link-card" key={service.slug} href={`/start/service/${service.slug}`}><span>{service.title}</span><strong>{service.plainTitle}</strong><small>Open This Intake Path →</small></Link>)}
           </div>
         </div>
       </section>

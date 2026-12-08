@@ -22,7 +22,7 @@ export default function Header() {
       <header className="site-header">
         <div className="shell nav-wrap">
           <Link href="/" className="brand" aria-label="Stone Oak Behavioral Health home">
-            <Image src="/images/stone-oak-logo.png" alt="Stone Oak Health and Wellness" width={476} height={150} priority />
+            <Image src="/images/stone-oak-logo-behavioral-health.png" alt="Stone Oak Behavioral Health" width={2164} height={727} priority />
           </Link>
           <nav className="desktop-nav" aria-label="Primary navigation">
             <Link href="/about">About</Link>
@@ -30,7 +30,7 @@ export default function Header() {
               <summary>Services</summary>
               <div className="nav-dropdown-panel">
                 <Link className="nav-dropdown-all" href="/services">View All Services</Link>
-                {services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.title}</Link>)}
+                {services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.navTitle}</Link>)}
               </div>
             </details>
             {links.slice(1).map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
@@ -43,7 +43,7 @@ export default function Header() {
               <details className="mobile-services-menu">
                 <summary>Services</summary>
                 <Link href="/services">View All Services</Link>
-                {services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.title}</Link>)}
+                {services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.navTitle}</Link>)}
               </details>
               {links.slice(1).map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
               <Link href="/start">Start Intake</Link>

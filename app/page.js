@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import CTA from "@/components/CTA";
 import OwnerProfiles from "@/components/OwnerProfiles";
+import PracticeCredentials from "@/components/PracticeCredentials";
 import { faqs, insurances, services } from "@/lib/site";
 import { posts } from "@/lib/blog";
 
@@ -19,10 +20,10 @@ export default function Home() {
         <div className="editorial-hero-overlay" />
         <div className="shell editorial-hero-inner">
           <div className="editorial-hero-copy">
-            <p className="eyebrow">Houston Care &amp; Texas Telehealth</p>
+            <p className="eyebrow">Houston-Based &amp; Texas-Wide Telehealth</p>
             <span className="eyebrow-rule" aria-hidden="true" />
             <h1>Behavioral Health Care Built Around Real Life</h1>
-            <p className="lede">Compassionate behavioral health support for individuals and families—locally in Greater Houston and through telehealth across Texas.</p>
+            <p className="lede">Compassionate behavioral health support delivered by secure telehealth across Texas. Stone Oak is based in Houston and does not provide in-person services.</p>
             <div className="button-row">
               <Link className="button button-square" href="/start">Start Secure Intake</Link>
               <Link className="button button-square button-ghost-light" href="/contact">Contact Our Team</Link>
@@ -39,13 +40,15 @@ export default function Home() {
         </div>
       </section>
 
+      <PracticeCredentials />
+
       <section className="section services-editorial">
         <div className="shell">
           <div className="section-heading centered editorial-heading">
             <p className="eyebrow">What we offer</p>
             <span className="eyebrow-rule centered-rule" aria-hidden="true" />
             <h2>Support for Every Stage</h2>
-            <p>Care begins with understanding what is happening now—and building a practical path forward together.</p>
+            <p>Care begins with understanding what is happening now and building a practical path forward together.</p>
           </div>
           <div className="editorial-service-grid">
             {featuredServices.map((service) => (
@@ -54,9 +57,9 @@ export default function Home() {
                   <Image src={service.image} alt={service.alt} width={720} height={470} sizes="(max-width: 760px) 100vw, 33vw" />
                 </Link>
                 <div className="editorial-service-copy">
-                  <p className="eyebrow small">{service.eyebrow}</p>
-                  <h3><Link href={`/services/${service.slug}`}>{service.title}</Link></h3>
-                  <p>{service.short}</p>
+                  <p className="eyebrow small">{service.title}</p>
+                  <h3><Link href={`/services/${service.slug}`}>{service.plainTitle}</Link></h3>
+                  <p>{service.plainDescription}</p>
                   <Link className="card-link-inline" href={`/services/${service.slug}`}>Learn more →</Link>
                 </div>
               </article>
@@ -75,7 +78,7 @@ export default function Home() {
             <p className="lede-small">Like an oak, lasting stability grows through strong roots: trustworthy relationships, practical skills, consistent support, and a plan families understand.</p>
             <div className="approach-points">
               <p><strong>Clinically guided</strong><span>Services follow an individualized plan shaped by qualified professionals.</span></p>
-              <p><strong>Connected to real life</strong><span>Support happens across the settings where challenges and progress occur.</span></p>
+              <p><strong>Designed for real life</strong><span>Secure telehealth makes it easier to connect care with the challenges and progress of everyday life.</span></p>
               <p><strong>Clear and collaborative</strong><span>Families stay informed, involved, and connected to the next step.</span></p>
             </div>
             <Link className="button button-square button-outline" href="/about">Our Approach</Link>
