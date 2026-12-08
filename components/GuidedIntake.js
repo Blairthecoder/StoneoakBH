@@ -12,6 +12,7 @@ export default function GuidedIntake() {
   const [supportFor, setSupportFor] = useState("");
   const [service, setService] = useState("");
   const [insurance, setInsurance] = useState("");
+  const selectedService = services.find((item) => item.title === service);
 
   const progress = ((step + 1) / 4) * 100;
 
@@ -51,7 +52,7 @@ export default function GuidedIntake() {
           <h2 id="intake-service-title">What Kind of Support Are You Exploring?</h2>
           <p>You do not need to know the perfect service. Assessment and intake help confirm the appropriate fit.</p>
           <div className="guided-choice-grid service-choice-grid">
-            {services.map((item) => <button type="button" className={service === item.title ? "selected" : ""} key={item.slug} onClick={() => setService(item.title)}><strong>{item.title}</strong><span>{item.short}</span></button>)}
+            {services.map((item) => <button type="button" className={service === item.title ? "selected" : ""} key={item.slug} onClick={() => setService(item.title)}><strong>{item.plainTitle}</strong><span>{item.plainDescription}</span><small>{item.title}</small></button>)}
             <button type="button" className={service === "Not Sure Yet" ? "selected" : ""} onClick={() => setService("Not Sure Yet")}><strong>Not Sure Yet</strong><span>Let the intake team help identify a starting point.</span></button>
           </div>
           <div className="guided-intake-actions"><button className="button button-square button-outline" type="button" onClick={() => setStep(1)}>Back</button><button className="button button-square" type="button" disabled={!service} onClick={() => setStep(3)}>Continue</button></div>
@@ -67,7 +68,7 @@ export default function GuidedIntake() {
           <div className="guided-choice-grid coverage-choice-grid">
             {coverage.map((item) => <label className={insurance === item ? "selected" : ""} key={item}><input type="radio" name="insurance" value={item} checked={insurance === item} onChange={() => setInsurance(item)} /><strong>{item}</strong></label>)}
           </div>
-          <div className="guided-intake-summary"><p className="eyebrow small">Your Selections</p><dl><div><dt>Support for</dt><dd>{supportFor}</dd></div><div><dt>Starting service</dt><dd>{service}</dd></div><div><dt>Coverage</dt><dd>{insurance || "Choose an option above"}</dd></div></dl><p>No name, diagnosis, policy number, or other clinical information is collected on this page. The button opens Stone Oak’s secure intake form in a new tab.</p></div>
+          <div className="guided-intake-summary"><p className="eyebrow small">Your Selections</p><dl><div><dt>Support for</dt><dd>{supportFor}</dd></div><div><dt>Support need</dt><dd>{selectedService?.plainTitle || service}{selectedService && <small>Clinical service: {selectedService.title}</small>}</dd></div><div><dt>Coverage</dt><dd>{insurance || "Choose an option above"}</dd></div></dl><p>No name, diagnosis, policy number, or other clinical information is collected on this page. The button opens Stone Oak’s secure intake form in a new tab.</p></div>
           <div className="guided-intake-actions"><button className="button button-square button-outline" type="button" onClick={() => setStep(2)}>Back</button><button className="button button-square" type="submit" disabled={!insurance}>Continue to Secure Intake</button></div>
         </form>
       )}

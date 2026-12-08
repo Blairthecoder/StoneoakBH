@@ -30,7 +30,7 @@ export default function Header() {
               <summary>Services</summary>
               <div className="nav-dropdown-panel">
                 <Link className="nav-dropdown-all" href="/services">View All Services</Link>
-                {services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.title}</Link>)}
+                {services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.navTitle}</Link>)}
               </div>
             </details>
             {links.slice(1).map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
@@ -43,7 +43,7 @@ export default function Header() {
               <details className="mobile-services-menu">
                 <summary>Services</summary>
                 <Link href="/services">View All Services</Link>
-                {services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.title}</Link>)}
+                {services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.navTitle}</Link>)}
               </details>
               {links.slice(1).map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
               <Link href="/start">Start Intake</Link>

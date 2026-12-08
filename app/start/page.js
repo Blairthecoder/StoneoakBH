@@ -18,7 +18,7 @@ export default function StartPage() {
         <div className="shell">
           <div className="section-heading centered"><p className="eyebrow">Prefer a Direct Path?</p><h2>Start With a Specific Service</h2><p>Each path includes information about the service before opening the secure intake form.</p></div>
           <div className="intake-link-grid">
-            {services.map((service) => <Link className="intake-link-card" key={service.slug} href={`/start/service/${service.slug}`}><span>{service.eyebrow}</span><strong>{service.title}</strong><small>Open This Intake Path →</small></Link>)}
+            {services.map((service) => <Link className="intake-link-card" key={service.slug} href={`/start/service/${service.slug}`}><span>{service.title}</span><strong>{service.plainTitle}</strong><small>Open This Intake Path →</small></Link>)}
           </div>
         </div>
       </section>

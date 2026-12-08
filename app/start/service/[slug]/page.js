@@ -14,5 +14,5 @@ export default async function ServiceIntakePage({ params }) {
   const { slug } = await params;
   const service = services.find((item) => item.slug === slug);
   if (!service) notFound();
-  return <><PageHero eyebrow="Service Intake" title={`${service.title} Intake`} intro={service.short} /><section className="section"><div className="shell intake-form-layout"><div><p className="eyebrow">Your Selected Service</p><h2>{service.title}</h2><p>{service.intro}</p><ul className="check-list">{service.bullets.map((item) => <li key={item}>{item}</li>)}</ul></div><SecureIntakeForm fixedService={service} /></div></section></>;
+  return <><PageHero eyebrow={`${service.title} Intake`} title={service.plainTitle} intro={service.plainDescription} /><section className="section"><div className="shell intake-form-layout"><div><p className="eyebrow">Your Selected Support</p><h2>{service.plainTitle}</h2><p><strong>Clinical service:</strong> {service.title}</p><p>{service.intro}</p><ul className="check-list">{service.bullets.map((item) => <li key={item}>{item}</li>)}</ul></div><SecureIntakeForm fixedService={service} /></div></section></>;
 }

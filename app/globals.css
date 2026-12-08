@@ -147,6 +147,9 @@ p { color: var(--muted); }
 .service-card h2, .service-card h3 { max-width: 340px; margin-bottom: 16px; font-family: "Marcellus", serif; font-weight: 400; font-size: 1.45rem; }
 .service-card h2 { font-size: 1.75rem; }
 .service-card p { max-width: 380px; }
+.plain-language-card h2 { max-width: 460px; }
+.plain-language-card { min-height: 430px; }
+.plain-language-card > p:not(.eyebrow) { font-size: .95rem; }
 .card-number { position: absolute; right: 22px; top: 12px; color: rgba(11,93,96,.08); font-family: "Marcellus", serif; font-size: 5rem; line-height: 1; }
 .card-link { position: absolute; left: 34px; bottom: 28px; }
 .check-list { padding-left: 0; margin: 20px 0 56px; list-style: none; color: var(--muted); }
@@ -203,6 +206,8 @@ p { color: var(--muted); }
 .intake-options label { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 14px 16px; color: var(--ink-dark); background: var(--cream); border: 1px solid transparent; cursor: pointer; font-weight: 600; }
 .intake-options label:has(input:checked) { background: #e0efeb; border-color: var(--teal); }
 .intake-options input { width: 18px; height: 18px; accent-color: var(--teal); }
+.intake-options label > span { display: grid; gap: 2px; }
+.intake-options label small { color: var(--muted); font-size: .7rem; font-weight: 500; }
 .intake-privacy-note { display: flex; flex-direction: column; gap: 4px; padding: 18px; background: #edf4f1; border-left: 4px solid var(--teal); }
 .intake-privacy-note strong { color: var(--ink-dark); }
 .intake-privacy-note span { color: var(--muted); font-size: .84rem; }
@@ -222,6 +227,7 @@ p { color: var(--muted); }
 .guided-choice-grid .selected { background: #e1efeb; border-color: var(--teal); box-shadow: inset 4px 0 0 var(--teal); }
 .guided-choice-grid strong { font-size: .96rem; }
 .guided-choice-grid span { color: var(--muted); font-size: .8rem; line-height: 1.45; }
+.guided-choice-grid small { color: var(--teal); font-size: .67rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
 .guided-choice-grid label { flex-direction: row; justify-content: flex-start; align-items: center; min-height: 64px; }
 .guided-choice-grid label input { width: 18px; height: 18px; margin: 0 5px 0 0; accent-color: var(--teal); }
 .service-choice-grid { grid-template-columns: repeat(2, 1fr); }
@@ -237,6 +243,7 @@ p { color: var(--muted); }
 .guided-intake-summary dl div:last-child { border-right: 0; }
 .guided-intake-summary dt { color: var(--muted); font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
 .guided-intake-summary dd { margin: 5px 0 0; color: var(--ink-dark); font-weight: 700; }
+.guided-intake-summary dd small { display: block; margin-top: 4px; color: var(--muted); font-size: .68rem; font-weight: 500; }
 .guided-intake-summary > p:last-child { margin: 0; font-size: .78rem; }
 
 .service-overview { display: grid; grid-template-columns: .8fr 1.2fr; gap: 90px; }

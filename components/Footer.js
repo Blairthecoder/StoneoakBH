@@ -21,7 +21,7 @@ export default function Footer() {
         </div>
         <div>
           <h2>Services</h2>
-          {services.slice(0, 4).map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.title}</Link>)}
+          {services.slice(0, 4).map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.navTitle}</Link>)}
         </div>
         <div>
           <h2>Connect</h2>

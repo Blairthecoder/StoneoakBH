@@ -57,9 +57,9 @@ export default function Home() {
                   <Image src={service.image} alt={service.alt} width={720} height={470} sizes="(max-width: 760px) 100vw, 33vw" />
                 </Link>
                 <div className="editorial-service-copy">
-                  <p className="eyebrow small">{service.eyebrow}</p>
-                  <h3><Link href={`/services/${service.slug}`}>{service.title}</Link></h3>
-                  <p>{service.short}</p>
+                  <p className="eyebrow small">{service.title}</p>
+                  <h3><Link href={`/services/${service.slug}`}>{service.plainTitle}</Link></h3>
+                  <p>{service.plainDescription}</p>
                   <Link className="card-link-inline" href={`/services/${service.slug}`}>Learn more →</Link>
                 </div>
               </article>
