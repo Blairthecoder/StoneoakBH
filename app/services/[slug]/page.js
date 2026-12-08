@@ -11,7 +11,6 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const service = services.find(item => item.slug === slug);
   const details = serviceDetails[slug];
-  const relatedServices = services.filter(item => item.slug !== slug).slice(0, 3);
   if (!service) return {};
   return { title: `${service.title} by Telehealth in Texas`, description: details?.seoDescription || `${service.short} Available by secure telehealth from our Houston-based team.`, alternates: { canonical: `/services/${slug}` } };
 }
@@ -21,6 +20,7 @@ export default async function ServiceDetail({ params }) {
   const service = services.find(item => item.slug === slug);
   if (!service) notFound();
   const details = serviceDetails[slug];
+  const relatedServices = services.filter(item => item.slug !== slug).slice(0, 3);
   const schema = { "@context": "https://schema.org", "@type": "Service", name: service.title, description: service.short, provider: { "@id": `${site.url}/#organization` }, areaServed: "Texas", availableChannel: { "@type": "ServiceChannel", serviceUrl: `${site.url}/start/service/${service.slug}`, serviceLocation: { "@type": "VirtualLocation", url: site.url } }, url: `${site.url}/services/${service.slug}` };
   const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: details.faqs.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) };
   return (
