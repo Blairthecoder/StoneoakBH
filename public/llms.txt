@@ -16,6 +16,16 @@
 ## Insurance
 Stone Oak accepts Aetna, Cigna, Blue Cross Blue Shield, and Medicaid, subject to benefit verification, network status, authorization, eligibility, clinical fit, and service availability.
 
+## Practice registry information
+- Legal name: STONEOAK BEHAVIORAL HEALTH LLC
+- Organization NPI: 1336096387
+- NPI status: Active organization record
+- Registered taxonomy: Community/Behavioral Health (251S00000X)
+- Authorized official: Tamar Batton, RN, Owner
+- Official record: https://npiregistry.cms.hhs.gov/provider-view/1336096387
+
+An NPI identifies the organization in the federal registry; it does not, by itself, validate professional licensure or credentialing.
+
 ## Service area
 Stone Oak is based in Houston and serves eligible clients across Texas exclusively through secure telehealth. Stone Oak does not provide in-person services.
 

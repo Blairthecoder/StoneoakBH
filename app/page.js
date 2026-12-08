@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import CTA from "@/components/CTA";
 import OwnerProfiles from "@/components/OwnerProfiles";
+import PracticeCredentials from "@/components/PracticeCredentials";
 import { faqs, insurances, services } from "@/lib/site";
 import { posts } from "@/lib/blog";
 
@@ -38,6 +39,8 @@ export default function Home() {
           <p>We partner with individuals, parents, caregivers, schools, and providers to make support practical, coordinated, and grounded in everyday life.</p>
         </div>
       </section>
+
+      <PracticeCredentials />
 
       <section className="section services-editorial">
         <div className="shell">

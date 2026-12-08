@@ -2,6 +2,7 @@ import Image from "next/image";
 import CTA from "@/components/CTA";
 import PageHero from "@/components/PageHero";
 import OwnerProfiles from "@/components/OwnerProfiles";
+import PracticeCredentials from "@/components/PracticeCredentials";
 import { site } from "@/lib/site";
 
 export const metadata = {
@@ -20,6 +21,7 @@ export default function AboutPage() {
           <Image className="rounded-image" src="/images/counseling-session.jpg" alt="A Black woman speaking with a counselor during a therapy session" width={1024} height={1024} sizes="(max-width: 860px) 100vw, 46vw" />
         </div>
       </section>
+      <PracticeCredentials detailed />
       <div id="owners"><OwnerProfiles /></div>
       <section className="section soft-section">
         <div className="shell values-grid">
