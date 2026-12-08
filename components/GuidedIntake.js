@@ -4,7 +4,7 @@ import { useState } from "react";
 import { insurances, services, site } from "@/lib/site";
 
 const people = ["Myself", "My Child or Teen", "My Family", "Someone I Am Referring"];
-const coverage = [...insurances.map(({ name }) => name), "Medicaid", "Other or Not Sure"];
+const coverage = [...insurances.map(({ name }) => name), "Other or Not Sure"];
 
 export default function GuidedIntake() {
   const [step, setStep] = useState(0);

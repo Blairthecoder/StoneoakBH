@@ -18,6 +18,7 @@ export default function OwnerProfiles({ compact = false }) {
               <h3>{owner.name}</h3>
               <ul>{owner.credentials.map((credential) => <li key={credential}>{credential}</li>)}</ul>
               {!compact && <div className="owner-story"><h4>{owner.heading}</h4><p>{owner.story}</p></div>}
+              <Link className="text-link owner-profile-link" href={`/about/${owner.slug}`}>View Full Profile →</Link>
             </article>
           ))}
         </div>

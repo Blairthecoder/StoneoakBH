@@ -1,43 +1,51 @@
 # Stone Oak Behavioral Health
 
-> Stone Oak Behavioral Health is based in Houston, Texas, and provides structured behavioral health services exclusively by secure telehealth to eligible clients across Texas.
+> Stone Oak Behavioral Health is based in Houston, Texas, and provides structured behavioral health services exclusively by secure telehealth to eligible clients located in Texas. Stone Oak does not provide in-person or emergency services.
 
-## Primary pages
+## Primary Pages
 - [Home](https://stoneoakbh.com/)
-- [About](https://stoneoakbh.com/about)
+- [About the Practice](https://stoneoakbh.com/about)
 - [Services](https://stoneoakbh.com/services)
-- [Behavioral health blog](https://stoneoakbh.com/blog)
-- [Secure intake paths](https://stoneoakbh.com/start)
-- [Frequently asked questions](https://stoneoakbh.com/faq)
+- [Who We Help](https://stoneoakbh.com/who-we-help)
+- [Concerns We Help People Explore](https://stoneoakbh.com/support)
+- [Accepted Insurance](https://stoneoakbh.com/insurance)
+- [Behavioral Health Resources](https://stoneoakbh.com/blog)
+- [Frequently Asked Questions](https://stoneoakbh.com/faq)
 - [Contact](https://stoneoakbh.com/contact)
-- [Referral information](https://stoneoakbh.com/refer-a-client)
-- [Image credits](https://stoneoakbh.com/image-credits)
+- [Referral Information](https://stoneoakbh.com/refer-a-client)
 
-## Service pages
-- [Behavioral health assessments](https://stoneoakbh.com/services/behavioral-health-assessments)
-- [Skills training and development](https://stoneoakbh.com/services/skills-training)
-- [Targeted case management](https://stoneoakbh.com/services/targeted-case-management)
-- [Individual and family counseling](https://stoneoakbh.com/services/counseling-services)
-- [Psychosocial rehabilitation](https://stoneoakbh.com/services/psychosocial-rehabilitation)
-- [Crisis support and stabilization](https://stoneoakbh.com/services/crisis-support)
+## Service Pages
+- [Behavioral Health Assessments](https://stoneoakbh.com/services/behavioral-health-assessments)
+- [Skills Training and Development](https://stoneoakbh.com/services/skills-training)
+- [Targeted Case Management](https://stoneoakbh.com/services/targeted-case-management)
+- [Individual and Family Counseling](https://stoneoakbh.com/services/counseling-services)
+- [Psychosocial Rehabilitation](https://stoneoakbh.com/services/psychosocial-rehabilitation)
+- [Crisis Support and Stabilization](https://stoneoakbh.com/services/crisis-support)
 
-Each service is subject to assessment, eligibility, clinical fit, coverage, authorization, telehealth appropriateness, and availability. Stone Oak does not provide in-person services or emergency care.
+Each service is subject to assessment, eligibility, clinical fit, coverage, authorization, telehealth appropriateness, professional scope, and availability.
 
-## Insurance
-Stone Oak accepts Aetna, Cigna, Blue Cross Blue Shield, and Medicaid, subject to benefit verification, network status, authorization, eligibility, clinical fit, and service availability.
+## Accepted Insurance
+Stone Oak highlights Aetna, Cigna, and Blue Cross Blue Shield, subject to benefit verification, current network status, authorization, member eligibility, clinical fit, and service availability. An insurance card does not guarantee coverage or payment.
 
-## Practice registry information
+- [Aetna](https://stoneoakbh.com/insurance/aetna)
+- [Cigna](https://stoneoakbh.com/insurance/cigna)
+- [Blue Cross Blue Shield](https://stoneoakbh.com/insurance/blue-cross-blue-shield)
+
+## Practice Leadership
+- [Darius Batton](https://stoneoakbh.com/about/darius-batton), Owner and Professional Mentor
+- [Tamar Batton](https://stoneoakbh.com/about/tamar-batton), Owner and Psychiatric Nurse Practitioner
+
+## Practice Registry Information
 - Legal name: STONEOAK BEHAVIORAL HEALTH LLC
 - Organization NPI: 1336096387
-- NPI status: Active organization record
 - Registered taxonomy: Community/Behavioral Health (251S00000X)
 - Authorized official: Tamar Batton, RN, Owner
-- Official record: https://npiregistry.cms.hhs.gov/provider-view/1336096387
+- [Official CMS NPI Record](https://npiregistry.cms.hhs.gov/provider-view/1336096387)
 
-An NPI identifies the organization in the federal registry; it does not, by itself, validate professional licensure or credentialing.
+An NPI identifies the organization in the federal registry. It does not, by itself, verify an individual professional license or health-plan credentialing.
 
-## Service area
-Stone Oak is based in Houston and serves eligible clients across Texas exclusively through secure telehealth. Stone Oak does not provide in-person services.
+## Service Area
+Stone Oak is based in Houston and serves eligible clients located across Texas exclusively through secure telehealth.
 
-## Important safety information
-Stone Oak Behavioral Health is not an emergency department. For immediate danger, call 911. In the United States, call or text 988 for the Suicide & Crisis Lifeline.
+## Safety Information
+Stone Oak Behavioral Health is not an emergency department or a 24-hour crisis line. For immediate danger, call 911. In the United States, call or text 988 for the Suicide & Crisis Lifeline.

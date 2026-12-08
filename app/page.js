@@ -100,9 +100,9 @@ export default function Home() {
             <p>Stone Oak accepts the plans below. Benefits, authorization, network status, and eligibility are verified before enrollment.</p>
           </div>
           <div className="insurance-grid">
-            {insurances.map((insurance) => <Link className="insurance-card" key={insurance.slug} href={`/start/insurance/${insurance.slug}`}><span>Accepted Plan</span><strong>{insurance.name}</strong><small>Start With This Plan →</small></Link>)}
+            {insurances.map((insurance) => <Link className="insurance-card" key={insurance.slug} href={`/insurance/${insurance.slug}`}><span>Accepted Plan</span><strong>{insurance.name}</strong><small>Review Coverage Steps →</small></Link>)}
           </div>
-          <div className="centered insurance-action"><Link className="button button-square button-outline" href="/start">View All Intake Options</Link></div>
+          <div className="centered insurance-action"><Link className="button button-square button-outline" href="/insurance">Understand Insurance</Link></div>
         </div>
       </section>
 

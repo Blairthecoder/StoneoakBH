@@ -4,6 +4,7 @@ export const metadata = {
   title: "Image Credits",
   description: "Photography credits for images used on the Stone Oak Behavioral Health website.",
   alternates: { canonical: "/image-credits" },
+  robots: { index: false, follow: true },
 };
 
 const credits = [
