@@ -11,7 +11,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const owner = owners.find((item) => item.slug === slug);
   if (!owner) return {};
-  return { title: `${owner.name}, ${owner.role}`, description: owner.bio[0], alternates: { canonical: `/about/${slug}` } };
+  return { title: `${owner.name}, Stone Oak Owner`, description: owner.metaDescription, alternates: { canonical: `/about/${slug}` } };
 }
 
 export default async function OwnerPage({ params }) {

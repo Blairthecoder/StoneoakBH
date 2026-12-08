@@ -11,7 +11,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const insurance = insuranceDetails.find((item) => item.slug === slug);
   if (!insurance) return {};
-  return { title: insurance.seoTitle, description: insurance.directAnswer, alternates: { canonical: `/insurance/${slug}` } };
+  return { title: insurance.seoTitle, description: insurance.metaDescription, alternates: { canonical: `/insurance/${slug}` } };
 }
 
 export default async function InsuranceDetailPage({ params }) {

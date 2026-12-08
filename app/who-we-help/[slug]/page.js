@@ -11,7 +11,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const audience = audiences.find((item) => item.slug === slug);
   if (!audience) return {};
-  return { title: audience.seoTitle, description: audience.directAnswer, alternates: { canonical: `/who-we-help/${slug}` } };
+  return { title: audience.seoTitle, description: audience.metaDescription, alternates: { canonical: `/who-we-help/${slug}` } };
 }
 
 export default async function AudiencePage({ params }) {

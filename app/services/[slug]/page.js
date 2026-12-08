@@ -13,7 +13,7 @@ export async function generateMetadata({ params }) {
   const service = services.find(item => item.slug === slug);
   const details = serviceDetails[slug];
   if (!service) return {};
-  return { title: `${service.title} Telehealth Texas`, description: details?.seoDescription || `${service.short} Available by secure telehealth from our Houston-based team.`, alternates: { canonical: `/services/${slug}` } };
+  return { title: service.seoTitle, description: details?.seoDescription || `${service.short} Available by secure telehealth from our Houston-based team.`, alternates: { canonical: `/services/${slug}` } };
 }
 
 export default async function ServiceDetail({ params }) {

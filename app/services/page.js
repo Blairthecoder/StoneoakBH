@@ -5,7 +5,7 @@ import { services } from "@/lib/site";
 
 export const metadata = {
   title: "Telehealth Behavioral Health Services in Texas",
-  description: "Explore telehealth assessments, counseling, skills training, case management, psychosocial rehabilitation, and crisis support from a Houston-based team serving Texas.",
+  description: "Explore Texas telehealth assessments, counseling, skills training, case management, rehabilitation, and crisis support.",
   alternates: { canonical: "/services" },
 };
 

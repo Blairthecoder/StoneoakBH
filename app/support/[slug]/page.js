@@ -12,7 +12,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const concern = concerns.find((item) => item.slug === slug);
   if (!concern) return {};
-  return { title: concern.seoTitle, description: concern.summary, alternates: { canonical: `/support/${slug}` } };
+  return { title: concern.seoTitle, description: concern.metaDescription, alternates: { canonical: `/support/${slug}` } };
 }
 
 export default async function ConcernPage({ params }) {
