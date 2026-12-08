@@ -22,7 +22,7 @@ export default function Header() {
       <header className="site-header">
         <div className="shell nav-wrap">
           <Link href="/" className="brand" aria-label="Stone Oak Behavioral Health home">
-            <Image src="/images/stone-oak-logo.png" alt="Stone Oak Health and Wellness" width={476} height={150} priority />
+            <Image src="/images/stone-oak-logo-behavioral-health.png" alt="Stone Oak Behavioral Health" width={2164} height={727} priority />
           </Link>
           <nav className="desktop-nav" aria-label="Primary navigation">
             <Link href="/about">About</Link>

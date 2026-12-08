@@ -27,7 +27,7 @@ const organizationSchema = {
   "@id": `${site.url}/#organization`,
   name: site.name,
   url: site.url,
-  logo: `${site.url}/images/stone-oak-logo.png`,
+  logo: `${site.url}/images/stone-oak-logo-behavioral-health.png`,
   email: site.email,
   telephone: "+1-281-896-3537",
   areaServed: ["Houston", "Galveston", "Texas Gulf Coast", "Texas"],
