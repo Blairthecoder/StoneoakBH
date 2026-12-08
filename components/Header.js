@@ -46,9 +46,14 @@ export default function Header() {
               <summary>Services</summary>
               <div className="nav-dropdown-panel">
                 <Link className="nav-dropdown-all" href="/services" onClick={closeDesktopServices}>View All Services</Link>
+                <div className="nav-dropdown-guides">
+                  <Link href="/who-we-help" onClick={closeDesktopServices}>Who We Help</Link>
+                  <Link href="/support" onClick={closeDesktopServices}>Concerns We Address</Link>
+                </div>
                 {services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`} onClick={closeDesktopServices}>{service.navTitle}</Link>)}
               </div>
             </details>
+            <Link href="/insurance">Insurance</Link>
             {links.slice(1).map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
           </nav>
           <Link className="button button-small desktop-cta" href="/start">Start Intake</Link>
@@ -59,8 +64,11 @@ export default function Header() {
               <details className="mobile-services-menu" ref={mobileServicesMenu}>
                 <summary>Services</summary>
                 <Link href="/services" onClick={closeMobileNavigation}>View All Services</Link>
+                <Link href="/who-we-help" onClick={closeMobileNavigation}>Who We Help</Link>
+                <Link href="/support" onClick={closeMobileNavigation}>Concerns We Address</Link>
                 {services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`} onClick={closeMobileNavigation}>{service.navTitle}</Link>)}
               </details>
+              <Link href="/insurance" onClick={closeMobileNavigation}>Insurance</Link>
               {links.slice(1).map(([label, href]) => <Link key={href} href={href} onClick={closeMobileNavigation}>{label}</Link>)}
               <Link href="/start" onClick={closeMobileNavigation}>Start Intake</Link>
             </nav>

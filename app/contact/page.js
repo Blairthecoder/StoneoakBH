@@ -18,7 +18,7 @@ export default function ContactPage() {
         <div className="field-row"><label>First name<input name="first-name" autoComplete="given-name" required /></label><label>Last name<input name="last-name" autoComplete="family-name" required /></label></div>
         <label>Email address<input type="email" name="email" autoComplete="email" required /></label>
         <label>Phone number<input type="tel" name="phone" autoComplete="tel" /></label>
-        <label>What can we help with?<select name="topic" defaultValue=""><option value="" disabled>Select a topic</option><option>Services and eligibility</option><option>Insurance and Medicaid</option><option>Referral question</option><option>General question</option></select></label>
+        <label>What can we help with?<select name="topic" defaultValue=""><option value="" disabled>Select a topic</option><option>Services and eligibility</option><option>Insurance and benefits</option><option>Referral question</option><option>General question</option></select></label>
         <label>Message<textarea name="message" rows="5" maxLength="1000" required /></label>
         <p className="form-note">Do not include diagnoses, medications, dates of birth, policy numbers, or other protected health information.</p>
         <button className="button" type="submit">Send General Inquiry</button>

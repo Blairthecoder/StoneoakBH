@@ -58,6 +58,8 @@ p { color: var(--muted); }
 .nav-dropdown-panel a:hover, .nav-dropdown-panel a:focus-visible { color: var(--ink-dark); background: var(--cream); }
 .nav-dropdown-panel a::after { display: none; }
 .nav-dropdown-panel .nav-dropdown-all { margin-bottom: 5px; color: var(--teal); font-weight: 700; border-bottom: 1px solid var(--line); }
+.nav-dropdown-guides { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 6px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.nav-dropdown-guides a { color: var(--ink-dark); font-weight: 700; }
 .mobile-menu { display: none; }
 
 .button { display: inline-flex; justify-content: center; align-items: center; min-height: 52px; padding: 0 24px; color: white; background: var(--teal); border: 1px solid var(--teal); border-radius: 100px; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; transition: transform .2s, background .2s, box-shadow .2s; }
@@ -297,6 +299,22 @@ p { color: var(--muted); }
 .page-hero h1 { margin-bottom: 16px; font-size: clamp(2.45rem, 4.5vw, 3.65rem); }
 .page-hero .lede { margin-inline: auto; }
 .page-hero + .section { padding-top: 68px; }
+.breadcrumbs { padding-top: 18px; }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; color: var(--muted); list-style: none; font-size: .76rem; }
+.breadcrumbs li:not(:last-child)::after { content: "/"; margin-left: 7px; color: #9aadaa; }
+.breadcrumbs a { color: var(--teal); font-weight: 700; }
+.answer-panel { max-width: 940px; padding: 38px 42px; background: #edf4f1; border-left: 5px solid var(--teal); }
+.answer-panel h2 { margin-bottom: 14px; font-size: clamp(1.85rem, 3vw, 2.55rem); }
+.answer-panel p:last-child { margin-bottom: 0; color: var(--ink-dark); font-size: 1.08rem; }
+.resource-card-grid, .insurance-content-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.resource-card, .insurance-content-card { min-height: 330px; display: flex; flex-direction: column; align-items: flex-start; padding: 38px; background: var(--cream); border-top: 4px solid var(--teal); }
+.resource-card h2, .insurance-content-card h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.resource-card .text-link, .insurance-content-card .text-link { margin-top: auto; }
+.insurance-content-grid { grid-template-columns: repeat(3, 1fr); }
+.insurance-content-card { min-height: 360px; }
+.profile-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); gap: 80px; align-items: start; }
+.profile-subheading { margin-top: 45px; font-size: 2rem; }
+.owner-profile-link { display: inline-block; margin-top: 24px; }
 .values-grid, .principles-grid { display: grid; gap: 24px; }
 .values-grid { grid-template-columns: 1fr 1fr; }
 .values-grid article { padding: 45px; background: white; border-radius: 20px; }
@@ -368,6 +386,11 @@ p { color: var(--muted); }
 .article-sidebar h2, .article-sidebar p { margin-bottom: 0; }
 .medical-note { margin-top: 45px; padding: 22px; background: var(--cream); border-left: 4px solid var(--peach); }
 .medical-note p { margin: 6px 0 0; font-size: .88rem; }
+.article-answer { margin: 30px 0 10px; padding: 24px 26px; background: #edf4f1; border-left: 4px solid var(--teal); }
+.article-answer strong { color: var(--teal); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
+.article-answer p { margin: 8px 0 0; color: var(--ink-dark); font-size: 1.06rem; }
+.article-sources ul { padding-left: 20px; }
+.article-sources a { color: var(--teal); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
 .site-footer { padding-top: 80px; color: white; background: var(--ink-dark); }
 .site-footer p, .site-footer span { color: #aebfbd; }
@@ -415,7 +438,7 @@ p { color: var(--muted); }
   .editorial-hero-inner { align-items: end; padding-block: 80px; }
   .editorial-hero-copy { max-width: 540px; }
   .editorial-hero-copy h1 { font-size: clamp(3rem, 13vw, 4.2rem); }
-  .hero-grid, .band-grid, .image-copy-grid, .image-copy-grid.reverse, .faq-grid, .cta-card, .values-grid, .two-column, .service-detail-grid, .referral-grid, .contact-grid { grid-template-columns: 1fr; }
+  .hero-grid, .band-grid, .image-copy-grid, .image-copy-grid.reverse, .faq-grid, .cta-card, .values-grid, .two-column, .service-detail-grid, .referral-grid, .contact-grid, .profile-layout { grid-template-columns: 1fr; }
   .hero-visual { min-height: 470px; }
   .hero-card { right: 0; bottom: 5px; }
   .band-grid { gap: 18px; }
@@ -456,6 +479,8 @@ p { color: var(--muted); }
   .page-hero + .section { padding-top: 52px; }
   .article-hero { padding: 32px 0 36px; }
   .owner-grid, .blog-grid, .article-layout, .trust-contact { grid-template-columns: 1fr; }
+  .resource-card-grid, .insurance-content-grid { grid-template-columns: 1fr; }
+  .resource-card, .insurance-content-card { min-height: auto; }
   .trust-contact { gap: 30px; }
   .owner-card { padding: 34px 24px; }
   .article-layout { gap: 45px; padding-block: 55px 75px; }

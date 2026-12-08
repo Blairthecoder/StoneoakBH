@@ -15,6 +15,9 @@ export default function Footer() {
           <h2>Explore</h2>
           <Link href="/about">About Us</Link>
           <Link href="/services">Services</Link>
+          <Link href="/who-we-help">Who We Help</Link>
+          <Link href="/support">Concerns We Address</Link>
+          <Link href="/insurance">Insurance</Link>
           <Link href="/blog">Blog</Link>
           <Link href="/refer-a-client">Refer a Client</Link>
           <Link href="/faq">FAQs</Link>

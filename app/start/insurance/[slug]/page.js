@@ -7,7 +7,7 @@ export function generateStaticParams() { return insurances.map(({ slug }) => ({ 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const insurance = insurances.find((item) => item.slug === slug);
-  return insurance ? { title: `${insurance.name} Behavioral Health Intake`, description: `Choose a Stone Oak behavioral health service and continue to secure intake using ${insurance.name}.`, alternates: { canonical: `/start/insurance/${slug}` } } : {};
+  return insurance ? { title: `${insurance.name} Behavioral Health Intake`, description: `Choose a Stone Oak behavioral health service and continue to secure intake using ${insurance.name}.`, alternates: { canonical: `/start/insurance/${slug}` }, robots: { index: false, follow: true } } : {};
 }
 
 export default async function InsuranceIntakePage({ params }) {

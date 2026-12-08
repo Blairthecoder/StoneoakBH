@@ -7,6 +7,7 @@ export const metadata = {
   title: "Start Secure Behavioral Health Intake",
   description: "Choose a behavioral health service or insurance plan and continue to Stone Oak's secure intake form.",
   alternates: { canonical: "/start" },
+  robots: { index: false, follow: true },
 };
 
 export default function StartPage() {
