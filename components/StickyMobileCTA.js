@@ -5,7 +5,7 @@ export default function StickyMobileCTA() {
   return (
     <div className="sticky-cta" role="region" aria-label="Quick contact">
       <a href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
-      <Link href="/telehealth#request">Ask About Counseling</Link>
+      <Link href="/telehealth#request">Ask about counseling</Link>
     </div>
   );
 }

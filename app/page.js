@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import CTA from "@/components/CTA";
 import OwnerProfiles from "@/components/OwnerProfiles";
+import CarePath from "@/components/CarePath";
+import ProofStrip from "@/components/ProofStrip";
 import FaqList from "@/components/FaqList";
 import { faqs, faithStatement, insurances, myths, programs, services, site } from "@/lib/site";
 import { posts } from "@/lib/blog";
@@ -26,10 +28,10 @@ export default function Home() {
             <h1>Online Counseling for Children, Teens &amp; Adults in Houston and Across Texas</h1>
             <p className="lede">Meet a StoneOak clinician by secure video from home. No commute, no waiting room, and no wait list. Aetna, Cigna, and Blue Cross Blue Shield of Texas accepted, with a free consultation to help you get started.</p>
             <div className="button-row">
-              <Link className="button button-square" href="/telehealth#request">Ask About Counseling</Link>
-              <Link className="button button-square button-ghost-light" href="/community-services">Explore Community Services</Link>
+              <Link className="button button-square" href="/telehealth#request">Ask about counseling</Link>
+              <Link className="button button-square button-ghost-light" href="#care-path">Find your care path</Link>
             </div>
-            <p className="hero-tool-link"><Link href="/find-care">Not sure where to start? Find the right support in 1 minute</Link> <a href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a></p>
+            <p className="hero-tool-link">Prefer to talk? <a href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a></p>
           </div>
         </div>
       </section>
@@ -42,6 +44,12 @@ export default function Home() {
           <p><strong>All Ages</strong><span>Children, teens, and adults</span></p>
         </div>
       </section>
+
+      <section className="section care-path-section" id="care-path">
+        <div className="shell"><CarePath /></div>
+      </section>
+
+      <ProofStrip />
 
       <section className="intro-band">
         <div className="shell band-grid">
@@ -112,17 +120,6 @@ export default function Home() {
               ["Statewide Access", "Houston-based team offering online counseling to clients located anywhere in Texas."]].map(([t, d]) => <article key={t}><h3>{t}</h3><p>{d}</p></article>)}
           </div>
           <div className="centered service-action"><Link className="button" href="/telehealth">How Online Counseling Works</Link></div>
-        </div>
-      </section>
-
-      <section className="section quiz-promo">
-        <div className="shell quiz-promo-card">
-          <div>
-            <p className="eyebrow light">Interactive guide</p>
-            <h2>Not Sure Where to Start?</h2>
-            <p>Answer a few quick questions and get a suggested starting point, with no names or health details required.</p>
-          </div>
-          <Link className="button button-light" href="/find-care">Find the Right Support</Link>
         </div>
       </section>
 

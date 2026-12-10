@@ -31,7 +31,7 @@ export default function Header() {
             {navLinks.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
           </nav>
           <a className="header-phone" href={site.phoneHref} data-track="click-to-call">{site.phone}</a>
-          <Link className="button button-small desktop-cta" href="/telehealth#request">Ask About Counseling</Link>
+          <Link className="button button-small desktop-cta" href="/telehealth#request">Ask about counseling</Link>
           <details className="mobile-menu">
             <summary aria-label="Open navigation">Menu</summary>
             <nav aria-label="Mobile navigation">
@@ -45,7 +45,7 @@ export default function Header() {
               {navLinks.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
               <Link href="/refer-a-client">Refer Someone</Link>
               <Link href="/faq">FAQs</Link>
-              <Link href="/telehealth#request">Ask About Counseling</Link>
+              <Link href="/telehealth#request">Ask about counseling</Link>
             </nav>
           </details>
         </div>

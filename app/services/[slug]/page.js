@@ -8,6 +8,7 @@ import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import { faqSchema, orgId } from "@/lib/schema";
 import RelatedPosts from "@/components/RelatedPosts";
+import ProofStrip from "@/components/ProofStrip";
 import { postsForService } from "@/lib/blog";
 import { getService, programs, services, site } from "@/lib/site";
 
@@ -67,9 +68,9 @@ export default async function ServiceDetail({ params }) {
           </div>
           <aside className="info-card">
             <Image className="rounded-image" src={service.image} alt={service.imageAlt} width={640} height={480} sizes="(max-width: 760px) 100vw, 380px" />
-            <h2>{isCounseling ? "Ask About Counseling" : "Ask About Eligibility"}</h2>
+            <h2>{isCounseling ? "Ask about counseling" : "Ask about eligibility"}</h2>
             <p>{isCounseling ? "Ask about a free consultation. We verify Aetna, Cigna, and BCBS of Texas benefits before you start." : "Community services have a separate eligibility process. Our team will explain the steps and current availability."}</p>
-            <Link className="button" href={isCounseling ? "/telehealth#request" : `/start/service/${service.slug}`}>{isCounseling ? "Ask About Counseling" : "Ask About Eligibility"}</Link>
+            <Link className="button" href={isCounseling ? "/telehealth#request" : `/start/service/${service.slug}`}>{isCounseling ? "Ask about counseling" : "Ask about eligibility"}</Link>
             {isCounseling ? <Link className="button button-outline" href="/insurance#verify">Verify My Insurance</Link> : <Link className="button button-outline" href="/refer-a-client">Refer Someone</Link>}
             <a className="text-link" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
           </aside>
@@ -83,6 +84,7 @@ export default async function ServiceDetail({ params }) {
           </ol>
         </div>
       </section>
+      {isCounseling && <ProofStrip compact title="Why clients choose StoneOak" />}
       <section className="section">
         <div className="shell two-column">
           <div><p className="eyebrow">What to Expect</p><h2>What You Can Expect</h2>{service.expect.map((p) => <p key={p}>{p}</p>)}</div>

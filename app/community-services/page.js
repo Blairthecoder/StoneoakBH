@@ -64,7 +64,7 @@ export default function CommunityServicesPage() {
           <div className="section-heading centered"><p className="eyebrow">Getting Started</p><h2>How Eligibility Works</h2></div>
           <ol className="how-grid">{steps.map(([t, d], i) => <li key={t}><span>{i + 1}</span><h3>{t}</h3><p>{d}</p></li>)}</ol>
           <div className="centered button-row service-action">
-            <Link className="button" href="/start">Ask About Eligibility</Link>
+            <Link className="button" href="/start">Ask about eligibility</Link>
             <Link className="button button-outline" href="/refer-a-client">Refer Someone</Link>
           </div>
           <p className="centered note">Community services work with {programs.community.coverage}. Looking for counseling instead? See <Link className="inline-link" href="/telehealth">online counseling</Link>.</p>

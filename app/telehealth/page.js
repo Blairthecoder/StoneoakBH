@@ -5,7 +5,9 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import NetlifyForm from "@/components/NetlifyForm";
+import PrefillFromQuery from "@/components/PrefillFromQuery";
 import RelatedPosts from "@/components/RelatedPosts";
+import ProofStrip from "@/components/ProofStrip";
 import { faqSchema, orgId } from "@/lib/schema";
 import { postsForTopic } from "@/lib/blog";
 import { telehealthBenefits, telehealthFaqs } from "@/lib/telehealth";
@@ -63,23 +65,25 @@ export default function TelehealthPage() {
           <p className="centered note">Read more: <Link className="inline-link" href="/blog/benefits-of-telehealth-behavioral-health">the benefits of telehealth</Link> and <Link className="inline-link" href="/blog/does-online-therapy-work">does online therapy work?</Link></p>
         </div>
       </section>
+      <ProofStrip compact />
       <section className="section soft-section" id="request">
         <div className="shell intake-form-layout">
           <div>
-            <p className="eyebrow">Ask About Counseling</p>
+            <p className="eyebrow">Ask about counseling</p>
             <h2>We’ll Call You to Get Started</h2>
             <ul className="check-list"><li>Available for clients located anywhere in Texas</li><li>No wait list, free consultation</li><li>We verify Aetna, Cigna, and BCBS of Texas benefits</li><li>No health details needed on this form</li></ul>
             <p>Prefer to talk? Call <a className="text-link" href={site.phoneHref} data-track="click-to-call">{site.phone}</a>. {site.responseTime}</p>
           </div>
-          <NetlifyForm name="telehealth-request" className="contact-form lead-form" submitLabel="Ask About Counseling">
-            <div className="field-row"><label>First name<input name="first-name" autoComplete="given-name" required /></label><label>Last name<input name="last-name" autoComplete="family-name" required /></label></div>
-            <div className="field-row"><label>Phone<input type="tel" name="phone" autoComplete="tel" required /></label><label>Email<input type="email" name="email" autoComplete="email" /></label></div>
-            <div className="field-row"><label>City in Texas<input name="city" autoComplete="address-level2" required /></label><label>Who is the care for?<select aria-label="Who is the care for?" name="care-for" defaultValue=""><option value="">Select</option><option>My child</option><option>My teen</option><option>Myself</option><option>Another adult</option></select></label></div>
-            <div className="field-row"><label>Service of interest<select aria-label="Service of interest" name="service" defaultValue="Adult Counseling">{services.filter((s) => s.program === "counseling").map((s) => <option key={s.slug}>{s.title}</option>)}<option>Community services</option><option>Not sure</option></select></label><label>Insurance<select aria-label="Insurance" name="plan" defaultValue=""><option value="">Select</option>{insurances.filter((i) => i.scope === "counseling").map((i) => <option key={i.slug}>{i.name}</option>)}<option>Medicaid</option><option>Other plan or self-pay</option><option>Not sure</option></select></label></div>
-            <label className="checkbox"><input type="checkbox" name="in-texas" value="yes" required /> <span>The person receiving care will be located in Texas during visits.</span></label>
-            <label className="checkbox"><input type="checkbox" name="consent" value="yes" required /> <span>I agree to be contacted by StoneOak by phone, text, or email about my request.</span></label>
-            <p className="form-note">Please do not include member IDs, dates of birth, diagnoses, or other health information.</p>
+          <NetlifyForm name="telehealth-request" className="contact-form lead-form" submitLabel="Ask about counseling">
+            <input type="hidden" name="service" defaultValue="" />
+            <div className="field-row"><label>First name<input name="first-name" autoComplete="given-name" required /></label><label>Phone<input type="tel" name="phone" autoComplete="tel" required /></label></div>
+            <label>Email <span className="optional">(optional)</span><input type="email" name="email" autoComplete="email" /></label>
+            <div className="field-row"><label>Who is the care for?<select aria-label="Who is the care for?" name="care-for" defaultValue=""><option value="">Select</option><option>Myself</option><option>My child or teen</option><option>Another adult</option></select></label><label>Insurance<select aria-label="Insurance" name="plan" defaultValue=""><option value="">Select</option>{insurances.map((i) => <option key={i.slug}>{i.name}</option>)}<option>Another plan or self-pay</option><option>Not sure</option></select></label></div>
+            <label className="checkbox"><input type="checkbox" name="in-texas" value="yes" required /> <span>The person receiving care will be located in Texas during sessions.</span></label>
+            <label className="checkbox"><input type="checkbox" name="consent" value="yes" required /> <span>StoneOak may contact me by phone, text, or email about this request.</span></label>
+            <p className="form-note">Please don’t include member IDs, dates of birth, diagnoses, or other health information.</p>
           </NetlifyForm>
+          <PrefillFromQuery formName="telehealth-request" map={{ for: "care-for", plan: "plan", service: "service" }} />
         </div>
       </section>
       <section className="section">

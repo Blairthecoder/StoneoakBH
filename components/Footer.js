@@ -17,7 +17,7 @@ export default function Footer() {
         </div>
         <div>
           <h2>Get Started</h2>
-          <Link href="/telehealth#request">Ask About Counseling</Link>
+          <Link href="/telehealth#request">Ask about counseling</Link>
           <Link href="/telehealth">Online Counseling in Texas</Link>
           <Link href="/community-services">Community Services</Link>
           <Link href="/insurance">Verify Insurance</Link>

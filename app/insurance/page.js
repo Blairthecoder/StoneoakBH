@@ -54,6 +54,7 @@ export default function InsurancePage() {
               <li>No member ID or health details needed on this form</li>
             </ul>
             <p>Prefer to talk? Call <a className="text-link" href={site.phoneHref} data-track="click-to-call">{site.phone}</a>. {site.responseTime}</p>
+            <p>Not sure which service you need? <Link className="inline-link" href="/find-care">Find your care path</Link> to see which service fits and whether your plan is accepted.</p>
           </div>
           <NetlifyForm name="insurance-verification" className="contact-form lead-form" submitLabel="Request Free Verification">
             <div className="field-row"><label>First name<input name="first-name" autoComplete="given-name" required /></label><label>Last name<input name="last-name" autoComplete="family-name" required /></label></div>

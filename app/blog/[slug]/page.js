@@ -98,7 +98,7 @@ export default async function BlogPost({ params }) {
                 <p className="eyebrow small">Related Service</p>
                 <h2><Link href={`/services/${service.slug}`}>{service.program === "counseling" ? `Online ${service.title} in Texas` : `${service.title} in Houston`}</Link></h2>
                 <p>{service.short}</p>
-                <div className="button-row"><Link className="button" href={`/services/${service.slug}`}>Learn About {service.title}</Link><Link className="text-link" href={service.program === "counseling" ? "/telehealth#request" : "/community-services"}>{service.program === "counseling" ? "Ask About Counseling" : "Ask About Eligibility"}</Link></div>
+                <div className="button-row"><Link className="button" href={`/services/${service.slug}`}>Learn about {service.title}</Link><Link className="text-link" href={service.program === "counseling" ? "/telehealth#request" : "/community-services"}>{service.program === "counseling" ? "Ask about counseling" : "Ask about eligibility"}</Link></div>
               </aside>
             )}
             {post.topic === "insurance" && (
@@ -114,7 +114,7 @@ export default async function BlogPost({ params }) {
                 <p className="eyebrow small">Online Counseling Across Texas</p>
                 <h2><Link href="/telehealth">StoneOak Online Counseling</Link></h2>
                 <p>Secure video counseling for children, teens, and adults located anywhere in Texas. No wait list, free consultation.</p>
-                <div className="button-row"><Link className="button" href="/telehealth#request">Ask About Counseling</Link></div>
+                <div className="button-row"><Link className="button" href="/telehealth#request">Ask about counseling</Link></div>
               </aside>
             )}
             {post.faqs?.length > 0 && (
@@ -129,7 +129,7 @@ export default async function BlogPost({ params }) {
             <p className="eyebrow small">Take the Next Step</p>
             <h2>Talk With StoneOak</h2>
             <p>Tell us what support you are looking for. Ask about a free consultation. We currently have no wait list for counseling.</p>
-            <Link className="button" href="/telehealth#request">Ask About Counseling</Link>
+            <Link className="button" href="/telehealth#request">Ask about counseling</Link>
             <Link className="text-link" href="/community-services">Explore Community Services</Link>
             <a className="text-link" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
             <Link className="text-link" href="/find-care">Find the Right Support</Link>

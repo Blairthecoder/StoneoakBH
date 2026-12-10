@@ -731,3 +731,63 @@ body { font-size: 1.0625rem; }
 select { cursor: pointer; }
 .contact-form label, .lead-form label { font-size: .92rem; }
 .form-note { font-size: .88rem; }
+
+/* =========================================================
+   Care path (standout feature) and proof
+   ========================================================= */
+.care-path-section { padding-top: 72px; scroll-margin-top: 96px; }
+.care-path { display: grid; grid-template-columns: 1.15fr .85fr; border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 24px 60px rgba(20,42,28,.14); background: white; }
+.cp-form { padding: 44px 46px; }
+.cp-title { margin-bottom: 10px; font-size: clamp(1.9rem, 3vw, 2.5rem); }
+.cp-intro { max-width: 56ch; margin-bottom: 26px; }
+.cp-group { margin: 0 0 22px; padding: 0; border: 0; }
+.cp-group legend, .cp-select-label { display: block; margin-bottom: 10px; color: var(--ink-dark); font-weight: 700; font-size: 1rem; }
+.cp-select-label span { color: var(--muted); font-weight: 400; }
+.cp-options { display: flex; flex-wrap: wrap; gap: 10px; }
+.cp-option { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--line); border-radius: 100px; background: var(--paper); cursor: pointer; font-weight: 500; transition: border-color .15s, background .15s; }
+.cp-option input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.cp-option:hover { border-color: var(--teal); }
+.cp-option.is-on { color: white; background: var(--teal); border-color: var(--teal); }
+.cp-option:has(input:focus-visible) { outline: 3px solid var(--terracotta-text); outline-offset: 3px; }
+#cp-plan { width: 100%; max-width: 420px; min-height: 48px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper); font: inherit; }
+.cp-result { display: flex; flex-direction: column; padding: 44px 40px; color: white; background: var(--ink-dark); }
+.cp-result a:not(.button) { color: #f6d4c0; }
+.cp-kicker { margin-bottom: 6px; color: #f1c9b2; font-weight: 600; }
+.cp-path { margin-bottom: 10px; color: white; font-family: var(--font-serif), Georgia, serif; font-size: clamp(1.8rem, 2.8vw, 2.4rem); line-height: 1.1; }
+.cp-note { color: rgba(255,255,255,.82); }
+.cp-empty-text { color: rgba(255,255,255,.78); font-size: 1.05rem; }
+.cp-fit { padding: 14px 16px; border-radius: 12px; font-weight: 500; color: white; background: rgba(255,255,255,.08); border-left: 4px solid #f1c9b2; }
+.cp-fit-good { border-left-color: #9fd3a6; }
+.cp-fit-warn { border-left-color: #f1c9b2; }
+.cp-steps { margin: 6px 0 24px; padding-left: 1.3em; color: rgba(255,255,255,.88); }
+.cp-steps li { margin: 8px 0; padding-left: 4px; }
+.cp-steps li::marker { color: #f1c9b2; font-weight: 700; }
+.cp-cta { align-self: flex-start; color: var(--ink-dark); background: #f6d4c0; border-color: #f6d4c0; }
+.cp-cta:hover, .cp-cta:focus-visible { color: var(--ink-dark); background: white; border-color: white; }
+.cp-more { margin: 16px 0 0; color: rgba(255,255,255,.8); font-size: .95rem; }
+.cp-more .text-link { color: #f6d4c0; }
+.cp-safety { margin: auto 0 0; padding-top: 24px; color: rgba(255,255,255,.7); font-size: .88rem; }
+
+.proof-section { background: var(--paper); }
+.proof-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 36px; }
+.proof-head h2 { margin: 0; }
+.proof-head p { margin: 0; }
+.proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0; border-top: 1px solid var(--line); }
+.proof-grid > div { padding: 26px 26px 26px 0; border-bottom: 1px solid var(--line); }
+.proof-grid > div:not(:nth-child(3n+1)) { padding-left: 26px; border-left: 1px solid var(--line); }
+.proof-grid dt { margin-bottom: 6px; color: var(--ink-dark); font-family: var(--font-serif), Georgia, serif; font-size: 1.3rem; }
+.proof-grid dd { margin: 0; color: var(--muted); }
+.optional { color: var(--muted); font-weight: 400; }
+
+@media (max-width: 1020px) {
+  .care-path { grid-template-columns: 1fr; }
+  .proof-grid { grid-template-columns: 1fr 1fr; }
+  .proof-grid > div { padding-left: 0 !important; border-left: 0 !important; padding-right: 20px; }
+}
+@media (max-width: 760px) {
+  .cp-form, .cp-result { padding: 30px 22px; }
+  .cp-option { width: 100%; }
+  .proof-head { flex-direction: column; align-items: start; }
+  .proof-grid { grid-template-columns: 1fr; }
+  .care-path-section { padding-top: 48px; }
+}
