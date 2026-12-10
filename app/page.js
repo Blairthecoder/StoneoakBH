@@ -72,7 +72,7 @@ export default function Home() {
             <h2>Counseling by Secure Video, Anywhere in Texas</h2>
             <p>{programs.counseling.delivery}. Accepting {programs.counseling.coverage}.</p>
           </div>
-          <div className="service-grid">
+          <div className="service-grid two">
             {counseling.map((service, index) => (
               <article className="service-card" key={service.slug}>
                 <span className="card-number">{String(index + 1).padStart(2, "0")}</span>
@@ -88,7 +88,7 @@ export default function Home() {
             <h2>Medicaid Community Services in Greater Houston</h2>
             <p>{programs.community.delivery}, for eligible individuals. Community services have a separate eligibility process. Ask about eligibility and availability.</p>
           </div>
-          <div className="service-grid wide">
+          <div className="service-grid three">
             {community.map((service) => (
               <article className="service-card" key={service.slug}>
                 <p className="eyebrow small">{service.eyebrow}</p>
@@ -172,7 +172,7 @@ export default function Home() {
             <span className="eyebrow-rule centered-rule" aria-hidden="true" />
             <h2>Common Myths About Counseling</h2>
           </div>
-          <div className="benefit-grid">{myths.map(([m, f]) => <article key={m}><h3>{m}</h3><p><strong>Fact:</strong> {f}</p></article>)}</div>
+          <div className="benefit-grid myth-grid">{myths.map(([m, f]) => <article key={m}><h3>{m}</h3><p><strong>Fact:</strong> {f}</p></article>)}</div>
         </div>
       </section>
 
@@ -225,7 +225,7 @@ export default function Home() {
         <div className="shell">
           <div className="section-heading split-heading"><div><p className="eyebrow">Helpful Resources</p><h2>Guidance for the Next Step</h2></div><Link className="text-link" href="/blog">View All Resources</Link></div>
           <div className="blog-grid home-blog-grid">
-            {posts.slice(0, 2).map((post) => <article className="blog-card" key={post.slug}><p className="eyebrow small">{post.category}</p><h3><Link href={`/blog/${post.slug}`}>{post.title}</Link></h3><p>{post.description}</p><Link className="text-link" href={`/blog/${post.slug}`}>Read Article</Link></article>)}
+            {["does-online-therapy-work", "how-much-does-therapy-cost", "how-to-find-the-right-therapist"].map((slug) => posts.find((p) => p.slug === slug)).filter(Boolean).map((post) => <article className="blog-card" key={post.slug}><p className="eyebrow small">{post.category}</p><h3><Link href={`/blog/${post.slug}`}>{post.title}</Link></h3><p>{post.description}</p><Link className="text-link" href={`/blog/${post.slug}`}>Read Article</Link></article>)}
           </div>
         </div>
       </section>

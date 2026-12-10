@@ -50,7 +50,7 @@ export default function TelehealthPage() {
       <section className="section soft-section">
         <div className="shell">
           <div className="section-heading centered"><p className="eyebrow">Counseling</p><h2>Online Counseling Services</h2><p>{programs.counseling.delivery}.</p></div>
-          <div className="service-grid">
+          <div className="service-grid two">
             {services.filter((s) => s.program === "counseling").map((s) => <article className="service-card" key={s.slug}><p className="eyebrow small">{s.eyebrow}</p><h3><Link href={`/services/${s.slug}`}>{s.title}</Link></h3><p>{s.telehealth}</p><Link className="card-link" href={`/services/${s.slug}`}>Explore {s.title} →</Link></article>)}
           </div>
           <p className="centered note">Looking for Medicaid case management, skills training, or psychosocial rehabilitation? These <Link className="inline-link" href="/community-services">community services</Link> are delivered at home, in the community, or by telehealth, as applicable.</p>

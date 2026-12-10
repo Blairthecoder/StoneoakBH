@@ -33,13 +33,13 @@ export default function ServicesPage() {
       <section className="section">
         <div className="shell">
           <div className="section-heading"><p className="eyebrow">{programs.counseling.label}</p><h2>Online Counseling Anywhere in Texas</h2><p>{programs.counseling.delivery}. Accepting {programs.counseling.coverage}. No wait list, and a free consultation is available.</p></div>
-          <div className="service-grid">{counseling.map((s, i) => <Card key={s.slug} service={s} index={i} />)}</div>
+          <div className="service-grid two">{counseling.map((s, i) => <Card key={s.slug} service={s} index={i} />)}</div>
         </div>
       </section>
       <section className="section soft-section">
         <div className="shell">
           <div className="section-heading"><p className="eyebrow">{programs.community.label} · Opening soon</p><h2>Medicaid Community Services in Greater Houston</h2><p>{programs.community.delivery}. These services work with {programs.community.coverage} and have a separate eligibility process. <Link className="inline-link" href="/community-services">About community services →</Link></p></div>
-          <div className="service-grid wide">{community.map((s) => <Card key={s.slug} service={s} />)}</div>
+          <div className="service-grid three">{community.map((s) => <Card key={s.slug} service={s} />)}</div>
         </div>
       </section>
       <section className="section">

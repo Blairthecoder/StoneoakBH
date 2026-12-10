@@ -21,9 +21,9 @@ export default function Header() {
               <summary>Services</summary>
               <div className="nav-dropdown-panel">
                 <Link className="nav-dropdown-all" href="/services">View All Services</Link>
-                <span className="nav-dropdown-label">Online Counseling</span>
+                <Link className="nav-dropdown-label" href="/telehealth">Online Counseling</Link>
                 {services.filter((s) => s.program === "counseling").map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.title}</Link>)}
-                <span className="nav-dropdown-label">Community Services</span>
+                <Link className="nav-dropdown-label" href="/community-services">Community Services</Link>
                 {services.filter((s) => s.program === "community").map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.title}</Link>)}
                 <Link className="nav-dropdown-all nav-dropdown-tool" href="/find-care">Not sure? Find the right support →</Link>
               </div>
@@ -40,6 +40,7 @@ export default function Header() {
                 <Link href="/services">View All Services</Link>
                 {services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.title}</Link>)}
               </details>
+              <Link href="/community-services">Community Services</Link>
               <Link href="/find-care">Find the Right Support</Link>
               {navLinks.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
               <Link href="/refer-a-client">Refer Someone</Link>
