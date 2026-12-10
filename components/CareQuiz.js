@@ -53,7 +53,7 @@ export default function CareQuiz() {
 
   if (done && answers.who === "pro") {
     return (
-      <div className="quiz-card">
+      <div className="quiz-card" aria-live="polite">
         <p className="eyebrow">Your recommended next step</p>
         <h2>Refer someone to StoneOak</h2>
         <p>Schools, doctors, case managers, and community partners can refer someone for online counseling or community services. Please make sure the client, parent, or guardian knows about the referral.</p>
@@ -80,7 +80,7 @@ export default function CareQuiz() {
           unsure: "Community services require Medicaid eligibility. Our team can help you check.",
         }[answers.coverage];
     return (
-      <div className="quiz-card">
+      <div className="quiz-card" aria-live="polite">
         <p className="eyebrow">Your suggested starting point</p>
         <h2>{primary.title}</h2>
         <p>{primary.short}</p>
@@ -98,7 +98,7 @@ export default function CareQuiz() {
           <a className="button button-outline" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
         </div>
         <p className="note">This tool offers general guidance only. It is not a diagnosis or medical advice, and your answers are not saved or sent anywhere.</p>
-        <p><Link className="text-link" href={`/services/${primary.slug}`}>Learn more about {primary.title} →</Link></p>
+        <p><Link className="text-link" href={`/services/${primary.slug}`}>Learn more about {primary.title}</Link></p>
         <button type="button" className="text-link quiz-restart" onClick={restart}>Start over</button>
       </div>
     );
@@ -106,7 +106,7 @@ export default function CareQuiz() {
 
   const step = steps[i];
   return (
-    <div className="quiz-card">
+    <div className="quiz-card" aria-live="polite">
       <div className="quiz-progress" aria-hidden="true"><span style={{ width: `${(i / steps.length) * 100}%` }} /></div>
       <p className="eyebrow">Question {i + 1} of {steps.length}</p>
       <fieldset>
@@ -117,7 +117,7 @@ export default function CareQuiz() {
           ))}
         </div>
       </fieldset>
-      {i > 0 && <button type="button" className="text-link quiz-restart" onClick={() => setI(i - 1)}>← Back</button>}
+      {i > 0 && <button type="button" className="text-link quiz-restart" onClick={() => setI(i - 1)}>Back</button>}
       <p className="note">Your answers stay in your browser. Do not enter names or health details.</p>
     </div>
   );

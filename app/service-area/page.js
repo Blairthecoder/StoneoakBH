@@ -8,7 +8,7 @@ import { faqSchema } from "@/lib/schema";
 import { services, site } from "@/lib/site";
 
 export const metadata = {
-  title: "Service Area: Houston, Humble, Spring, Katy, Manvel & Texas",
+  title: "Service Area: Houston, Humble, Spring & Katy",
   description: "Houston-based StoneOak offers online counseling anywhere in Texas and Medicaid community services in Greater Houston, including Humble, Spring, Katy, and Manvel.",
   alternates: { canonical: "/service-area" },
 };
@@ -29,8 +29,8 @@ export default function ServiceAreaPage() {
       <PageHero eyebrow="Service Area" title="Rooted in Houston, Counseling Across Texas" intro="StoneOak is based in Houston. Online counseling is available to clients located anywhere in Texas, and community services are opening for eligible individuals in Greater Houston." />
       <section className="section">
         <div className="shell values-grid">
-          <article><p className="eyebrow small">Statewide</p><h2>Online Counseling Anywhere in Texas</h2><p>Children, teens, and adults located anywhere in Texas can meet a StoneOak clinician by secure video, from Houston to rural communities. <Link className="inline-link" href="/telehealth">How online counseling works →</Link></p></article>
-          <article><p className="eyebrow small">Greater Houston</p><h2>Community Services Near You</h2><p>Medicaid community services are for eligible individuals in Greater Houston, including {site.localAreas.slice(0, -1).join(", ")}, and {site.localAreas.at(-1)}. Delivered at home, in the community, or by telehealth, as applicable. <Link className="inline-link" href="/community-services">About community services →</Link></p></article>
+          <article><p className="eyebrow small">Statewide</p><h2>Online Counseling Anywhere in Texas</h2><p>Children, teens, and adults located anywhere in Texas can meet a StoneOak clinician by secure video, from Houston to rural communities. <Link className="inline-link" href="/telehealth">How online counseling works</Link></p></article>
+          <article><p className="eyebrow small">Greater Houston</p><h2>Community Services Near You</h2><p>Medicaid community services are for eligible individuals in Greater Houston, including {site.localAreas.slice(0, -1).join(", ")}, and {site.localAreas.at(-1)}. Delivered at home, in the community, or by telehealth, as applicable. <Link className="inline-link" href="/community-services">About community services</Link></p></article>
         </div>
       </section>
       <section className="section soft-section">
@@ -43,8 +43,8 @@ export default function ServiceAreaPage() {
         <div className="shell">
           <div className="section-heading centered"><p className="eyebrow">Services Available</p><h2>Services by Area</h2></div>
           <div className="intake-link-grid">
-            {counseling.map((s) => <Link className="intake-link-card" key={s.slug} href={`/services/${s.slug}`}><span>Online · All of Texas</span><strong>{s.title}</strong><small>Learn More →</small></Link>)}
-            {community.map((s) => <Link className="intake-link-card" key={s.slug} href={`/services/${s.slug}`}><span>Greater Houston · Medicaid</span><strong>{s.title}</strong><small>Learn More →</small></Link>)}
+            {counseling.map((s) => <Link className="intake-link-card" key={s.slug} href={`/services/${s.slug}`}><span>Online, all of Texas</span><strong>{s.title}</strong><small>Learn More</small></Link>)}
+            {community.map((s) => <Link className="intake-link-card" key={s.slug} href={`/services/${s.slug}`}><span>Greater Houston, Medicaid</span><strong>{s.title}</strong><small>Learn More</small></Link>)}
           </div>
         </div>
       </section>

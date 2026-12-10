@@ -13,12 +13,11 @@ export const metadata = {
 function Card({ service, index }) {
   return (
     <article className="service-card">
-      {index !== undefined && <span className="card-number">{String(index + 1).padStart(2, "0")}</span>}
-      <p className="eyebrow small">{service.eyebrow}</p>
+            <p className="eyebrow small">{service.eyebrow}</p>
       <h3><Link href={`/services/${service.slug}`}>{service.title}</Link></h3>
       <p>{service.short}</p>
       <ul className="check-list">{service.bullets.slice(0, 3).map((item) => <li key={item}>{item}</li>)}</ul>
-      <Link className="card-link" href={`/services/${service.slug}`}>Explore {service.title} →</Link>
+      <Link className="card-link" href={`/services/${service.slug}`}>Explore {service.title}</Link>
     </article>
   );
 }
@@ -38,7 +37,7 @@ export default function ServicesPage() {
       </section>
       <section className="section soft-section">
         <div className="shell">
-          <div className="section-heading"><p className="eyebrow">{programs.community.label} · Opening soon</p><h2>Medicaid Community Services in Greater Houston</h2><p>{programs.community.delivery}. These services work with {programs.community.coverage} and have a separate eligibility process. <Link className="inline-link" href="/community-services">About community services →</Link></p></div>
+          <div className="section-heading"><p className="eyebrow">{programs.community.label}, opening soon</p><h2>Medicaid Community Services in Greater Houston</h2><p>{programs.community.delivery}. These services work with {programs.community.coverage} and have a separate eligibility process. <Link className="inline-link" href="/community-services">About community services</Link></p></div>
           <div className="service-grid three">{community.map((s) => <Card key={s.slug} service={s} />)}</div>
         </div>
       </section>

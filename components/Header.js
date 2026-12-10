@@ -25,7 +25,7 @@ export default function Header() {
                 {services.filter((s) => s.program === "counseling").map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.title}</Link>)}
                 <Link className="nav-dropdown-label" href="/community-services">Community Services</Link>
                 {services.filter((s) => s.program === "community").map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.title}</Link>)}
-                <Link className="nav-dropdown-all nav-dropdown-tool" href="/find-care">Not sure? Find the right support →</Link>
+                <Link className="nav-dropdown-all nav-dropdown-tool" href="/find-care">Not sure? Find the right support</Link>
               </div>
             </details>
             {navLinks.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}

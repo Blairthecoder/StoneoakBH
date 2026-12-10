@@ -13,7 +13,7 @@ const counselingPlans = insurances.filter((i) => i.scope === "counseling");
 const medicaid = insurances.find((i) => i.scope === "community");
 
 export const metadata = {
-  title: "Insurance for Online Counseling: Aetna, Cigna & BCBS",
+  title: "Insurance: Aetna, Cigna & BCBS of Texas",
   description: "StoneOak online counseling accepts Aetna, Cigna, and Blue Cross Blue Shield of Texas. Medicaid applies to community services. Request a free verification.",
   alternates: { canonical: "/insurance" },
 };
@@ -36,10 +36,10 @@ export default function InsurancePage() {
         <div className="shell">
           <div className="section-heading"><p className="eyebrow">{programs.counseling.label}</p><h2>Plans Accepted for Counseling</h2></div>
           <div className="insurance-grid">
-            {counselingPlans.map((insurance) => <Link className="insurance-card" key={insurance.slug} href={`/start/insurance/${insurance.slug}`}><span>Counseling</span><strong>{insurance.name}</strong><small>Start With This Plan →</small></Link>)}
+            {counselingPlans.map((insurance) => <Link className="insurance-card" key={insurance.slug} href={`/start/insurance/${insurance.slug}`}><span>Counseling</span><strong>{insurance.name}</strong><small>Start With This Plan</small></Link>)}
           </div>
           <p className="coverage-disclaimer">Benefits and network participation can change. Coverage is confirmed for each client before services begin. Don’t see your plan? Ask about additional payment options.</p>
-          <div className="section-heading program-sub"><p className="eyebrow">{programs.community.label} · Opening soon</p><h2>Medicaid for Community Services</h2><p>Targeted case management, skills development training, and psychosocial rehabilitation work with {medicaid.name} through a separate eligibility process. <Link className="inline-link" href="/community-services">About community services →</Link></p></div>
+          <div className="section-heading program-sub"><p className="eyebrow">{programs.community.label}, opening soon</p><h2>Medicaid for Community Services</h2><p>Targeted case management, skills development training, and psychosocial rehabilitation work with {medicaid.name} through a separate eligibility process. <Link className="inline-link" href="/community-services">About community services</Link></p></div>
         </div>
       </section>
       <section className="section soft-section" id="verify">
@@ -58,9 +58,9 @@ export default function InsurancePage() {
           <NetlifyForm name="insurance-verification" className="contact-form lead-form" submitLabel="Request Free Verification">
             <div className="field-row"><label>First name<input name="first-name" autoComplete="given-name" required /></label><label>Last name<input name="last-name" autoComplete="family-name" required /></label></div>
             <div className="field-row"><label>Phone<input type="tel" name="phone" autoComplete="tel" required /></label><label>Email<input type="email" name="email" autoComplete="email" /></label></div>
-            <label>Insurance plan<select name="plan" defaultValue="" required><option value="" disabled>Select a plan</option>{insurances.map((i) => <option key={i.slug}>{i.name}</option>)}<option>Other plan or self-pay</option><option>Not sure</option></select></label>
-            <label>Service of interest<select name="service" defaultValue=""><option value="">Not sure yet</option>{services.map((s) => <option key={s.slug}>{s.title}</option>)}</select></label>
-            <div className="field-row"><label>Who is care for?<select name="care-for" defaultValue=""><option value="">Select</option><option>My child</option><option>My teen</option><option>Myself</option><option>Another adult</option></select></label><label>Best time to call<select name="best-time" defaultValue="Any time"><option>Any time</option><option>Morning</option><option>Midday</option><option>Afternoon</option></select></label></div>
+            <label>Insurance plan<select aria-label="Insurance plan" name="plan" defaultValue="" required><option value="" disabled>Select a plan</option>{insurances.map((i) => <option key={i.slug}>{i.name}</option>)}<option>Other plan or self-pay</option><option>Not sure</option></select></label>
+            <label>Service of interest<select aria-label="Service of interest" name="service" defaultValue=""><option value="">Not sure yet</option>{services.map((s) => <option key={s.slug}>{s.title}</option>)}</select></label>
+            <div className="field-row"><label>Who is the care for?<select aria-label="Who is the care for?" name="care-for" defaultValue=""><option value="">Select</option><option>My child</option><option>My teen</option><option>Myself</option><option>Another adult</option></select></label><label>Best time to call<select aria-label="Best time to call" name="best-time" defaultValue="Any time"><option>Any time</option><option>Morning</option><option>Midday</option><option>Afternoon</option></select></label></div>
             <label className="checkbox"><input type="checkbox" name="consent" value="yes" required /> <span>I agree to be contacted by StoneOak by phone, text, or email about my request.</span></label>
             <p className="form-note">Please do not include member IDs, dates of birth, diagnoses, or other health information.</p>
           </NetlifyForm>

@@ -3,7 +3,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import CareQuiz from "@/components/CareQuiz";
 
 export const metadata = {
-  title: "Find the Right Support: Counseling or Community Services",
+  title: "Find the Right Support in 1 Minute",
   description: "Answer four quick questions to find a starting point: online adult or child & teen counseling, Medicaid community services, or a professional referral.",
   alternates: { canonical: "/find-care" },
 };

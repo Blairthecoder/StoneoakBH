@@ -50,12 +50,12 @@ export default function CommunityServicesPage() {
   return (
     <>
       <Breadcrumbs items={[["Community Services", "/community-services"]]} />
-      <PageHero eyebrow="Community Services · Opening Soon" title="Medicaid Community Services in Greater Houston" intro="Case management, skills development, and psychosocial rehabilitation for Medicaid-eligible individuals. Delivered at home, in the community, or by telehealth, as applicable. Ask about eligibility and availability." />
+      <PageHero eyebrow="Community services, opening soon" title="Medicaid Community Services in Greater Houston" intro="Case management, skills development, and psychosocial rehabilitation for Medicaid-eligible individuals. Delivered at home, in the community, or by telehealth, as applicable. Ask about eligibility and availability." />
       <section className="section">
         <div className="shell">
           <div className="section-heading centered"><p className="eyebrow">Services</p><h2>What Community Services Include</h2><p>Each service has a distinct purpose. Therapy, skills training, and case management are not the same thing, and they can work together when eligible.</p></div>
           <div className="service-grid three">
-            {community.map((s) => <article className="service-card" key={s.slug}><p className="eyebrow small">{s.eyebrow}</p><h3><Link href={`/services/${s.slug}`}>{s.title}</Link></h3><p>{s.short}</p><Link className="card-link" href={`/services/${s.slug}`}>Learn More →</Link></article>)}
+            {community.map((s) => <article className="service-card" key={s.slug}><p className="eyebrow small">{s.eyebrow}</p><h3><Link href={`/services/${s.slug}`}>{s.title}</Link></h3><p>{s.short}</p><Link className="card-link" href={`/services/${s.slug}`}>Learn more<span className="visually-hidden"> about {s.title}</span></Link></article>)}
           </div>
         </div>
       </section>

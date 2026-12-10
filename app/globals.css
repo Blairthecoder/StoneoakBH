@@ -693,3 +693,41 @@ p { line-height: 1.7; }
 .service-action + .note { margin-top: 16px; }
 .article-body h2, .article-content h2 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); margin-top: 1.6em; }
 @media (max-width: 760px) { .how-grid { grid-template-columns: 1fr; } }
+
+/* =========================================================
+   v3: audit fixes (a11y, hierarchy, de-templating)
+   ========================================================= */
+/* Readable body size (median was 14.4px) */
+body { font-size: 1.0625rem; }
+.service-card p, .benefit-grid p, .principles-grid p, .how-grid p, .blog-card p, .approach-points span, .process-grid p { font-size: 1rem; }
+.section-heading p { font-size: 1.08rem; }
+
+/* Labels: sentence case, no tracking, less weight (73% of first-screen text was bold) */
+.eyebrow, .eyebrow.small { text-transform: none; letter-spacing: .01em; font-size: .95rem; font-weight: 600; color: var(--terracotta-text); }
+.eyebrow.light { color: #f1c9b2; }
+.process-wrap .eyebrow { color: #f1c9b2; }
+.eyebrow-rule { display: none; }
+.card-link, .text-link { font-weight: 600; }
+.insurance-card span, .intake-link-card span, .intake-link-card small, .insurance-card small { text-transform: none; letter-spacing: 0; font-size: .85rem; font-weight: 600; }
+.footer-grid h2 { text-transform: none; letter-spacing: 0; font-size: 1rem; }
+.owner-story h4 { text-transform: none; letter-spacing: 0; }
+.trust-strip-grid strong { font-weight: 400; }
+.desktop-nav { font-weight: 500; }
+
+/* Calm interactions: no lift on every card */
+.service-card:hover, .insurance-card:hover, .insurance-card:focus-visible, .intake-link-card:hover, .intake-link-card:focus-visible, .button:hover, .button:focus-visible { transform: none; }
+.service-card:hover, .intake-link-card:hover, .insurance-card:hover { border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal); }
+.button:active { transform: translateY(1px); }
+
+/* Visible keyboard focus (SC 2.4.7 / 1.4.11): browser default was 1px #101010 on #142a1c */
+:focus-visible { outline: 3px solid var(--terracotta-text); outline-offset: 3px; border-radius: 4px; }
+.crisis-bar :focus-visible, .site-footer :focus-visible, .cta-card :focus-visible, .intro-band :focus-visible, .process-wrap :focus-visible, .trust-strip :focus-visible, .quiz-promo :focus-visible { outline-color: #f6d4c0; }
+.skip-link:focus { top: 12px; outline-offset: 2px; }
+
+/* Target size (SC 2.5.8, 24px min): breadcrumbs 17px, footer links 21–23px, checkbox 18px */
+.breadcrumbs a { display: inline-flex; align-items: center; min-height: 24px; }
+.footer-grid a, .footer-bottom a, .footer-nap a { display: inline-flex; align-items: center; min-height: 28px; }
+.checkbox input[type="checkbox"] { width: 22px; height: 22px; flex: none; accent-color: var(--teal); }
+select { cursor: pointer; }
+.contact-form label, .lead-form label { font-size: .92rem; }
+.form-note { font-size: .88rem; }

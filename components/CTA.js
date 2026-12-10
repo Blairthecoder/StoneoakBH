@@ -11,8 +11,8 @@ export default function CTA() {
         </div>
         <div className="button-row">
           <Link className="button button-light" href="/telehealth#request">Ask About Counseling</Link>
-          <Link className="text-link light" href="/community-services">Explore Community Services →</Link>
-          <Link className="text-link light" href="/refer-a-client">Refer Someone →</Link>
+          <Link className="text-link light" href="/community-services">Explore Community Services</Link>
+          <Link className="text-link light" href="/refer-a-client">Refer Someone</Link>
         </div>
       </div>
     </section>

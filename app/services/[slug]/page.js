@@ -62,16 +62,16 @@ export default async function ServiceDetail({ params }) {
             <h2 className="subhead">{isCounseling ? "How Online Counseling Works" : "Where Services Happen"}</h2>
             <p>{service.telehealth}</p>
             {isCounseling
-              ? <div className="tele-note"><strong>Online counseling</strong><p>StoneOak counseling is provided by secure video for clients located anywhere in Texas. No wait list, and a free consultation is available. <Link className="inline-link" href="/telehealth">See how online counseling works →</Link></p></div>
-              : <div className="tele-note"><strong>Opening soon · Medicaid</strong><p>Community services are opening for eligible individuals in <Link className="inline-link" href="/service-area">Greater Houston</Link>. They work with {program.coverage}. Ask about eligibility and availability. <Link className="inline-link" href="/community-services">About community services →</Link></p></div>}
+              ? <div className="tele-note"><strong>Online counseling</strong><p>StoneOak counseling is provided by secure video for clients located anywhere in Texas. No wait list, and a free consultation is available. <Link className="inline-link" href="/telehealth">See how online counseling works</Link></p></div>
+              : <div className="tele-note"><strong>Medicaid community service, opening soon</strong><p>Community services are opening for eligible individuals in <Link className="inline-link" href="/service-area">Greater Houston</Link>. They work with {program.coverage}. Ask about eligibility and availability. <Link className="inline-link" href="/community-services">About community services</Link></p></div>}
           </div>
           <aside className="info-card">
             <Image className="rounded-image" src={service.image} alt={service.imageAlt} width={640} height={480} sizes="(max-width: 760px) 100vw, 380px" />
             <h2>{isCounseling ? "Ask About Counseling" : "Ask About Eligibility"}</h2>
             <p>{isCounseling ? "Ask about a free consultation. We verify Aetna, Cigna, and BCBS of Texas benefits before you start." : "Community services have a separate eligibility process. Our team will explain the steps and current availability."}</p>
-            <Link className="button" href={`/start/service/${service.slug}`}>{isCounseling ? "Ask About Counseling" : "Ask About Eligibility"}</Link>
+            <Link className="button" href={isCounseling ? "/telehealth#request" : `/start/service/${service.slug}`}>{isCounseling ? "Ask About Counseling" : "Ask About Eligibility"}</Link>
             {isCounseling ? <Link className="button button-outline" href="/insurance#verify">Verify My Insurance</Link> : <Link className="button button-outline" href="/refer-a-client">Refer Someone</Link>}
-            <a className="text-link" href={site.phoneHref} data-track="click-to-call">Call {site.phone} →</a>
+            <a className="text-link" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
           </aside>
         </div>
       </section>
@@ -99,8 +99,8 @@ export default async function ServiceDetail({ params }) {
         <div className="shell">
           <div className="section-heading centered"><p className="eyebrow">Related Services</p><h2>Services Often Paired With {service.title}</h2></div>
           <div className="intake-link-grid">
-            {related.map((r) => <Link className="intake-link-card" key={r.slug} href={`/services/${r.slug}`}><span>{r.eyebrow}</span><strong>{r.title}</strong><small>Learn More →</small></Link>)}
-            <Link className="intake-link-card" href="/find-care"><span>Not sure?</span><strong>Find the Right Support</strong><small>Take the 1-minute guide →</small></Link>
+            {related.map((r) => <Link className="intake-link-card" key={r.slug} href={`/services/${r.slug}`}><span>{r.eyebrow}</span><strong>{r.title}</strong><small>Learn More</small></Link>)}
+            <Link className="intake-link-card" href="/find-care"><span>Not sure?</span><strong>Find the Right Support</strong><small>Take the 1-minute guide</small></Link>
           </div>
         </div>
       </section>

@@ -7,7 +7,7 @@ import { faqSchema } from "@/lib/schema";
 import FaqList from "@/components/FaqList";
 import { faqs, myths } from "@/lib/site";
 
-export const metadata = { title: "Online Counseling FAQs: Insurance, Cost & Getting Started", description: "Answers about StoneOak online counseling: insurance, cost, free consultation, no wait list, who we serve, faith, privacy, and Medicaid community services.", alternates: { canonical: "/faq" } };
+export const metadata = { title: "Online Counseling FAQs: Insurance & Cost", description: "Answers about StoneOak online counseling: insurance, cost, free consultation, no wait list, who we serve, faith, privacy, and Medicaid community services.", alternates: { canonical: "/faq" } };
 
 export default function FAQPage() {
   return <>

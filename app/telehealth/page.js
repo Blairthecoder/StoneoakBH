@@ -12,7 +12,7 @@ import { telehealthBenefits, telehealthFaqs } from "@/lib/telehealth";
 import { insurances, programs, services, site } from "@/lib/site";
 
 export const metadata = {
-  title: "Online Counseling in Texas for Children, Teens & Adults",
+  title: "Online Counseling in Texas: Kids, Teens & Adults",
   description: "Online therapy by secure video for clients anywhere in Texas. No wait list, free consultation. Aetna, Cigna, and BCBS of Texas accepted. Houston-based.",
   alternates: { canonical: "/telehealth" },
 };
@@ -51,7 +51,7 @@ export default function TelehealthPage() {
         <div className="shell">
           <div className="section-heading centered"><p className="eyebrow">Counseling</p><h2>Online Counseling Services</h2><p>{programs.counseling.delivery}.</p></div>
           <div className="service-grid two">
-            {services.filter((s) => s.program === "counseling").map((s) => <article className="service-card" key={s.slug}><p className="eyebrow small">{s.eyebrow}</p><h3><Link href={`/services/${s.slug}`}>{s.title}</Link></h3><p>{s.telehealth}</p><Link className="card-link" href={`/services/${s.slug}`}>Explore {s.title} →</Link></article>)}
+            {services.filter((s) => s.program === "counseling").map((s) => <article className="service-card" key={s.slug}><p className="eyebrow small">{s.eyebrow}</p><h3><Link href={`/services/${s.slug}`}>{s.title}</Link></h3><p>{s.telehealth}</p><Link className="card-link" href={`/services/${s.slug}`}>Explore {s.title}</Link></article>)}
           </div>
           <p className="centered note">Looking for Medicaid case management, skills training, or psychosocial rehabilitation? These <Link className="inline-link" href="/community-services">community services</Link> are delivered at home, in the community, or by telehealth, as applicable.</p>
         </div>
@@ -74,8 +74,8 @@ export default function TelehealthPage() {
           <NetlifyForm name="telehealth-request" className="contact-form lead-form" submitLabel="Ask About Counseling">
             <div className="field-row"><label>First name<input name="first-name" autoComplete="given-name" required /></label><label>Last name<input name="last-name" autoComplete="family-name" required /></label></div>
             <div className="field-row"><label>Phone<input type="tel" name="phone" autoComplete="tel" required /></label><label>Email<input type="email" name="email" autoComplete="email" /></label></div>
-            <div className="field-row"><label>City in Texas<input name="city" autoComplete="address-level2" required /></label><label>Who is care for?<select name="care-for" defaultValue=""><option value="">Select</option><option>My child</option><option>My teen</option><option>Myself</option><option>Another adult</option></select></label></div>
-            <div className="field-row"><label>Service of interest<select name="service" defaultValue="Adult Counseling">{services.filter((s) => s.program === "counseling").map((s) => <option key={s.slug}>{s.title}</option>)}<option>Community services</option><option>Not sure</option></select></label><label>Insurance<select name="plan" defaultValue=""><option value="">Select</option>{insurances.filter((i) => i.scope === "counseling").map((i) => <option key={i.slug}>{i.name}</option>)}<option>Medicaid</option><option>Other plan or self-pay</option><option>Not sure</option></select></label></div>
+            <div className="field-row"><label>City in Texas<input name="city" autoComplete="address-level2" required /></label><label>Who is the care for?<select aria-label="Who is the care for?" name="care-for" defaultValue=""><option value="">Select</option><option>My child</option><option>My teen</option><option>Myself</option><option>Another adult</option></select></label></div>
+            <div className="field-row"><label>Service of interest<select aria-label="Service of interest" name="service" defaultValue="Adult Counseling">{services.filter((s) => s.program === "counseling").map((s) => <option key={s.slug}>{s.title}</option>)}<option>Community services</option><option>Not sure</option></select></label><label>Insurance<select aria-label="Insurance" name="plan" defaultValue=""><option value="">Select</option>{insurances.filter((i) => i.scope === "counseling").map((i) => <option key={i.slug}>{i.name}</option>)}<option>Medicaid</option><option>Other plan or self-pay</option><option>Not sure</option></select></label></div>
             <label className="checkbox"><input type="checkbox" name="in-texas" value="yes" required /> <span>The person receiving care will be located in Texas during visits.</span></label>
             <label className="checkbox"><input type="checkbox" name="consent" value="yes" required /> <span>I agree to be contacted by StoneOak by phone, text, or email about my request.</span></label>
             <p className="form-note">Please do not include member IDs, dates of birth, diagnoses, or other health information.</p>

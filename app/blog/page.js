@@ -31,7 +31,7 @@ export default function BlogPage() {
           <div className="shell">
             <div className="section-heading split-heading">
               <div><p className="eyebrow">{c.label}</p><h2>{c.label} Guides</h2></div>
-              <Link className="text-link" href={c.pillar}>Explore {c.pillarLabel} →</Link>
+              <Link className="text-link" href={c.pillar}>Explore {c.pillarLabel}</Link>
             </div>
             <div className="related-grid">
               {c.items.map((post) => (
@@ -39,7 +39,7 @@ export default function BlogPage() {
                   <p className="eyebrow small">{post.readTime}</p>
                   <h3><Link href={`/blog/${post.slug}`}>{post.title}</Link></h3>
                   <p>{post.description}</p>
-                  <Link className="text-link" href={`/blog/${post.slug}`} aria-label={`Read: ${post.title}`}>Read Article →</Link>
+                  <Link className="text-link" href={`/blog/${post.slug}`} aria-label={`Read: ${post.title}`}>Read Article</Link>
                 </article>
               ))}
             </div>
