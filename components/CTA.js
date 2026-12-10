@@ -1,11 +1,11 @@
 import Link from "next/link";
+import { site } from "@/lib/site";
 
 export default function CTA() {
   return (
     <section className="cta-section">
       <div className="shell cta-card">
         <div>
-          <p className="eyebrow light">Take the first step</p>
           <h2>Support Starts With a Conversation</h2>
           <p>No wait list for online counseling. Ask about a free consultation, or explore community services for eligible individuals.</p>
         </div>

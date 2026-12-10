@@ -1,8 +1,24 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useRef } from "react";
 import { navLinks, services, site } from "@/lib/site";
 
 export default function Header() {
+  const desktopServicesMenu = useRef(null);
+  const mobileMenu = useRef(null);
+  const mobileServicesMenu = useRef(null);
+
+  const closeDesktopServices = () => {
+    if (desktopServicesMenu.current) desktopServicesMenu.current.open = false;
+  };
+
+  const closeMobileNavigation = () => {
+    if (mobileServicesMenu.current) mobileServicesMenu.current.open = false;
+    if (mobileMenu.current) mobileMenu.current.open = false;
+  };
+
   return (
     <>
       <div className="crisis-bar">
@@ -14,38 +30,38 @@ export default function Header() {
       <header className="site-header">
         <div className="shell nav-wrap">
           <Link href="/" className="brand" aria-label="StoneOak Behavioral Health home">
-            <Image src="/images/stone-oak-logo.png" alt="StoneOak Behavioral Health logo" width={476} height={150} priority />
+            <Image src="/images/stone-oak-logo-behavioral-health.png" alt="StoneOak Behavioral Health logo" width={2164} height={727} priority />
           </Link>
           <nav className="desktop-nav" aria-label="Primary navigation">
-            <details className="nav-dropdown">
+            <details className="nav-dropdown" ref={desktopServicesMenu}>
               <summary>Services</summary>
               <div className="nav-dropdown-panel">
-                <Link className="nav-dropdown-all" href="/services">View All Services</Link>
-                <Link className="nav-dropdown-label" href="/telehealth">Online Counseling</Link>
-                {services.filter((s) => s.program === "counseling").map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.title}</Link>)}
-                <Link className="nav-dropdown-label" href="/community-services">Community Services</Link>
-                {services.filter((s) => s.program === "community").map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.title}</Link>)}
-                <Link className="nav-dropdown-all nav-dropdown-tool" href="/find-care">Not sure? Find the right support</Link>
+                <Link className="nav-dropdown-all" href="/services" onClick={closeDesktopServices}>View All Services</Link>
+                <Link className="nav-dropdown-label" href="/telehealth" onClick={closeDesktopServices}>Online Counseling</Link>
+                {services.filter((s) => s.program === "counseling").map((service) => <Link key={service.slug} href={`/services/${service.slug}`} onClick={closeDesktopServices}>{service.title}</Link>)}
+                <Link className="nav-dropdown-label" href="/community-services" onClick={closeDesktopServices}>Community Services</Link>
+                {services.filter((s) => s.program === "community").map((service) => <Link key={service.slug} href={`/services/${service.slug}`} onClick={closeDesktopServices}>{service.title}</Link>)}
+                <Link className="nav-dropdown-all nav-dropdown-tool" href="/find-care" onClick={closeDesktopServices}>Not sure? Find the right support</Link>
               </div>
             </details>
             {navLinks.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
           </nav>
           <a className="header-phone" href={site.phoneHref} data-track="click-to-call">{site.phone}</a>
           <Link className="button button-small desktop-cta" href="/telehealth#request">Ask about counseling</Link>
-          <details className="mobile-menu">
+          <details className="mobile-menu" ref={mobileMenu}>
             <summary aria-label="Open navigation">Menu</summary>
             <nav aria-label="Mobile navigation">
-              <details className="mobile-services-menu">
+              <details className="mobile-services-menu" ref={mobileServicesMenu}>
                 <summary>Services</summary>
-                <Link href="/services">View All Services</Link>
-                {services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.title}</Link>)}
+                <Link href="/services" onClick={closeMobileNavigation}>View All Services</Link>
+                {services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`} onClick={closeMobileNavigation}>{service.navTitle}</Link>)}
               </details>
-              <Link href="/community-services">Community Services</Link>
-              <Link href="/find-care">Find the Right Support</Link>
-              {navLinks.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
-              <Link href="/refer-a-client">Refer Someone</Link>
-              <Link href="/faq">FAQs</Link>
-              <Link href="/telehealth#request">Ask about counseling</Link>
+              <Link href="/community-services" onClick={closeMobileNavigation}>Community Services</Link>
+              <Link href="/find-care" onClick={closeMobileNavigation}>Find the Right Support</Link>
+              {navLinks.map(([label, href]) => <Link key={href} href={href} onClick={closeMobileNavigation}>{label}</Link>)}
+              <Link href="/refer-a-client" onClick={closeMobileNavigation}>Refer Someone</Link>
+              <Link href="/faq" onClick={closeMobileNavigation}>FAQs</Link>
+              <Link href="/telehealth#request" onClick={closeMobileNavigation}>Ask about counseling</Link>
             </nav>
           </details>
         </div>

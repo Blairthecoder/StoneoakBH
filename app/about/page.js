@@ -1,3 +1,4 @@
+import PracticeCredentials from "@/components/PracticeCredentials";
 import Image from "next/image";
 import CTA from "@/components/CTA";
 import PageHero from "@/components/PageHero";
@@ -35,6 +36,7 @@ export default function AboutPage() {
           <LiteYouTube id={site.videoId} title="About StoneOak Behavioral Health" />
         </div>
       </section>
+      <PracticeCredentials detailed />
       <div id="owners"><OwnerProfiles /></div>
       <section className="section">
         <div className="shell narrow centered"><p className="eyebrow">Our Story &amp; Calling</p><h2>From Louisiana Roots to the Heart of Houston</h2><p className="lede-small">{ownersStory}</p></div>

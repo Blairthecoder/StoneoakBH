@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { site } from "@/lib/site";
 
 // Verifiable facts only, from the practice intake form. Add reviews here once the
 // practice supplies real, consented testimonials or a review-platform rating.
@@ -18,7 +19,7 @@ export default function ProofStrip({ title = "Why people choose StoneOak", compa
       <div className="shell">
         <div className="proof-head">
           <h2 id="proof-title">{title}</h2>
-          <p>Facts you can check before your first session. <Link className="text-link" href="/about">Meet our leadership</Link></p>
+          <p>Facts you can check before your first session. <Link className="text-link" href="/about">Meet our leadership</Link> or <a className="text-link" href={site.npiRegistryUrl} target="_blank" rel="noreferrer">verify our NPI</a>.</p>
         </div>
         <dl className="proof-grid">
           {items.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
