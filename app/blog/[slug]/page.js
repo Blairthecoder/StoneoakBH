@@ -39,7 +39,7 @@ export async function generateMetadata({ params }) {
   if (!post) return {};
   const seoTitle = SEO_TITLES[slug] || post.title;
   return {
-    title: seoTitle.length > 50 ? { absolute: seoTitle } : seoTitle,
+    title: seoTitle.length > 50 || seoTitle.includes("StoneOak") ? { absolute: seoTitle } : seoTitle,
     description: post.description,
     alternates: { canonical: `/blog/${slug}` },
     openGraph: { type: "article", title: post.title, description: post.description, publishedTime: post.date, modifiedTime: post.date, url: `${site.url}/blog/${slug}`, siteName: site.name, locale: "en_US", images: [{ url: "/images/hero-counseling.jpg", width: 1800, height: 1200, alt: post.title }] },
