@@ -5,16 +5,16 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import NetlifyForm from "@/components/NetlifyForm";
 import { services, site } from "@/lib/site";
 
-export const metadata = { title: "Refer a Client: Schools, Doctors & Agencies", description: "Schools, pediatricians, case managers, and community partners can refer children and families in Houston and across Texas to Stone Oak telehealth services.", alternates: { canonical: "/refer-a-client" } };
+export const metadata = { title: "Refer Someone: Schools, Doctors & Agencies", description: "Schools, doctors, case managers, and community partners can refer someone to StoneOak for online counseling in Texas or Medicaid community services in Houston.", alternates: { canonical: "/refer-a-client" } };
 
 export default function ReferClientPage() {
   return <>
-    <Breadcrumbs items={[["Refer a Client", "/refer-a-client"]]} />
-    <PageHero eyebrow="For Community Partners" title="Connect a Child or Family With Trusted Behavioral Health Support" intro="We welcome referrals from schools, healthcare providers, case managers, community organizations, and family advocates. Our team reviews each referral and follows up promptly." />
+    <Breadcrumbs items={[["Refer Someone", "/refer-a-client"]]} />
+    <PageHero eyebrow="For Community Partners" title="Refer Someone to StoneOak" intro="We welcome referrals from schools, healthcare providers, case managers, community organizations, and family advocates for online counseling or Medicaid community services. A member of our team will follow up during business hours." />
     <section className="section"><div className="shell referral-grid">
       <div>
         <p className="eyebrow">How Referrals Work</p><h2>Help Us Make the Handoff Clear</h2>
-        <p>Please confirm that the parent, guardian, or client is aware of the referral and agrees to be contacted. Our team reviews service fit, geographic availability, insurance, authorization, and next steps.</p>
+        <p>Please confirm that the parent, guardian, or client is aware of the referral and agrees to be contacted. Our team reviews service fit, location, insurance or Medicaid eligibility, and next steps. Counseling is online anywhere in Texas; community services are for eligible individuals in Greater Houston.</p>
         <ol className="steps-list">
           <li><span>1</span><div><h3>Send Your Contact Details</h3><p>Use the partner form so our intake team can reach you. No client health information is needed here.</p></div></li>
           <li><span>2</span><div><h3>Share the Secure Intake</h3><p>The parent, guardian, or client completes the <Link className="text-link" href="/start">secure intake form</Link> directly.</p></div></li>

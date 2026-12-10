@@ -9,7 +9,7 @@ import JsonLd from "@/components/JsonLd";
 import { faqSchema, orgId } from "@/lib/schema";
 import RelatedPosts from "@/components/RelatedPosts";
 import { postsForService } from "@/lib/blog";
-import { getService, services, site } from "@/lib/site";
+import { getService, programs, services, site } from "@/lib/site";
 
 export function generateStaticParams() { return services.map(({ slug }) => ({ slug })); }
 
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }) {
     title: service.metaTitle,
     description: service.metaDescription,
     alternates: { canonical: `/services/${slug}` },
-    openGraph: { title: `${service.metaTitle} | Stone Oak`, description: service.metaDescription, url: `${site.url}/services/${slug}`, images: [{ url: service.image, alt: service.imageAlt }] },
+    openGraph: { title: `${service.metaTitle} | StoneOak`, description: service.metaDescription, url: `${site.url}/services/${slug}`, images: [{ url: service.image, alt: service.imageAlt }] },
   };
 }
 
@@ -31,6 +31,8 @@ export default async function ServiceDetail({ params }) {
   if (!service) notFound();
   const related = service.related.map(getService).filter(Boolean);
   const guides = postsForService(service.slug);
+  const isCounseling = service.program === "counseling";
+  const program = programs[service.program];
   const schema = {
     "@context": "https://schema.org",
     "@type": ["Service", "MedicalTherapy"],
@@ -38,15 +40,17 @@ export default async function ServiceDetail({ params }) {
     serviceType: service.title,
     description: service.intro,
     provider: { "@id": orgId },
-    areaServed: site.areaServed.map((name) => ({ "@type": "Place", name })),
-    audience: { "@type": "PeopleAudience", suggestedMinAge: 4, suggestedMaxAge: 74 },
-    availableChannel: { "@type": "ServiceChannel", name: "Telehealth (secure video and phone)", serviceUrl: `${site.url}/start/service/${service.slug}`, servicePhone: site.phoneE164, serviceLocation: { "@type": "VirtualLocation", url: `${site.url}/telehealth` } },
+    areaServed: isCounseling ? [{ "@type": "State", name: "Texas" }] : site.areaServed.filter((n) => n !== "Texas").map((name) => ({ "@type": "Place", name })),
+    ...(service.slug === "psychosocial-rehabilitation" ? { audience: { "@type": "PeopleAudience", suggestedMinAge: 18 } } : {}),
+    availableChannel: isCounseling
+      ? { "@type": "ServiceChannel", name: "Online counseling (secure video)", serviceUrl: `${site.url}/contact`, servicePhone: site.phoneE164, serviceLocation: { "@type": "VirtualLocation", url: `${site.url}/telehealth` } }
+      : { "@type": "ServiceChannel", name: program.delivery, serviceUrl: `${site.url}/community-services`, servicePhone: site.phoneE164 },
     url: `${site.url}/services/${service.slug}`,
   };
   return (
     <>
       <Breadcrumbs items={[["Services", "/services"], [service.title, `/services/${service.slug}`]]} />
-      <PageHero eyebrow={service.eyebrow} title={`Telehealth ${service.title}`} intro={service.intro} />
+      <PageHero eyebrow={service.eyebrow} title={isCounseling ? `Online ${service.title} in Texas` : `${service.title} in Houston`} intro={service.intro} />
       <section className="section">
         <div className="shell service-detail-grid">
           <div>
@@ -55,23 +59,25 @@ export default async function ServiceDetail({ params }) {
             <ul className="large-check-list">{service.bullets.map((item) => <li key={item}>{item}</li>)}</ul>
             <h2 className="subhead">Who {service.title} May Help</h2>
             <ul className="check-list">{service.whoFor.map((item) => <li key={item}>{item}</li>)}</ul>
-            <h2 className="subhead">How It Works by Telehealth</h2>
+            <h2 className="subhead">{isCounseling ? "How Online Counseling Works" : "Where Services Happen"}</h2>
             <p>{service.telehealth}</p>
-            <div className="tele-note"><strong>Telehealth only</strong><p>All Stone Oak services are provided by secure video and phone for eligible clients ages 4–74 located in Texas, including <Link className="inline-link" href="/service-area">Houston, Galveston, and the Gulf Coast</Link>. <Link className="inline-link" href="/telehealth">See how telehealth works →</Link></p></div>
+            {isCounseling
+              ? <div className="tele-note"><strong>Online counseling</strong><p>StoneOak counseling is provided by secure video for clients located anywhere in Texas. No wait list, and a free consultation is available. <Link className="inline-link" href="/telehealth">See how online counseling works →</Link></p></div>
+              : <div className="tele-note"><strong>Opening soon · Medicaid</strong><p>Community services are opening for eligible individuals in <Link className="inline-link" href="/service-area">Greater Houston</Link>. They work with {program.coverage}. Ask about eligibility and availability. <Link className="inline-link" href="/community-services">About community services →</Link></p></div>}
           </div>
           <aside className="info-card">
             <Image className="rounded-image" src={service.image} alt={service.imageAlt} width={640} height={480} sizes="(max-width: 760px) 100vw, 380px" />
-            <h2>Start With Eligibility</h2>
-            <p>Service fit depends on assessment, current needs, coverage, authorization, and availability in your area.</p>
-            <Link className="button" href={`/start/service/${service.slug}`}>Begin Secure Intake</Link>
-            <Link className="button button-outline" href="/insurance#verify">Verify My Insurance</Link>
+            <h2>{isCounseling ? "Ask About Counseling" : "Ask About Eligibility"}</h2>
+            <p>{isCounseling ? "Ask about a free consultation. We verify Aetna, Cigna, and BCBS of Texas benefits before you start." : "Community services have a separate eligibility process. Our team will explain the steps and current availability."}</p>
+            <Link className="button" href={`/start/service/${service.slug}`}>{isCounseling ? "Ask About Counseling" : "Ask About Eligibility"}</Link>
+            {isCounseling ? <Link className="button button-outline" href="/insurance#verify">Verify My Insurance</Link> : <Link className="button button-outline" href="/refer-a-client">Refer Someone</Link>}
             <a className="text-link" href={site.phoneHref} data-track="click-to-call">Call {site.phone} →</a>
           </aside>
         </div>
       </section>
       <section className="section soft-section">
         <div className="shell">
-          <div className="section-heading centered"><p className="eyebrow">How It Works</p><h2>How {service.title} Works at Stone Oak</h2></div>
+          <div className="section-heading centered"><p className="eyebrow">How It Works</p><h2>How {service.title} Works at StoneOak</h2></div>
           <ol className="how-grid">
             {service.howItWorks.map(([title, text], i) => <li key={title}><span>{i + 1}</span><h3>{title}</h3><p>{text}</p></li>)}
           </ol>
@@ -79,7 +85,7 @@ export default async function ServiceDetail({ params }) {
       </section>
       <section className="section">
         <div className="shell two-column">
-          <div><p className="eyebrow">What to Expect</p><h2>What Families Can Expect</h2>{service.expect.map((p) => <p key={p}>{p}</p>)}</div>
+          <div><p className="eyebrow">What to Expect</p><h2>What You Can Expect</h2>{service.expect.map((p) => <p key={p}>{p}</p>)}</div>
           <div><p className="eyebrow">Potential Benefits</p><h2 className="h3-size">How {service.title} May Help</h2><ul className="large-check-list single">{service.benefits.map((b) => <li key={b}>{b}</li>)}</ul><p className="note">Every person is different. Goals and progress are reviewed together and are not guaranteed.</p></div>
         </div>
       </section>

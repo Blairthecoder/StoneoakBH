@@ -7,9 +7,9 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="shell footer-grid">
         <div>
-          <Image className="footer-logo" src="/images/stone-oak-logo.png" alt="Stone Oak Behavioral Health" width={476} height={150} />
-          <p>{site.tagline} Telehealth behavioral health services for children, adults, and families. Houston-based, serving clients across Texas.</p>
-          <p className="footer-note">Stone Oak is not an emergency service. For immediate danger, call 911. For a mental health crisis, call or text 988.</p>
+          <Image className="footer-logo" src="/images/stone-oak-logo.png" alt="StoneOak Behavioral Health" width={476} height={150} />
+          <p>{site.tagline} Online counseling for children, teens, and adults anywhere in Texas, and Medicaid community services in Greater Houston.</p>
+          <p className="footer-note">{site.crisis} You can also call or text 988.</p>
         </div>
         <div>
           <h2>Services</h2>
@@ -17,11 +17,12 @@ export default function Footer() {
         </div>
         <div>
           <h2>Get Started</h2>
-          <Link href="/start">Start Secure Intake</Link>
-          <Link href="/telehealth">Telehealth Across Texas</Link>
+          <Link href="/telehealth#request">Ask About Counseling</Link>
+          <Link href="/telehealth">Online Counseling in Texas</Link>
+          <Link href="/community-services">Community Services</Link>
           <Link href="/insurance">Verify Insurance</Link>
           <Link href="/find-care">Find the Right Support</Link>
-          <Link href="/refer-a-client">Refer a Client</Link>
+          <Link href="/refer-a-client">Refer Someone</Link>
           <Link href="/faq">FAQs</Link>
           <Link href="/blog">Resources</Link>
         </div>
@@ -33,6 +34,7 @@ export default function Footer() {
             <a href={site.phoneHref} data-track="click-to-call">{site.phone}</a>
             <a href={`mailto:${site.email}`}>{site.email}</a>
             <span>{site.hours}</span>
+            <span>Serving {site.localAreas.join(", ")} and all of Texas online</span>
           </address>
           <Link href="/service-area">Service Area</Link>
           <Link href="/about">About Us</Link>

@@ -3,20 +3,20 @@ import PageHero from "@/components/PageHero";
 import { insurances, services } from "@/lib/site";
 
 export const metadata = {
-  title: "Start Secure Behavioral Health Intake",
-  description: "Choose a behavioral health service or insurance plan and continue to Stone Oak's secure intake form.",
+  title: "Start Secure Intake: Counseling or Community Services",
+  description: "Choose online counseling or a community service, or start with your plan, and continue to StoneOak's secure intake form.",
   alternates: { canonical: "/start" },
 };
 
 export default function StartPage() {
   return (
     <>
-      <PageHero eyebrow="Secure Intake" title="Choose Your Intake Path" intro="Start with the service you need or the insurance plan you want us to verify. You will enter personal and health information only in Stone Oak’s secure intake form." />
+      <PageHero eyebrow="Secure Intake" title="Choose Your Intake Path" intro="Start with the service you need or the insurance plan you want us to verify. You will enter personal and health information only in StoneOak’s secure intake form." />
       <section className="section intake-hub">
         <div className="shell">
           <div className="section-heading centered"><p className="eyebrow">Start by Service</p><h2>Which Support Are You Looking For?</h2></div>
           <div className="intake-link-grid">
-            {services.map((service) => <Link className="intake-link-card" key={service.slug} href={`/start/service/${service.slug}`}><span>{service.eyebrow}</span><strong>{service.title}</strong><small>Open This Intake Path →</small></Link>)}
+            {services.map((service) => <Link className="intake-link-card" key={service.slug} href={`/start/service/${service.slug}`}><span>{service.program === "counseling" ? "Online counseling" : "Community services · Medicaid"}</span><strong>{service.title}</strong><small>Open This Intake Path →</small></Link>)}
           </div>
         </div>
       </section>
@@ -24,9 +24,9 @@ export default function StartPage() {
         <div className="shell">
           <div className="section-heading centered"><p className="eyebrow">Accepted Insurance</p><h2>Begin With Your Health Plan</h2><p>Choose a plan to select a service and continue to secure intake.</p></div>
           <div className="insurance-grid">
-            {insurances.map((insurance) => <Link className="insurance-card" key={insurance.slug} href={`/start/insurance/${insurance.slug}`}><span>Accepted Plan</span><strong>{insurance.name}</strong><small>Start Insurance Intake →</small></Link>)}
+            {insurances.map((insurance) => <Link className="insurance-card" key={insurance.slug} href={`/start/insurance/${insurance.slug}`}><span>{insurance.scope === "counseling" ? "Counseling" : "Community services"}</span><strong>{insurance.name}</strong><small>Start Insurance Intake →</small></Link>)}
           </div>
-          <p className="coverage-disclaimer">Benefits and network participation can change. Stone Oak verifies coverage, authorization requirements, and eligibility before services begin.</p>
+          <p className="coverage-disclaimer">Benefits and network participation can change. StoneOak verifies coverage and eligibility before services begin. Not listed? Ask about additional payment options.</p>
         </div>
       </section>
     </>

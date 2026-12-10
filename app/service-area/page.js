@@ -8,42 +8,48 @@ import { faqSchema } from "@/lib/schema";
 import { services, site } from "@/lib/site";
 
 export const metadata = {
-  title: "Telehealth Service Area: Houston & All of Texas",
-  description: "Houston-based Stone Oak Behavioral Health provides telehealth services to clients in Houston, Galveston, the Gulf Coast, and across Texas.",
+  title: "Service Area: Houston, Humble, Spring, Katy, Manvel & Texas",
+  description: "Houston-based StoneOak offers online counseling anywhere in Texas and Medicaid community services in Greater Houston, including Humble, Spring, Katy, and Manvel.",
   alternates: { canonical: "/service-area" },
 };
 
 const areaFaqs = [
-  ["Do you serve families outside Houston?", "Yes. Because all services are provided by telehealth, eligible clients located anywhere in Texas can receive care, including Galveston and Gulf Coast communities."],
-  ["Do you have an office I can visit?", "Stone Oak is a telehealth-only practice based in Houston. All services happen by secure video and phone, so there is no office visit or commute."],
-  ["Can I use telehealth if I travel outside Texas?", "Clients need to be located in Texas at the time of each visit. Let your provider know about travel so sessions can be scheduled accordingly."],
+  ["Do you serve clients outside Houston?", "Yes. Online counseling is available to clients located anywhere in Texas. Community services are for eligible individuals in Greater Houston."],
+  ["Do you have an office I can visit?", "StoneOak counseling is provided online by secure video, so there is no office visit or commute. Community services may be delivered at home, in the community, or by telehealth, as applicable."],
+  ["Which Houston-area communities do community services cover?", "Greater Houston, including Humble, Spring, Katy, and Manvel. Ask about eligibility and availability for your area."],
+  ["Can I have online counseling if I travel outside Texas?", "Clients need to be located in Texas at the time of each session. Let your clinician know about travel so sessions can be scheduled accordingly."],
 ];
 
 export default function ServiceAreaPage() {
+  const counseling = services.filter((s) => s.program === "counseling");
+  const community = services.filter((s) => s.program === "community");
   return (
     <>
       <Breadcrumbs items={[["Service Area", "/service-area"]]} />
-      <PageHero eyebrow="Service Area" title="Telehealth Behavioral Health for Houston and All of Texas" intro="Stone Oak is a Houston-based telehealth practice. Families in Houston, Galveston, the Gulf Coast, and across Texas can get care by secure video from home." />
+      <PageHero eyebrow="Service Area" title="Rooted in Houston, Counseling Across Texas" intro="StoneOak is based in Houston. Online counseling is available to clients located anywhere in Texas, and community services are opening for eligible individuals in Greater Houston." />
       <section className="section">
         <div className="shell values-grid">
-          <article><p className="eyebrow small">Our Home Base</p><h2>Houston &amp; the Gulf Coast</h2><p>Our team is based in Houston and serves families across Harris County, Galveston, and the Gulf Coast. Telehealth means no drive across town or across the causeway. Available {site.hours}.</p></article>
-          <article><p className="eyebrow small">Statewide</p><h2>Anywhere in Texas</h2><p>Eligible clients located anywhere in Texas can access assessments, counseling, skills training, case management, and more by secure video, from cities to rural communities.</p></article>
+          <article><p className="eyebrow small">Statewide</p><h2>Online Counseling Anywhere in Texas</h2><p>Children, teens, and adults located anywhere in Texas can meet a StoneOak clinician by secure video, from Houston to rural communities. <Link className="inline-link" href="/telehealth">How online counseling works →</Link></p></article>
+          <article><p className="eyebrow small">Greater Houston</p><h2>Community Services Near You</h2><p>Medicaid community services are for eligible individuals in Greater Houston, including {site.localAreas.slice(0, -1).join(", ")}, and {site.localAreas.at(-1)}. Delivered at home, in the community, or by telehealth, as applicable. <Link className="inline-link" href="/community-services">About community services →</Link></p></article>
         </div>
       </section>
       <section className="section soft-section">
-        <div className="shell two-column">
-          <div><p className="eyebrow">How It Works</p><h2>All Care by Telehealth</h2></div>
-          <div><p>Every Stone Oak service happens by secure video and phone, so location is never a barrier to care. <Link className="text-link" href="/telehealth">See how telehealth works</Link> or read <Link className="text-link" href="/blog/how-telehealth-behavioral-health-works-in-texas">our guide to telehealth in Texas</Link>.</p></div>
+        <div className="shell">
+          <div className="section-heading centered"><p className="eyebrow">Local Communities</p><h2>Greater Houston Communities We Serve</h2></div>
+          <div className="principles-grid">{site.localAreas.map((a) => <article key={a}><h3>{a}</h3><p>Online counseling, plus community services for eligible individuals.</p></article>)}</div>
         </div>
       </section>
       <section className="section">
         <div className="shell">
-          <div className="section-heading centered"><p className="eyebrow">Services Available</p><h2>Telehealth Services We Provide</h2></div>
-          <div className="intake-link-grid">{services.map((s) => <Link className="intake-link-card" key={s.slug} href={`/services/${s.slug}`}><span>{s.eyebrow}</span><strong>{s.title}</strong><small>Learn More →</small></Link>)}</div>
+          <div className="section-heading centered"><p className="eyebrow">Services Available</p><h2>Services by Area</h2></div>
+          <div className="intake-link-grid">
+            {counseling.map((s) => <Link className="intake-link-card" key={s.slug} href={`/services/${s.slug}`}><span>Online · All of Texas</span><strong>{s.title}</strong><small>Learn More →</small></Link>)}
+            {community.map((s) => <Link className="intake-link-card" key={s.slug} href={`/services/${s.slug}`}><span>Greater Houston · Medicaid</span><strong>{s.title}</strong><small>Learn More →</small></Link>)}
+          </div>
         </div>
       </section>
       <section className="section soft-section">
-        <div className="shell faq-grid"><div><p className="eyebrow">Service Area Questions</p><h2>Can Stone Oak Serve My Area?</h2><p>Call <a className="text-link" href={site.phoneHref}>{site.phone}</a> to confirm availability.</p></div><FaqList items={areaFaqs} /></div>
+        <div className="shell faq-grid"><div><p className="eyebrow">Service Area Questions</p><h2>Can StoneOak Serve My Area?</h2><p>Call <a className="text-link" href={site.phoneHref} data-track="click-to-call">{site.phone}</a> to confirm availability.</p></div><FaqList items={areaFaqs} /></div>
       </section>
       <CTA />
       <JsonLd data={faqSchema(areaFaqs)} />

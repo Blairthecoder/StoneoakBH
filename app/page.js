@@ -3,16 +3,20 @@ import Link from "next/link";
 import CTA from "@/components/CTA";
 import OwnerProfiles from "@/components/OwnerProfiles";
 import FaqList from "@/components/FaqList";
-import { faqs, insurances, services, site } from "@/lib/site";
+import { faqs, faithStatement, insurances, myths, programs, services, site } from "@/lib/site";
 import { posts } from "@/lib/blog";
 
 export const metadata = { alternates: { canonical: "/" } };
 
+const counseling = services.filter((s) => s.program === "counseling");
+const community = services.filter((s) => s.program === "community");
+const counselingPlans = insurances.filter((i) => i.scope === "counseling");
+
 const whoWeServe = [
-  ["Children & Adolescents", "Children and teens experiencing emotional or behavioral challenges at home or school, supported by video with a caregiver nearby."],
-  ["Families", "Parents and caregivers looking for guidance, structure, and support."],
-  ["Medicaid-Eligible Individuals", "Clients with Texas Medicaid or Texas Children’s Health Plan coverage."],
-  ["Adults Building Life Skills", "Individuals who need support with daily functioning, symptoms, and independence."],
+  ["Adults", "Adults working through anxiety, stress, life changes, relationships, or past experiences, meeting online from home."],
+  ["Children & Teens", "Children and teens facing emotional or behavioral challenges, with parents and caregivers involved as appropriate."],
+  ["Parents & Caregivers", "Families looking for guidance, structure, and a clear next step for a child or teen."],
+  ["Medicaid-Eligible Individuals", "Adults and families who may qualify for community services such as case management and skills development."],
 ];
 
 export default function Home() {
@@ -23,38 +27,38 @@ export default function Home() {
         <div className="editorial-hero-overlay" />
         <div className="shell editorial-hero-inner">
           <div className="editorial-hero-copy">
-            <p className="eyebrow">Houston-Based · Telehealth Across Texas</p>
+            <p className="eyebrow">Houston-Based · Online Counseling Anywhere in Texas</p>
             <span className="eyebrow-rule" aria-hidden="true" />
-            <h1>Telehealth Behavioral Health for Houston Families, From Home</h1>
-            <p className="lede">Counseling, assessments, skills training, and care coordination for ages 4–74 by secure video. No commute, no waiting room, and flexible times that fit school and work. Medicaid and Texas Children’s Health Plan accepted.</p>
+            <h1>Online Counseling for Children, Teens &amp; Adults in Houston and Across Texas</h1>
+            <p className="lede">Meet a StoneOak clinician by secure video from home. No commute, no waiting room, and no wait list. Aetna, Cigna, and Blue Cross Blue Shield of Texas accepted, with a free consultation to help you get started.</p>
             <div className="button-row">
-              <Link className="button button-square" href="/start">Start Secure Intake</Link>
-              <a className="button button-square button-ghost-light" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
+              <Link className="button button-square" href="/contact">Ask About Counseling</Link>
+              <Link className="button button-square button-ghost-light" href="/community-services">Explore Community Services</Link>
             </div>
-            <p className="hero-tool-link"><Link href="/find-care">Not sure what you need? Find the right support in 1 minute →</Link></p>
+            <p className="hero-tool-link"><Link href="/find-care">Not sure where to start? Find the right support in 1 minute →</Link> <a href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a></p>
           </div>
         </div>
       </section>
 
       <section className="trust-strip" aria-label="Highlights">
         <div className="shell trust-strip-grid">
-          <p><strong>100% Telehealth</strong><span>Secure video visits from home</span></p>
-          <p><strong>No Commute</strong><span>Flexible times around school and work</span></p>
-          <p><strong>Medicaid &amp; TCHP</strong><span>Accepted, with benefits verified for you</span></p>
-          <p><strong>Ages 4–74</strong><span>Children, teens, adults, and families</span></p>
+          <p><strong>Online Counseling</strong><span>Secure video from anywhere in Texas</span></p>
+          <p><strong>No Wait List</strong><span>Free consultation to get started</span></p>
+          <p><strong>Aetna · Cigna · BCBS</strong><span>Benefits verified for you</span></p>
+          <p><strong>All Ages</strong><span>Children, teens, and adults</span></p>
         </div>
       </section>
 
       <section className="intro-band">
         <div className="shell band-grid">
-          <p className="eyebrow">Growing stronger every day</p>
-          <h2>Where Care Meets Real Growth</h2>
+          <p className="eyebrow">{site.tagline}</p>
+          <h2>Making the First Step Easier</h2>
           <div>
-            <p>Stone Oak Behavioral Health provides telehealth behavioral health services for children and families. Care happens by secure video from the comfort of home, and our approach focuses on long-term growth, emotional stability, and building strong foundations for the future.</p>
+            <p>StoneOak Behavioral Health is a Houston-based practice offering online counseling for children, teens, and adults located anywhere in Texas. Our care is evidence-based, trauma-informed, person-centered, and holistic, and every client is matched with a clinician based on needs, availability, and expertise.</p>
             <ul className="check-list">
-              <li>Improved behavior in school and at home</li>
-              <li>Helping children manage emotions with confidence</li>
-              <li>Supporting families with structure and stability</li>
+              <li>Support for anxiety, stress, life changes, and relationships</li>
+              <li>Counseling for children and teens with parents involved</li>
+              <li>Clear communication about who will follow up and what happens next</li>
             </ul>
           </div>
         </div>
@@ -63,13 +67,13 @@ export default function Home() {
       <section className="section services-editorial">
         <div className="shell">
           <div className="section-heading centered editorial-heading">
-            <p className="eyebrow">What we offer</p>
+            <p className="eyebrow">Online counseling</p>
             <span className="eyebrow-rule centered-rule" aria-hidden="true" />
-            <h2>Behavioral Health Services for Every Stage</h2>
-            <p>Structured services that support children and families in achieving stability, growth, and long-term emotional well-being.</p>
+            <h2>Counseling by Secure Video, Anywhere in Texas</h2>
+            <p>{programs.counseling.delivery}. Accepting {programs.counseling.coverage}.</p>
           </div>
-          <div className="service-grid wide">
-            {services.map((service, index) => (
+          <div className="service-grid">
+            {counseling.map((service, index) => (
               <article className="service-card" key={service.slug}>
                 <span className="card-number">{String(index + 1).padStart(2, "0")}</span>
                 <p className="eyebrow small">{service.eyebrow}</p>
@@ -79,26 +83,42 @@ export default function Home() {
               </article>
             ))}
           </div>
+          <div className="section-heading centered editorial-heading program-sub">
+            <p className="eyebrow">Community services · Opening soon</p>
+            <h2>Medicaid Community Services in Greater Houston</h2>
+            <p>{programs.community.delivery}, for eligible individuals. Community services have a separate eligibility process. Ask about eligibility and availability.</p>
+          </div>
+          <div className="service-grid wide">
+            {community.map((service) => (
+              <article className="service-card" key={service.slug}>
+                <p className="eyebrow small">{service.eyebrow}</p>
+                <h3><Link href={`/services/${service.slug}`}>{service.title}</Link></h3>
+                <p>{service.short}</p>
+                <Link className="card-link" href={`/services/${service.slug}`}>Learn More →</Link>
+              </article>
+            ))}
+          </div>
+          <div className="centered service-action"><Link className="button button-outline" href="/community-services">Explore Community Services</Link></div>
         </div>
       </section>
 
       <section className="section soft-section">
         <div className="shell">
           <div className="section-heading centered editorial-heading">
-            <p className="eyebrow">Why telehealth</p>
+            <p className="eyebrow">Why online counseling</p>
             <span className="eyebrow-rule centered-rule" aria-hidden="true" />
             <h2>Care That Comes to You</h2>
-            <p>Every Stone Oak service is delivered by secure video, so getting support fits into real family life.</p>
+            <p>StoneOak counseling happens by secure video, so getting support fits into real life.</p>
           </div>
           <div className="benefit-grid">
             {[["No Commute or Waiting Room", "Join from home, so there is no traffic, parking, or time lost getting to an office."],
               ["Scheduling That Fits", "Easier to fit sessions around school, work, and caregiving without taking a full day off."],
               ["Comfort and Privacy", "Meet from a familiar, private space where children and adults often feel more at ease."],
-              ["Family Can Join", "Parents and caregivers can take part from home, or from different locations, so everyone stays involved."],
-              ["Skills Practiced at Home", "Children practice new skills in the same space where many challenges happen."],
-              ["Statewide Access", "Houston-based team serving eligible clients located anywhere in Texas."]].map(([t, d]) => <article key={t}><h3>{t}</h3><p>{d}</p></article>)}
+              ["Parents Stay Involved", "Parents and caregivers can join check-ins from home, or from different locations, so everyone stays informed."],
+              ["No Wait List", "We currently have no wait list. Ask about a free consultation to get started."],
+              ["Statewide Access", "Houston-based team offering online counseling to clients located anywhere in Texas."]].map(([t, d]) => <article key={t}><h3>{t}</h3><p>{d}</p></article>)}
           </div>
-          <div className="centered service-action"><Link className="button" href="/telehealth">How Telehealth Works</Link></div>
+          <div className="centered service-action"><Link className="button" href="/telehealth">How Online Counseling Works</Link></div>
         </div>
       </section>
 
@@ -106,8 +126,8 @@ export default function Home() {
         <div className="shell quiz-promo-card">
           <div>
             <p className="eyebrow light">Interactive guide</p>
-            <h2>Not Sure Which Service Fits?</h2>
-            <p>Answer six quick questions and get a suggested starting point, with no names or health details required.</p>
+            <h2>Not Sure Where to Start?</h2>
+            <p>Answer a few quick questions and get a suggested starting point, with no names or health details required.</p>
           </div>
           <Link className="button button-light" href="/find-care">Find the Right Support</Link>
         </div>
@@ -116,20 +136,20 @@ export default function Home() {
       <section className="approach-split">
         <div className="approach-copy">
           <div className="approach-copy-inner">
-            <p className="eyebrow">The Stone Oak Difference</p>
+            <p className="eyebrow">The StoneOak Difference</p>
             <span className="eyebrow-rule" aria-hidden="true" />
-            <h2>Setting New Standards in Clinical Care</h2>
-            <p className="lede-small">Like an oak, lasting stability grows from strong roots: trusted relationships, practical skills, consistent support, and a plan families understand.</p>
+            <h2>Care Rooted in Values</h2>
+            <p className="lede-small">Like an oak, lasting growth starts with strong roots: trusted relationships, practical skills, and consistent support. {faithStatement}</p>
             <div className="approach-points">
-              <p><strong>Clinically guided</strong><span>Services are guided by licensed clinicians, overseen by medical providers, and provided by qualified mental health professionals.</span></p>
+              <p><strong>Evidence-based and trauma-informed</strong><span>Person-centered, holistic care, with clients matched to a clinician based on needs, availability, and expertise.</span></p>
               <p><strong>Privacy &amp; professional standards</strong><span>We follow HIPAA-compliant practices to protect the privacy and security of client information.</span></p>
-              <p><strong>Connected to real life</strong><span>Video sessions from home keep care practical and connected to the routines where challenges and progress happen.</span></p>
+              <p><strong>Connected to real life</strong><span>Online sessions from home keep counseling practical and connected to the routines where challenges and progress happen.</span></p>
             </div>
             <Link className="button button-square button-outline" href="/about">Our Story</Link>
           </div>
         </div>
         <div className="approach-image">
-          <Image src="/images/case-management-session.jpg" alt="A client and Stone Oak counselor having a supportive conversation" fill sizes="(max-width: 760px) 100vw, 50vw" />
+          <Image src="/images/case-management-session.jpg" alt="A client and StoneOak counselor having a supportive conversation" fill sizes="(max-width: 760px) 100vw, 50vw" />
         </div>
       </section>
 
@@ -138,10 +158,21 @@ export default function Home() {
           <div className="section-heading centered editorial-heading">
             <p className="eyebrow">Who we serve</p>
             <span className="eyebrow-rule centered-rule" aria-hidden="true" />
-            <h2>Supporting Diverse Families and Communities</h2>
-            <p>We serve individuals ages 4 to 74 and are committed to working with diverse communities across Houston and the Gulf Coast.</p>
+            <h2>Who We Serve</h2>
+            <p>StoneOak serves children, teens, and adults. Counseling is available online anywhere in Texas, and community services are for eligible individuals in Greater Houston.</p>
           </div>
           <div className="principles-grid">{whoWeServe.map(([t, d]) => <article key={t}><h3>{t}</h3><p>{d}</p></article>)}</div>
+        </div>
+      </section>
+
+      <section className="section soft-section">
+        <div className="shell">
+          <div className="section-heading centered editorial-heading">
+            <p className="eyebrow">Myths vs. facts</p>
+            <span className="eyebrow-rule centered-rule" aria-hidden="true" />
+            <h2>Common Myths About Counseling</h2>
+          </div>
+          <div className="benefit-grid">{myths.map(([m, f]) => <article key={m}><h3>{m}</h3><p><strong>Fact:</strong> {f}</p></article>)}</div>
         </div>
       </section>
 
@@ -152,11 +183,11 @@ export default function Home() {
           <div className="section-heading centered editorial-heading">
             <p className="eyebrow">Insurance</p>
             <span className="eyebrow-rule centered-rule" aria-hidden="true" />
-            <h2>Coverage That Helps Open the Door to Care</h2>
-            <p>We work with Texas Medicaid, Texas Children’s Health Plan, and other plans. We verify benefits, authorization, and eligibility before services begin.</p>
+            <h2>Insurance for Online Counseling</h2>
+            <p>Counseling accepts Aetna, Cigna, and Blue Cross Blue Shield of Texas. Ask about additional payment options. Medicaid applies to community services through a separate eligibility process.</p>
           </div>
           <div className="insurance-grid">
-            {insurances.map((insurance) => <Link className="insurance-card" key={insurance.slug} href={`/start/insurance/${insurance.slug}`}><span>Accepted Plan</span><strong>{insurance.name}</strong><small>Start With This Plan →</small></Link>)}
+            {counselingPlans.map((insurance) => <Link className="insurance-card" key={insurance.slug} href={`/start/insurance/${insurance.slug}`}><span>Counseling</span><strong>{insurance.name}</strong><small>Start With This Plan →</small></Link>)}
           </div>
           <div className="centered insurance-action"><Link className="button button-square" href="/insurance#verify">Verify My Insurance</Link></div>
         </div>
@@ -166,7 +197,7 @@ export default function Home() {
         <div className="shell process-wrap">
           <div className="section-heading centered"><p className="eyebrow">Getting Started</p><h2>Simple Steps to Get Started</h2></div>
           <div className="process-grid">
-            {[["Submit Your Inquiry", "Complete our secure intake form or call our team to share your needs."], ["Initial Review", "We review your information, insurance, and the most appropriate next steps."], ["Assessment & Planning", "A detailed assessment shapes a personalized plan for your child and family."], ["Ongoing Support", "Continuous guidance and monitoring support progress and long-term stability."]].map(([title, text], index) => (
+            {[["Reach Out", "Ask about counseling online or call our team. Ask about a free consultation."], ["Insurance Check", "We verify your benefits for Aetna, Cigna, or BCBS of Texas, or discuss other payment options."], ["Clinician Match", "You are matched with a clinician based on needs, availability, and expertise."], ["Start Online", "Meet by secure video from home and set goals together."]].map(([title, text], index) => (
               <article key={title}><span>{index + 1}</span><h3>{title}</h3><p>{text}</p></article>
             ))}
           </div>
@@ -175,9 +206,9 @@ export default function Home() {
 
       <section className="section soft-section">
         <div className="shell two-column">
-          <div><p className="eyebrow">Service Area</p><h2>Rooted in Houston, Serving All of Texas</h2></div>
+          <div><p className="eyebrow">Service Area</p><h2>Rooted in Houston, Counseling Across Texas</h2></div>
           <div>
-            <p>Stone Oak is a Houston-based telehealth practice serving children and families in Houston, Galveston, the Gulf Coast, and across Texas. We are committed to accessible, reliable, and compassionate local care.</p>
+            <p>StoneOak is based in Houston and serves Greater Houston, including Humble, Spring, Katy, and Manvel. Online counseling is available to clients located anywhere in Texas.</p>
             <Link className="button button-outline" href="/service-area">See Our Service Area</Link>
           </div>
         </div>
@@ -185,7 +216,7 @@ export default function Home() {
 
       <section className="section faq-preview">
         <div className="shell faq-grid">
-          <div><p className="eyebrow">Common Questions</p><h2>Clarity Before Care Begins</h2><p>Starting behavioral health services can bring questions. These answers cover the most common first steps.</p><Link className="text-link" href="/faq">Read All FAQs →</Link></div>
+          <div><p className="eyebrow">Common Questions</p><h2>Clarity Before Care Begins</h2><p>Starting counseling can bring questions. These answers cover the most common first steps.</p><Link className="text-link" href="/faq">Read All FAQs →</Link></div>
           <FaqList items={faqs.slice(0, 5)} />
         </div>
       </section>

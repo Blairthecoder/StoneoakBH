@@ -4,15 +4,17 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqSearch from "@/components/FaqSearch";
 import JsonLd from "@/components/JsonLd";
 import { faqSchema } from "@/lib/schema";
-import { faqs } from "@/lib/site";
+import FaqList from "@/components/FaqList";
+import { faqs, myths } from "@/lib/site";
 
-export const metadata = { title: "Telehealth Behavioral Health FAQs: Medicaid & Ages", description: "Answers about Stone Oak services, ages served (4–74), Medicaid and insurance, assessments, telehealth benefits, and how to start care.", alternates: { canonical: "/faq" } };
+export const metadata = { title: "Online Counseling FAQs: Insurance, Cost & Getting Started", description: "Answers about StoneOak online counseling: insurance, cost, free consultation, no wait list, who we serve, faith, privacy, and Medicaid community services.", alternates: { canonical: "/faq" } };
 
 export default function FAQPage() {
   return <>
     <Breadcrumbs items={[["FAQs", "/faq"]]} />
-    <PageHero eyebrow="Frequently Asked Questions" title="Answers to Help Families Understand Our Services" intro="Starting behavioral health services can bring questions. These answers help you feel informed and confident about connecting with our team." />
+    <PageHero eyebrow="Frequently Asked Questions" title="Answers Before You Start" intro="Starting counseling can bring questions. These answers help you feel informed and confident about reaching out to our team." />
     <section className="section"><div className="shell narrow"><FaqSearch items={faqs} /></div></section>
+    <section className="section soft-section"><div className="shell faq-grid"><div><p className="eyebrow">Myths vs. Facts</p><h2>Common Myths About Counseling</h2></div><FaqList items={myths.map(([m, f]) => [m, f])} /></div></section>
     <CTA />
     <JsonLd data={faqSchema(faqs)} />
   </>;

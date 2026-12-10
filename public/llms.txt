@@ -1,53 +1,54 @@
-# Stone Oak Behavioral Health
+# StoneOak Behavioral Health
 
-> Stone Oak Behavioral Health is a Houston, Texas behavioral health provider offering telehealth-only behavioral health services across Texas for children, adolescents, adults, and families (ages 4 to 74) in Houston, Galveston, and surrounding Texas Gulf Coast communities. Tagline: "Rooted in purpose. Grown into strength."
+> StoneOak Behavioral Health, LLC is a Houston, Texas practice offering online counseling (secure video) for children, teens, and adults located anywhere in Texas, plus Medicaid community services (targeted case management, skills development training, and psychosocial rehabilitation) opening for eligible individuals in Greater Houston. Tagline: "Sow the seed. Cultivate hope."
 
 ## Key facts
-- Phone: 281-896-3537
+- Phone: 281-504-7187
 - Email: info@stoneoakbh.com
-- Location: Houston, Texas
-- Hours: Monday–Friday, 9 AM–5 PM
-- Ages served: 4 to 74
-- Delivery: telehealth only (secure video and phone). No in-person visits. All services are available by telehealth for clients located in Texas (https://stoneoakbh.com/telehealth)
-- Telehealth benefits: no commute or waiting room, flexible scheduling, care from a private familiar space, family members can join from different locations
-- Service area: Houston-based; serves Houston, Galveston, the Gulf Coast, and clients across Texas by telehealth
-- Insurance: Texas Medicaid, Texas Children's Health Plan, and other plans (Aetna, Cigna, Blue Cross Blue Shield), subject to verification, network status, authorization, and eligibility
-- Owners: Darius Batton (Owner & Professional Mentor, former QMHP) and Tamar Batton (Owner, Registered Nurse & Psychiatric Nurse Practitioner)
-- Clinical model: services guided by licensed clinicians, overseen by medical providers, and provided by qualified mental health professionals; HIPAA-compliant practices
+- Location: Houston, Texas (online counseling statewide)
+- Response: a member of the team responds during business hours
+- Who we serve: children, teens, and adults
+- Counseling delivery: online only, by secure video, for clients located in Texas (https://stoneoakbh.com/telehealth)
+- Community services delivery: at home, in the community, or by telehealth, as applicable; separate Medicaid eligibility process; opening soon (https://stoneoakbh.com/community-services)
+- Insurance for counseling: Aetna, Cigna, Blue Cross Blue Shield of Texas; ask about additional payment options
+- Community services: Texas Medicaid and managed care plans (eligibility required)
+- No wait list for counseling; free consultation available
+- Local service area: Houston, Humble, Spring, Katy, Manvel, and Greater Houston
+- Approach: evidence-based, trauma-informed, person-centered, holistic; clients matched with a clinician based on needs, availability, and expertise
+- Faith: values informed by the Christian faith; people of all beliefs and backgrounds welcome
+- Leadership: Tamar Batton, PMHNP (Founder & Owner; Psychiatric Mental Health Nurse Practitioner, Registered Nurse) and Darius Batton, B.S. (Co-Founder)
 
 ## Services
-- [Behavioral Health Assessments](https://stoneoakbh.com/services/behavioral-health-assessments): intake, strengths and needs review, individualized care planning, ongoing monitoring
-- [Skills Training & Development](https://stoneoakbh.com/services/skills-training): emotional regulation, communication, daily living and social skills
-- [Targeted Case Management](https://stoneoakbh.com/services/targeted-case-management): care coordination, referral and linkage, resource navigation, Medicaid onboarding support
-- [Individual & Family Counseling](https://stoneoakbh.com/services/counseling-services)
-- [Psychosocial Rehabilitation](https://stoneoakbh.com/services/psychosocial-rehabilitation): symptom self-management, social skills, independence
-- [Crisis Support & Stabilization](https://stoneoakbh.com/services/crisis-support): rapid assessment, de-escalation, stabilization (not an emergency service)
+- [Adult Counseling](https://stoneoakbh.com/services/adult-counseling): online counseling for adults in Texas
+- [Child & Teen Counseling](https://stoneoakbh.com/services/child-teen-counseling): online counseling for children and teens, with parents involved
+- [Targeted Case Management](https://stoneoakbh.com/services/targeted-case-management): Medicaid community service; care coordination and resource linkage
+- [Skills Development Training](https://stoneoakbh.com/services/skills-training): Medicaid community service; daily living, emotional regulation, social skills
+- [Psychosocial Rehabilitation](https://stoneoakbh.com/services/psychosocial-rehabilitation): Medicaid community service for adults
 
 ## Get started
-- [Telehealth services and visit request](https://stoneoakbh.com/telehealth)
-- [Start secure intake](https://stoneoakbh.com/start)
+- [Ask about online counseling](https://stoneoakbh.com/telehealth)
+- [Community services](https://stoneoakbh.com/community-services)
 - [Insurance & free verification](https://stoneoakbh.com/insurance)
 - [Find the right support (interactive guide)](https://stoneoakbh.com/find-care)
-- [Refer a client](https://stoneoakbh.com/refer-a-client)
+- [Refer someone](https://stoneoakbh.com/refer-a-client)
 - [Contact](https://stoneoakbh.com/contact)
 
-## Guides (topic clusters)
-- [Benefits of telehealth behavioral health](https://stoneoakbh.com/blog/benefits-of-telehealth-behavioral-health)
-- [Does Texas Medicaid cover telehealth behavioral health](https://stoneoakbh.com/blog/does-texas-medicaid-cover-telehealth-behavioral-health)
-- [Child behavioral health assessments: what to expect](https://stoneoakbh.com/blog/what-to-expect-child-behavioral-health-assessment)
-- [Emotional regulation skills for kids](https://stoneoakbh.com/blog/emotional-regulation-skills-for-kids)
-- [What is targeted case management](https://stoneoakbh.com/blog/what-is-targeted-case-management)
-- [Individual vs. family counseling](https://stoneoakbh.com/blog/individual-vs-family-counseling)
-- [What is psychosocial rehabilitation](https://stoneoakbh.com/blog/what-is-psychosocial-rehabilitation)
-- [Helping a child in a behavioral health crisis](https://stoneoakbh.com/blog/how-to-help-a-child-in-a-behavioral-health-crisis)
-- [Texas Medicaid behavioral health services](https://stoneoakbh.com/blog/texas-medicaid-behavioral-health-services)
+## Guides
+- [Does online therapy work?](https://stoneoakbh.com/blog/does-online-therapy-work)
+- [Does insurance cover online therapy?](https://stoneoakbh.com/blog/does-insurance-cover-online-therapy)
+- [How much does therapy cost?](https://stoneoakbh.com/blog/how-much-does-therapy-cost)
+- [How to find the right therapist](https://stoneoakbh.com/blog/how-to-find-the-right-therapist)
+- [What happens in your first therapy session](https://stoneoakbh.com/blog/what-happens-in-your-first-therapy-session)
+- [How do I know if my child needs therapy?](https://stoneoakbh.com/blog/signs-your-child-may-need-behavioral-health-support)
+- [Why won't my teenager talk to me?](https://stoneoakbh.com/blog/why-wont-my-teenager-talk-to-me)
+- [Why am I anxious when everything is fine?](https://stoneoakbh.com/blog/why-am-i-anxious-when-everything-is-fine)
+- [What is targeted case management?](https://stoneoakbh.com/blog/what-is-targeted-case-management)
 - [All resources](https://stoneoakbh.com/blog)
 
 ## More
-- [About, owners, mission and values](https://stoneoakbh.com/about)
+- [About, leadership, mission and values](https://stoneoakbh.com/about)
 - [Service area](https://stoneoakbh.com/service-area)
 - [FAQs](https://stoneoakbh.com/faq)
-- [Resources blog](https://stoneoakbh.com/blog)
 
 ## Safety
-Stone Oak Behavioral Health is not an emergency service. For immediate danger, call 911. For a mental health crisis in the United States, call or text 988 (Suicide & Crisis Lifeline, 24/7).
+StoneOak's website forms and voicemail are for routine inquiries. If you or someone else is in immediate danger, call 911. You can also call or text 988 (Suicide & Crisis Lifeline).

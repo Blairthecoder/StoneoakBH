@@ -10,12 +10,12 @@ import { site } from "@/lib/site";
 const sans = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
 const serif = Marcellus({ subsets: ["latin"], weight: "400", variable: "--font-serif", display: "swap" });
 
-const defaultTitle = "Telehealth Behavioral Health for Houston & Texas | Stone Oak";
-const defaultDescription = "Counseling, assessments, and family support by secure telehealth for ages 4–74. Houston-based, serving all of Texas. No commute. Medicaid accepted.";
+const defaultTitle = "Online Counseling in Houston & Across Texas | StoneOak";
+const defaultDescription = "Online counseling for children, teens, and adults anywhere in Texas. Houston-based. No wait list, free consultation. Aetna, Cigna, and BCBS of Texas accepted.";
 
 export const metadata = {
   metadataBase: new URL(site.url),
-  title: { default: defaultTitle, template: "%s | Stone Oak" },
+  title: { default: defaultTitle, template: "%s | StoneOak" },
   description: defaultDescription,
   applicationName: site.name,
   alternates: { canonical: "/" },
@@ -27,13 +27,13 @@ export const metadata = {
     title: defaultTitle,
     description: defaultDescription,
     url: site.url,
-    images: [{ url: "/images/hero-counseling.jpg", width: 1800, height: 1200, alt: "A client meeting with a Stone Oak behavioral health professional" }],
+    images: [{ url: "/images/hero-counseling.jpg", width: 1800, height: 1200, alt: "A client meeting with a StoneOak counselor" }],
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
 };
 
-export const viewport = { themeColor: "#0b5d60" };
+export const viewport = { themeColor: "#355e3b" };
 
 export default function RootLayout({ children }) {
   return (

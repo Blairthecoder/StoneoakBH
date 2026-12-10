@@ -73,25 +73,25 @@ export default async function BlogPost({ params }) {
             {service && (
               <aside className="service-callout">
                 <p className="eyebrow small">Related Service</p>
-                <h2><Link href={`/services/${service.slug}`}>{service.title} in Houston</Link></h2>
+                <h2><Link href={`/services/${service.slug}`}>{service.program === "counseling" ? `Online ${service.title} in Texas` : `${service.title} in Houston`}</Link></h2>
                 <p>{service.short}</p>
-                <div className="button-row"><Link className="button" href={`/services/${service.slug}`}>Learn About {service.title}</Link><Link className="text-link" href={`/start/service/${service.slug}`}>Start Secure Intake →</Link></div>
+                <div className="button-row"><Link className="button" href={`/services/${service.slug}`}>Learn About {service.title}</Link><Link className="text-link" href={service.program === "counseling" ? "/telehealth#request" : "/community-services"}>{service.program === "counseling" ? "Ask About Counseling →" : "Ask About Eligibility →"}</Link></div>
               </aside>
             )}
             {post.topic === "insurance" && (
               <aside className="service-callout">
                 <p className="eyebrow small">Check Your Coverage</p>
-                <h2><Link href="/insurance">Free Insurance &amp; Medicaid Verification</Link></h2>
-                <p>Stone Oak works with Texas Medicaid, Texas Children’s Health Plan, and other plans. We confirm benefits and authorization for you.</p>
+                <h2><Link href="/insurance">Free Insurance Verification</Link></h2>
+                <p>StoneOak counseling accepts Aetna, Cigna, and Blue Cross Blue Shield of Texas. Ask about additional payment options. Medicaid applies to community services.</p>
                 <div className="button-row"><Link className="button" href="/insurance#verify">Verify My Insurance</Link></div>
               </aside>
             )}
             {post.topic === "telehealth" && (
               <aside className="service-callout">
-                <p className="eyebrow small">Telehealth Across Texas</p>
-                <h2><Link href="/telehealth">Stone Oak Telehealth Services</Link></h2>
-                <p>Secure video visits for counseling and select behavioral health services, for clients located anywhere in Texas. Medicaid accepted.</p>
-                <div className="button-row"><Link className="button" href="/telehealth#request">Request a Telehealth Visit</Link></div>
+                <p className="eyebrow small">Online Counseling Across Texas</p>
+                <h2><Link href="/telehealth">StoneOak Online Counseling</Link></h2>
+                <p>Secure video counseling for children, teens, and adults located anywhere in Texas. No wait list, free consultation.</p>
+                <div className="button-row"><Link className="button" href="/telehealth#request">Ask About Counseling</Link></div>
               </aside>
             )}
             {post.faqs?.length > 0 && (
@@ -100,13 +100,14 @@ export default async function BlogPost({ params }) {
                 <FaqList items={post.faqs} />
               </section>
             )}
-            <div className="medical-note"><strong>General Information Only</strong><p>This article is educational and is not medical advice, diagnosis, or treatment. If anyone is in immediate danger, call 911. For a mental health crisis, call or text 988.</p></div>
+            <div className="medical-note"><strong>General Information Only</strong><p>This article is educational and is not medical advice, diagnosis, or treatment. If you or someone else is in immediate danger, call 911. You can also call or text 988.</p></div>
           </div>
           <aside className="article-sidebar">
             <p className="eyebrow small">Take the Next Step</p>
-            <h2>Talk With Stone Oak</h2>
-            <p>Tell us what support you are looking for. We will review service fit, location, insurance, and availability.</p>
-            <Link className="button" href={service ? `/start/service/${service.slug}` : "/start"}>Start Secure Intake</Link>
+            <h2>Talk With StoneOak</h2>
+            <p>Tell us what support you are looking for. Ask about a free consultation. We currently have no wait list for counseling.</p>
+            <Link className="button" href="/telehealth#request">Ask About Counseling</Link>
+            <Link className="text-link" href="/community-services">Explore Community Services →</Link>
             <a className="text-link" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
             <Link className="text-link" href="/find-care">Find the Right Support →</Link>
           </aside>

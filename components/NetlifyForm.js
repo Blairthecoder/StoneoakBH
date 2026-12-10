@@ -32,7 +32,7 @@ export default function NetlifyForm({ name, className, children, submitLabel = "
       <input type="hidden" name="form-name" value={name} />
       <p className="visually-hidden"><label>Leave this field empty<input name="company-website" tabIndex={-1} autoComplete="off" /></label></p>
       {children}
-      {status === "error" && <p className="form-error" role="alert">Something went wrong. Please call 281-896-3537 or try again.</p>}
+      {status === "error" && <p className="form-error" role="alert">Something went wrong. Please call 281-504-7187 or try again.</p>}
       <button className="button" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : submitLabel}</button>
     </form>
   );

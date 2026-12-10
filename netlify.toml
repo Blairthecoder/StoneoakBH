@@ -131,3 +131,83 @@
   to = "/sitemap.xml"
   status = 301
   force = true
+
+# Intake-form restructure (Dec 2026): retired service slugs, insurance paths and posts
+[[redirects]]
+  from = "/services/counseling-services"
+  to = "/services/adult-counseling"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/counseling-services/"
+  to = "/services/adult-counseling"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/behavioral-health-assessments"
+  to = "/services"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/behavioral-health-assessments/"
+  to = "/services"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/crisis-support"
+  to = "/services"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/crisis-support/"
+  to = "/services"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/start/service/counseling-services"
+  to = "/start/service/adult-counseling"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/start/service/behavioral-health-assessments"
+  to = "/start"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/start/service/crisis-support"
+  to = "/start"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/start/insurance/texas-childrens-health-plan"
+  to = "/start"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/what-to-expect-child-behavioral-health-assessment"
+  to = "/blog/what-happens-in-your-first-therapy-session"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/follow-up-care-after-a-mental-health-crisis"
+  to = "/blog/how-to-help-a-child-in-a-behavioral-health-crisis"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/does-texas-medicaid-cover-telehealth-behavioral-health"
+  to = "/blog/does-insurance-cover-online-therapy"
+  status = 301
+  force = true
+

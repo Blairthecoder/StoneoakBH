@@ -7,22 +7,22 @@ import { clusterLabels, posts, postsForService, postsForTopic } from "@/lib/blog
 import { services, site } from "@/lib/site";
 
 export const metadata = {
-  title: "Behavioral Health Resources for Houston Families",
-  description: "Guides on behavioral health assessments, skills training, case management, counseling, psychosocial rehabilitation, crisis support, and Medicaid in Houston.",
+  title: "Counseling & Mental Health Resources for Texas",
+  description: "Answers to common questions: does online therapy work, how much therapy costs, finding the right therapist, anxiety, teens, and Medicaid community services.",
   alternates: { canonical: "/blog" },
 };
 
 export default function BlogPage() {
   const clusters = [
-    { id: "telehealth", label: clusterLabels.telehealth, pillar: "/telehealth", pillarLabel: "Telehealth Services", items: postsForTopic("telehealth") },
+    { id: "telehealth", label: clusterLabels.telehealth, pillar: "/telehealth", pillarLabel: "Online Counseling", items: postsForTopic("telehealth") },
     ...services.map((s) => ({ id: s.slug, label: clusterLabels[s.slug], pillar: `/services/${s.slug}`, pillarLabel: s.title, items: postsForService(s.slug) })),
-    { id: "insurance", label: clusterLabels.insurance, pillar: "/insurance", pillarLabel: "Insurance & Medicaid", items: postsForTopic("insurance") },
+    { id: "insurance", label: clusterLabels.insurance, pillar: "/insurance", pillarLabel: "Insurance", items: postsForTopic("insurance") },
   ].filter((c) => c.items.length);
-  const listSchema = { "@context": "https://schema.org", "@type": "CollectionPage", name: "Stone Oak Behavioral Health Resources", url: `${site.url}/blog`, hasPart: posts.map((p) => ({ "@type": "Article", headline: p.title, url: `${site.url}/blog/${p.slug}` })) };
+  const listSchema = { "@context": "https://schema.org", "@type": "CollectionPage", name: "StoneOak Behavioral Health Resources", url: `${site.url}/blog`, hasPart: posts.map((p) => ({ "@type": "Article", headline: p.title, url: `${site.url}/blog/${p.slug}` })) };
   return (
     <>
       <Breadcrumbs items={[["Resources", "/blog"]]} />
-      <PageHero eyebrow="Stone Oak Resources" title="Behavioral Health Guidance for Texas Families" intro="Practical, plain-language guides organized by service, so you can learn what each type of support involves and who it helps." />
+      <PageHero eyebrow="StoneOak Resources" title="Answers to the Questions People Ask Most" intro="Practical, plain-language guides on online therapy, cost and insurance, anxiety, parenting, and community services, organized by topic." />
       <nav className="shell cluster-nav" aria-label="Resource topics">
         {clusters.map((c) => <a key={c.id} href={`#${c.id}`}>{c.label}</a>)}
       </nav>
