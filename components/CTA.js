@@ -7,12 +7,12 @@ export default function CTA() {
       <div className="shell cta-card">
         <div>
           <h2>Support Starts With a Conversation</h2>
-          <p>Tell us what your family needs. We’ll help you understand eligibility and the next appropriate step.</p>
+          <p>No wait list for online counseling. Ask about a free consultation, or explore community services for eligible individuals.</p>
         </div>
-        <div className="cta-actions">
-          <Link className="button button-light" href="/start">Start Secure Intake</Link>
-          <a className="cta-phone" href={site.phoneHref}><span>Or call</span>{site.phone}</a>
-          <small>Monday–Friday, 9 AM–5 PM</small>
+        <div className="button-row">
+          <Link className="button button-light" href="/telehealth#request">Ask about counseling</Link>
+          <Link className="text-link light" href="/community-services">Explore Community Services</Link>
+          <Link className="text-link light" href="/refer-a-client">Refer Someone</Link>
         </div>
       </div>
     </section>

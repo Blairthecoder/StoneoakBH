@@ -6,9 +6,9 @@ export default function OwnerProfiles({ compact = false }) {
     <section className={`section owner-section${compact ? " compact-owner-section" : ""}`}>
       <div className="shell">
         <div className="section-heading centered editorial-heading">
-          <p className="eyebrow">Meet the Owners</p>
-          <h2>Leadership Grounded in Care and Service</h2>
-          <p>Darius and Tamar Batton bring mentoring, nursing, behavioral health, and lived purpose to the work of helping families find a clearer path forward.</p>
+          <p className="eyebrow">Meet Our Leadership</p>
+          <h2>The Dedicated Hearts Behind StoneOak</h2>
+          <p>From our roots in Louisiana to the heart of Houston, Tamar Batton, PMHNP, and Darius Batton bring nursing, psychiatric care, and mentorship experience to helping people find a clearer path forward.</p>
         </div>
         <div className="owner-grid">
           {owners.map((owner) => (
@@ -22,7 +22,7 @@ export default function OwnerProfiles({ compact = false }) {
             </article>
           ))}
         </div>
-        {compact && <div className="centered owner-action"><Link className="button button-outline" href="/about#owners">Meet Darius and Tamar</Link></div>}
+        {compact && <div className="centered owner-action"><Link className="button button-square button-outline" href="/about#owners">Meet Tamar and Darius</Link></div>}
       </div>
     </section>
   );

@@ -2,7 +2,7 @@ import PageHero from "@/components/PageHero";
 
 export const metadata = {
   title: "Image Credits",
-  description: "Photography credits for images used on the Stone Oak Behavioral Health website.",
+  description: "Photography credits for images used on the StoneOak Behavioral Health website.",
   alternates: { canonical: "/image-credits" },
 };
 
@@ -36,7 +36,7 @@ export default function ImageCreditsPage() {
       <section className="section">
         <div className="shell narrow legal-copy">
           <h2>Photography From Pexels</h2>
-          <p>The photographs shown on this website are licensed through Pexels. The people pictured are models and are not Stone Oak clients, clinicians, or staff.</p>
+          <p>The photographs shown on this website are licensed through Pexels. The people pictured are models and are not StoneOak clients, clinicians, or staff.</p>
           <ul>
             {credits.map((credit) => (
               <li key={credit.href}>

@@ -1,43 +1,54 @@
-# Stone Oak Behavioral Health
+# StoneOak Behavioral Health
 
-> Stone Oak Behavioral Health is based in Houston, Texas, and provides structured behavioral health services exclusively by secure telehealth to eligible clients across Texas.
+> StoneOak Behavioral Health, LLC is a Houston, Texas practice offering online counseling (secure video) for children, teens, and adults located anywhere in Texas, plus Medicaid community services (targeted case management, skills development training, and psychosocial rehabilitation) opening for eligible individuals in Greater Houston. Tagline: "Sow the seed. Cultivate hope."
 
-## Primary pages
-- [Home](https://stoneoakbh.com/)
-- [About](https://stoneoakbh.com/about)
-- [Services](https://stoneoakbh.com/services)
-- [Behavioral health blog](https://stoneoakbh.com/blog)
-- [Secure intake paths](https://stoneoakbh.com/start)
-- [Frequently asked questions](https://stoneoakbh.com/faq)
+## Key facts
+- Phone: 281-504-7187
+- Email: info@stoneoakbh.com
+- Location: Houston, Texas (online counseling statewide)
+- Response: a member of the team responds during business hours
+- Who we serve: children, teens, and adults
+- Counseling delivery: online only, by secure video, for clients located in Texas (https://stoneoakbh.com/telehealth)
+- Community services delivery: at home, in the community, or by telehealth, as applicable; separate Medicaid eligibility process; opening soon (https://stoneoakbh.com/community-services)
+- Insurance for counseling: Aetna, Cigna, Blue Cross Blue Shield of Texas; ask about additional payment options
+- Community services: Texas Medicaid and managed care plans (eligibility required)
+- No wait list for counseling; free consultation available
+- Local service area: Houston, Humble, Spring, Katy, Manvel, and Greater Houston
+- Approach: evidence-based, trauma-informed, person-centered, holistic; clients matched with a clinician based on needs, availability, and expertise
+- Faith: values informed by the Christian faith; people of all beliefs and backgrounds welcome
+- Leadership: Tamar Batton, PMHNP (Founder & Owner; Psychiatric Mental Health Nurse Practitioner, Registered Nurse) and Darius Batton, B.S. (Co-Founder)
+
+## Services
+- [Adult Counseling](https://stoneoakbh.com/services/adult-counseling): online counseling for adults in Texas
+- [Child & Teen Counseling](https://stoneoakbh.com/services/child-teen-counseling): online counseling for children and teens, with parents involved
+- [Targeted Case Management](https://stoneoakbh.com/services/targeted-case-management): Medicaid community service; care coordination and resource linkage
+- [Skills Development Training](https://stoneoakbh.com/services/skills-training): Medicaid community service; daily living, emotional regulation, social skills
+- [Psychosocial Rehabilitation](https://stoneoakbh.com/services/psychosocial-rehabilitation): Medicaid community service for adults
+
+## Get started
+- [Ask about online counseling](https://stoneoakbh.com/telehealth)
+- [Community services](https://stoneoakbh.com/community-services)
+- [Insurance & free verification](https://stoneoakbh.com/insurance)
+- [Find the right support (interactive guide)](https://stoneoakbh.com/find-care)
+- [Refer someone](https://stoneoakbh.com/refer-a-client)
 - [Contact](https://stoneoakbh.com/contact)
-- [Referral information](https://stoneoakbh.com/refer-a-client)
-- [Image credits](https://stoneoakbh.com/image-credits)
 
-## Service pages
-- [Behavioral health assessments](https://stoneoakbh.com/services/behavioral-health-assessments)
-- [Skills training and development](https://stoneoakbh.com/services/skills-training)
-- [Targeted case management](https://stoneoakbh.com/services/targeted-case-management)
-- [Individual and family counseling](https://stoneoakbh.com/services/counseling-services)
-- [Psychosocial rehabilitation](https://stoneoakbh.com/services/psychosocial-rehabilitation)
-- [Crisis support and stabilization](https://stoneoakbh.com/services/crisis-support)
+## Guides
+- [Does online therapy work?](https://stoneoakbh.com/blog/does-online-therapy-work)
+- [Does insurance cover online therapy?](https://stoneoakbh.com/blog/does-insurance-cover-online-therapy)
+- [How much does therapy cost?](https://stoneoakbh.com/blog/how-much-does-therapy-cost)
+- [How to find the right therapist](https://stoneoakbh.com/blog/how-to-find-the-right-therapist)
+- [What happens in your first therapy session](https://stoneoakbh.com/blog/what-happens-in-your-first-therapy-session)
+- [How do I know if my child needs therapy?](https://stoneoakbh.com/blog/signs-your-child-may-need-behavioral-health-support)
+- [Why won't my teenager talk to me?](https://stoneoakbh.com/blog/why-wont-my-teenager-talk-to-me)
+- [Why am I anxious when everything is fine?](https://stoneoakbh.com/blog/why-am-i-anxious-when-everything-is-fine)
+- [What is targeted case management?](https://stoneoakbh.com/blog/what-is-targeted-case-management)
+- [All resources](https://stoneoakbh.com/blog)
 
-Each service is subject to assessment, eligibility, clinical fit, coverage, authorization, telehealth appropriateness, and availability. Stone Oak does not provide in-person services or emergency care.
+## More
+- [About, leadership, mission and values](https://stoneoakbh.com/about)
+- [Service area](https://stoneoakbh.com/service-area)
+- [FAQs](https://stoneoakbh.com/faq)
 
-## Insurance
-Stone Oak accepts Aetna, Cigna, Blue Cross Blue Shield, and Medicaid, subject to benefit verification, network status, authorization, eligibility, clinical fit, and service availability.
-
-## Practice registry information
-- Legal name: STONEOAK BEHAVIORAL HEALTH LLC
-- Organization NPI: 1336096387
-- NPI status: Active organization record
-- Registered taxonomy: Community/Behavioral Health (251S00000X)
-- Authorized official: Tamar Batton, RN, Owner
-- Official record: https://npiregistry.cms.hhs.gov/provider-view/1336096387
-
-An NPI identifies the organization in the federal registry; it does not, by itself, validate professional licensure or credentialing.
-
-## Service area
-Stone Oak is based in Houston and serves eligible clients across Texas exclusively through secure telehealth. Stone Oak does not provide in-person services.
-
-## Important safety information
-Stone Oak Behavioral Health is not an emergency department. For immediate danger, call 911. In the United States, call or text 988 for the Suicide & Crisis Lifeline.
+## Safety
+StoneOak's website forms and voicemail are for routine inquiries. If you or someone else is in immediate danger, call 911. You can also call or text 988 (Suicide & Crisis Lifeline).

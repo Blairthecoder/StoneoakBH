@@ -7,7 +7,7 @@ export function generateStaticParams() { return services.map(({ slug }) => ({ sl
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const service = services.find((item) => item.slug === slug);
-  return service ? { title: `${service.title} Intake`, description: `Begin secure intake for ${service.title} with Stone Oak Behavioral Health.`, alternates: { canonical: `/start/service/${slug}` } } : {};
+  return service ? { title: `${service.title} Intake`, description: `Begin secure intake for ${service.title} with StoneOak Behavioral Health.`, alternates: { canonical: `/start/service/${slug}` } } : {};
 }
 
 export default async function ServiceIntakePage({ params }) {

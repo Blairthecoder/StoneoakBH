@@ -1,40 +1,115 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import CTA from "@/components/CTA";
 import PageHero from "@/components/PageHero";
-import { services, site } from "@/lib/site";
-import { serviceDetails } from "@/lib/serviceDetails";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import FaqList from "@/components/FaqList";
+import JsonLd from "@/components/JsonLd";
+import { faqSchema, orgId } from "@/lib/schema";
+import RelatedPosts from "@/components/RelatedPosts";
+import ProofStrip from "@/components/ProofStrip";
+import { postsForService } from "@/lib/blog";
+import { getService, programs, services, site } from "@/lib/site";
 
 export function generateStaticParams() { return services.map(({ slug }) => ({ slug })); }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const service = services.find(item => item.slug === slug);
-  const details = serviceDetails[slug];
+  const service = getService(slug);
   if (!service) return {};
-  return { title: `${service.title} by Telehealth in Texas`, description: details?.seoDescription || `${service.short} Available by secure telehealth from our Houston-based team.`, alternates: { canonical: `/services/${slug}` } };
+  return {
+    title: service.metaTitle,
+    description: service.metaDescription,
+    alternates: { canonical: `/services/${slug}` },
+    openGraph: { title: `${service.metaTitle} | StoneOak`, description: service.metaDescription, url: `${site.url}/services/${slug}`, images: [{ url: service.image, alt: service.imageAlt }] },
+  };
 }
 
 export default async function ServiceDetail({ params }) {
   const { slug } = await params;
-  const service = services.find(item => item.slug === slug);
+  const service = getService(slug);
   if (!service) notFound();
-  const details = serviceDetails[slug];
-  const relatedServices = services.filter(item => item.slug !== slug).slice(0, 3);
-  const schema = { "@context": "https://schema.org", "@type": "Service", name: service.title, alternateName: service.plainTitle, description: service.short, provider: { "@id": `${site.url}/#organization` }, areaServed: "Texas", availableChannel: { "@type": "ServiceChannel", serviceUrl: `${site.url}/start/service/${service.slug}`, serviceLocation: { "@type": "VirtualLocation", url: site.url } }, url: `${site.url}/services/${service.slug}` };
-  const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: details.faqs.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) };
+  const related = service.related.map(getService).filter(Boolean);
+  const guides = postsForService(service.slug);
+  const isCounseling = service.program === "counseling";
+  const program = programs[service.program];
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": ["Service", "MedicalTherapy"],
+    name: service.title,
+    serviceType: service.title,
+    description: service.intro,
+    provider: { "@id": orgId },
+    areaServed: isCounseling ? [{ "@type": "State", name: "Texas" }] : site.areaServed.filter((n) => n !== "Texas").map((name) => ({ "@type": "Place", name })),
+    ...(service.slug === "psychosocial-rehabilitation" ? { audience: { "@type": "PeopleAudience", suggestedMinAge: 18 } } : {}),
+    availableChannel: isCounseling
+      ? { "@type": "ServiceChannel", name: "Online counseling (secure video)", serviceUrl: `${site.url}/contact`, servicePhone: site.phoneE164, serviceLocation: { "@type": "VirtualLocation", url: `${site.url}/telehealth` } }
+      : { "@type": "ServiceChannel", name: program.delivery, serviceUrl: `${site.url}/community-services`, servicePhone: site.phoneE164 },
+    url: `${site.url}/services/${service.slug}`,
+  };
   return (
     <>
-      <PageHero eyebrow={`${service.title} · Texas Telehealth`} title={service.plainTitle} intro={`${service.plainDescription} Stone Oak calls this service ${service.title}. Care is delivered through secure telehealth; in-person appointments are not available.`} />
-      <section className="section"><div className="shell service-detail-grid"><div><p className="eyebrow">What This Service Can Include</p><h2>Support Shaped Around Individual Goals</h2><ul className="large-check-list">{service.bullets.map(item => <li key={item}>{item}</li>)}</ul></div><aside className="info-card"><h2>Start With Eligibility</h2><p>Service fit depends on assessment, current needs, coverage, authorization, and availability in your area.</p><Link className="button" href={`/start/service/${service.slug}`}>Begin Secure Intake</Link><Link className="text-link" href="/contact">Ask a Question →</Link></aside></div></section>
-      <section className="section soft-section"><div className="shell service-overview"><div><p className="eyebrow">In Plain Language</p><h2>What Does “{service.title}” Actually Mean?</h2></div><div>{details.overview.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div></div></section>
-      <section className="section"><div className="shell"><div className="section-heading centered"><p className="eyebrow">When It May Help</p><h2>Reasons Families Explore This Service</h2></div><ul className="service-needs-grid">{details.helpWith.map(item => <li key={item}>{item}</li>)}</ul></div></section>
-      <section className="section service-process-section"><div className="shell"><div className="section-heading centered"><p className="eyebrow">What to Expect</p><h2>A Clear, Collaborative Process</h2></div><div className="service-process-grid">{details.steps.map(([title, text], index) => <article key={title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{text}</p></article>)}</div><p className="service-fit-note"><strong>Important Fit Information</strong>{details.fitNote}</p></div></section>
-      <section className="section service-faq-section"><div className="shell service-faq-grid"><div><p className="eyebrow">Service Questions</p><h2>What Families Often Ask</h2><p>These answers explain the service in general. Intake and assessment determine what is appropriate for each person.</p></div><div className="accordion-list">{details.faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></div></section>
-      <section className="section"><div className="shell"><div className="section-heading split-heading"><div><p className="eyebrow">Related Support</p><h2>Other Situations We Can Help You Explore</h2></div><Link className="text-link" href="/services">View All Support Options →</Link></div><div className="related-service-grid">{relatedServices.map(item => <Link className="related-service-card" href={`/services/${item.slug}`} key={item.slug}><span>{item.title}</span><strong>{item.plainTitle}</strong><small>See How This Support Works →</small></Link>)}</div></div></section>
+      <Breadcrumbs items={[["Services", "/services"], [service.title, `/services/${service.slug}`]]} />
+      <PageHero eyebrow={service.eyebrow} title={isCounseling ? `Online ${service.title} in Texas` : `${service.title} in Houston`} intro={service.intro} />
+      <section className="section">
+        <div className="shell service-detail-grid">
+          <div>
+            <p className="eyebrow">What This Service Can Include</p>
+            <h2>Support Shaped Around Individual Goals</h2>
+            <ul className="large-check-list">{service.bullets.map((item) => <li key={item}>{item}</li>)}</ul>
+            <h2 className="subhead">Who {service.title} May Help</h2>
+            <ul className="check-list">{service.whoFor.map((item) => <li key={item}>{item}</li>)}</ul>
+            <h2 className="subhead">{isCounseling ? "How Online Counseling Works" : "Where Services Happen"}</h2>
+            <p>{service.telehealth}</p>
+            {isCounseling
+              ? <div className="tele-note"><strong>Online counseling</strong><p>StoneOak counseling is provided by secure video for clients located anywhere in Texas. No wait list, and a free consultation is available. <Link className="inline-link" href="/telehealth">See how online counseling works</Link></p></div>
+              : <div className="tele-note"><strong>Medicaid community service, opening soon</strong><p>Community services are opening for eligible individuals in <Link className="inline-link" href="/service-area">Greater Houston</Link>. They work with {program.coverage}. Ask about eligibility and availability. <Link className="inline-link" href="/community-services">About community services</Link></p></div>}
+          </div>
+          <aside className="info-card">
+            <Image className="rounded-image" src={service.image} alt={service.imageAlt} width={640} height={480} sizes="(max-width: 760px) 100vw, 380px" />
+            <h2>{isCounseling ? "Ask about counseling" : "Ask about eligibility"}</h2>
+            <p>{isCounseling ? "Ask about a free consultation. We verify Aetna, Cigna, and BCBS of Texas benefits before you start." : "Community services have a separate eligibility process. Our team will explain the steps and current availability."}</p>
+            <Link className="button" href={isCounseling ? "/telehealth#request" : `/start/service/${service.slug}`}>{isCounseling ? "Ask about counseling" : "Ask about eligibility"}</Link>
+            {isCounseling ? <Link className="button button-outline" href="/insurance#verify">Verify My Insurance</Link> : <Link className="button button-outline" href="/refer-a-client">Refer Someone</Link>}
+            <a className="text-link" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
+          </aside>
+        </div>
+      </section>
+      <section className="section soft-section">
+        <div className="shell">
+          <div className="section-heading centered"><p className="eyebrow">How It Works</p><h2>How {service.title} Works at StoneOak</h2></div>
+          <ol className="how-grid">
+            {service.howItWorks.map(([title, text], i) => <li key={title}><span>{i + 1}</span><h3>{title}</h3><p>{text}</p></li>)}
+          </ol>
+        </div>
+      </section>
+      {isCounseling && <ProofStrip compact title="Why clients choose StoneOak" />}
+      <section className="section">
+        <div className="shell two-column">
+          <div><p className="eyebrow">What to Expect</p><h2>What You Can Expect</h2>{service.expect.map((p) => <p key={p}>{p}</p>)}</div>
+          <div><p className="eyebrow">Potential Benefits</p><h2 className="h3-size">How {service.title} May Help</h2><ul className="large-check-list single">{service.benefits.map((b) => <li key={b}>{b}</li>)}</ul><p className="note">Every person is different. Goals and progress are reviewed together and are not guaranteed.</p></div>
+        </div>
+      </section>
+      <section className="section">
+        <div className="shell faq-grid">
+          <div><p className="eyebrow">Common Questions</p><h2>{service.title} FAQs</h2><p>Have a question that is not answered here? <Link className="text-link" href="/contact">Contact our team</Link>.</p></div>
+          <FaqList items={service.faqs} />
+        </div>
+      </section>
+      <section className="section soft-section">
+        <div className="shell">
+          <div className="section-heading centered"><p className="eyebrow">Related Services</p><h2>Services Often Paired With {service.title}</h2></div>
+          <div className="intake-link-grid">
+            {related.map((r) => <Link className="intake-link-card" key={r.slug} href={`/services/${r.slug}`}><span>{r.eyebrow}</span><strong>{r.title}</strong><small>Learn More</small></Link>)}
+            <Link className="intake-link-card" href="/find-care"><span>Not sure?</span><strong>Find the Right Support</strong><small>Take the 1-minute guide</small></Link>
+          </div>
+        </div>
+      </section>
+      <RelatedPosts posts={guides} eyebrow={`${service.title} Guides`} title={`Learn More About ${service.title}`} intro="Plain-language articles from our team to help you prepare and decide on next steps." />
       <CTA />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <JsonLd data={schema} />
+      <JsonLd data={faqSchema(service.faqs)} />
     </>
   );
 }

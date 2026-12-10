@@ -1,10 +1,21 @@
 import CTA from "@/components/CTA";
 import PageHero from "@/components/PageHero";
-import { faqs } from "@/lib/site";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import FaqSearch from "@/components/FaqSearch";
+import JsonLd from "@/components/JsonLd";
+import { faqSchema } from "@/lib/schema";
+import FaqList from "@/components/FaqList";
+import { faqs, myths } from "@/lib/site";
 
-export const metadata = { title: "Behavioral Health FAQs", description: "Answers about Stone Oak telehealth services, insurance, eligibility, assessments, and how to begin care in Texas.", alternates: { canonical: "/faq" } };
+export const metadata = { title: "Online Counseling FAQs: Insurance & Cost", description: "Answers about StoneOak online counseling: insurance, cost, free consultation, no wait list, who we serve, faith, privacy, and Medicaid community services.", alternates: { canonical: "/faq" } };
 
 export default function FAQPage() {
-  const schema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
-  return <><PageHero eyebrow="Frequently Asked Questions" title="Clear Answers for the First Step" intro="Learn about telehealth delivery, eligibility, insurance, assessments, and what to do during an emergency." /><section className="section"><div className="shell narrow accordion-list large">{faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></section><CTA /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} /></>;
+  return <>
+    <Breadcrumbs items={[["FAQs", "/faq"]]} />
+    <PageHero eyebrow="Frequently Asked Questions" title="Answers Before You Start" intro="Starting counseling can bring questions. These answers help you feel informed and confident about reaching out to our team." />
+    <section className="section"><div className="shell narrow"><FaqSearch items={faqs} /></div></section>
+    <section className="section soft-section"><div className="shell faq-grid"><div><p className="eyebrow">Myths vs. Facts</p><h2>Common Myths About Counseling</h2></div><FaqList items={myths.map(([m, f]) => [m, f])} /></div></section>
+    <CTA />
+    <JsonLd data={faqSchema(faqs)} />
+  </>;
 }

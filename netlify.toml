@@ -27,3 +27,192 @@
 
 [context.deploy-preview.environment]
   NEXT_PUBLIC_DEPLOY_CONTEXT = "preview"
+
+# Legacy WordPress URLs -> new site (single-hop 301). Trailing-slash variants are matched by Netlify.
+[[redirects]]
+  from = "/about-us"
+  to = "/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/values"
+  to = "/about#values"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/owners"
+  to = "/about#owners"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/intake-form"
+  to = "/start"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/faqs"
+  to = "/faq"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact-us"
+  to = "/contact"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy-policy"
+  to = "/privacy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cookies-policy"
+  to = "/privacy#cookies"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/terms-conditions"
+  to = "/terms"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/hello-world"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/category/*"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/author/*"
+  to = "/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/feed"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/feed/*"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/comments/feed"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/wp-sitemap.xml"
+  to = "/sitemap.xml"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/wp-sitemap-*"
+  to = "/sitemap.xml"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sitemap_index.xml"
+  to = "/sitemap.xml"
+  status = 301
+  force = true
+
+# Intake-form restructure (Dec 2026): retired service slugs, insurance paths and posts
+[[redirects]]
+  from = "/services/counseling-services"
+  to = "/services/adult-counseling"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/counseling-services/"
+  to = "/services/adult-counseling"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/behavioral-health-assessments"
+  to = "/services"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/behavioral-health-assessments/"
+  to = "/services"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/crisis-support"
+  to = "/services"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/crisis-support/"
+  to = "/services"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/start/service/counseling-services"
+  to = "/start/service/adult-counseling"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/start/service/behavioral-health-assessments"
+  to = "/start"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/start/service/crisis-support"
+  to = "/start"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/start/insurance/texas-childrens-health-plan"
+  to = "/start"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/what-to-expect-child-behavioral-health-assessment"
+  to = "/blog/what-happens-in-your-first-therapy-session"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/follow-up-care-after-a-mental-health-crisis"
+  to = "/blog/how-to-help-a-child-in-a-behavioral-health-crisis"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/does-texas-medicaid-cover-telehealth-behavioral-health"
+  to = "/blog/does-insurance-cover-online-therapy"
+  status = 301
+  force = true
+
