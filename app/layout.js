@@ -33,7 +33,7 @@ export const metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
 };
 
-export const viewport = { themeColor: "#355e3b" };
+export const viewport = { themeColor: "#355e3b", colorScheme: "light only" };
 
 export default function RootLayout({ children }) {
   return (

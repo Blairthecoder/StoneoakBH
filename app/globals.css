@@ -671,7 +671,7 @@ p { line-height: 1.7; }
 /* Page heroes (inner pages) */
 .page-hero { padding: 56px 0 60px; background: var(--cream); border-bottom: 1px solid rgba(31,58,40,.06); }
 .page-hero .eyebrow { color: var(--terracotta-text); }
-.page-hero h1 { font-size: clamp(2.2rem, 4vw, 3.3rem); max-width: 860px; margin-inline: auto; }
+.page-hero h1 { font-size: clamp(2.2rem, 4vw, 3.3rem); max-width: 860px; margin-inline: 0; }
 .page-hero .lede { max-width: 720px; font-size: 1.1rem; }
 
 /* CTA band */
@@ -702,7 +702,7 @@ p { line-height: 1.7; }
   .section-heading.centered { margin-bottom: 34px; }
   .crisis-bar { font-size: .72rem; }
   .crisis-inner { min-height: 0; padding-block: 6px; text-align: center; }
-  .crisis-inner span + span { display: none; }
+  .crisis-inner span + span { display: block; }
   .editorial-hero { min-height: 0; }
   .editorial-hero-image { opacity: .35; }
   .editorial-hero-overlay { background: linear-gradient(180deg, rgba(248,241,228,.9) 0%, rgba(248,241,228,.96) 100%); }
@@ -848,4 +848,21 @@ select { cursor: pointer; }
   .proof-head { flex-direction: column; align-items: start; }
   .proof-grid { grid-template-columns: 1fr; }
   .care-path-section { padding-top: 48px; }
+}
+
+/* v4 legibility: readable minimum sizes, no forced dark mode, visible placeholders */
+:root { color-scheme: light only; }
+.crisis-bar { font-size: .875rem; }
+.eyebrow, .eyebrow.small { font-size: .875rem; }
+.button-square { font-size: .9rem; }
+.hero-card span, .form-note, .footer-note, .footer-bottom, .credentials-source p { font-size: .875rem; }
+.insurance-card span, .insurance-card small, .intake-link-card span, .intake-link-card small,
+.nav-dropdown-label, .nav-dropdown-panel a.nav-dropdown-label { font-size: .8125rem; letter-spacing: .02em; text-transform: none; }
+.credentials-facts dt { font-size: .875rem; }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+.contact-form label, .lead-form label { font-size: .95rem; }
+.page-hero .lede, .section-heading p { max-width: 68ch; }
+@media (max-width: 760px) {
+  .crisis-bar { font-size: .8125rem; line-height: 1.45; }
+  .crisis-inner { padding-block: 7px; }
 }
