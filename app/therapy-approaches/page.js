@@ -28,6 +28,7 @@ export default function TherapyApproachesPage() {
                   <h2>{a.title}</h2>
                   <p className="approach-summary">{a.summary}</p>
                   <p>{a.detail}</p>
+                  {a.post && <Link className="text-link" href={`/blog/${a.post}`}>Read the research on {a.short}</Link>}
                 </div>
                 <div className="approach-helps">
                   <h3>Often used for</h3>

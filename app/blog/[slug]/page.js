@@ -117,6 +117,12 @@ export default async function BlogPost({ params }) {
                 <div className="button-row"><Link className="button" href="/telehealth#request">Ask about counseling</Link></div>
               </aside>
             )}
+            {post.sources?.length > 0 && (
+              <section className="article-sources">
+                <h2>Sources</h2>
+                <ol>{post.sources.map((s) => <li key={s}>{s.split(/(https?:\/\/\S+)/).map((part, i) => /^https?:/.test(part) ? <a key={i} href={part} target="_blank" rel="noreferrer">{part}</a> : part)}</li>)}</ol>
+              </section>
+            )}
             {post.faqs?.length > 0 && (
               <section className="article-faqs">
                 <h2>Frequently Asked Questions</h2>
