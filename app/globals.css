@@ -935,3 +935,23 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   .crisis-inner .crisis-long { display: none; }
   .crisis-inner .crisis-short { display: block; }
 }
+
+/* Health & Wellness logo + nav with Therapy Approaches */
+.brand { width: 250px; }
+.footer-logo { width: 240px; filter: none; opacity: 1; }
+.crisis-phone a { font-weight: 700; color: white; }
+@media (max-width: 1280px) { .brand { width: 210px; } .desktop-nav { gap: 16px; font-size: .85rem; } }
+@media (max-width: 760px) { .brand { width: 190px; } }
+.brand { flex-shrink: 0; }
+.crisis-inner span { white-space: nowrap; }
+@media (max-width: 1180px) { .brand { width: 180px; } .desktop-nav { gap: 14px; font-size: .82rem; } .desktop-cta { padding-inline: 16px; } }
+@media (max-width: 760px) { .crisis-inner span { white-space: normal; } .brand { width: 190px; } }
+
+@media (max-width: 1100px) {
+  .desktop-nav { display: none; }
+  .mobile-menu { display: block; position: relative; }
+  .mobile-menu nav { position: absolute; right: 0; top: 52px; min-width: 260px; display: grid; padding: 8px; background: white; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+  .mobile-menu nav .mobile-nav-cta { margin-top: 6px; color: white; background: var(--teal); border-radius: var(--radius); text-align: center; font-weight: 600; }
+  .mobile-menu nav a { padding: 10px 12px; }
+}
+@media (min-width: 1181px) { .nav-wrap { gap: 20px; } .desktop-nav { gap: 20px; } .brand { width: 236px; } }
