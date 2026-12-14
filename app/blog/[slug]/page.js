@@ -13,32 +13,11 @@ import { getService, site } from "@/lib/site";
 export function generateStaticParams() { return posts.map(({ slug }) => ({ slug })); }
 
 // Shorter SERP titles where the on-page headline runs past ~60 characters.
-const SEO_TITLES = {
-  "choosing-behavioral-health-services-houston": "Choosing Counseling or Support Services in Houston",
-  "assessment-counseling-case-management-differences": "Therapy vs. Skills Training vs. Case Management",
-  "using-insurance-for-behavioral-health-care": "Using Insurance for Counseling in Texas: A Guide",
-  "emotional-regulation-skills-for-kids": "Emotional Regulation Skills for Kids | StoneOak",
-  "telehealth-skills-training-at-home": "Skills Training at Home for Kids | StoneOak",
-  "coordinating-child-care-with-school-and-providers": "Coordinating Your Child’s Care With School",
-  "preparing-for-your-first-counseling-session": "Preparing Your Child for Their First Counseling Session",
-  "what-is-psychosocial-rehabilitation": "What Is Psychosocial Rehabilitation (PSR)?",
-  "building-daily-living-and-social-skills": "Building Daily Living and Social Skills | StoneOak",
-  "how-to-help-a-child-in-a-behavioral-health-crisis": "How to Help a Child in a Mental Health Crisis",
-  "benefits-of-telehealth-behavioral-health": "6 Benefits of Online Counseling for Texas Families",
-  "what-is-targeted-case-management": "What Is Targeted Case Management? Texas Guide",
-  "texas-medicaid-behavioral-health-services": "Medicaid Community Services in Houston | StoneOak",
-  "telehealth-counseling-for-kids-and-teens": "Online Counseling for Kids and Teens | StoneOak",
-  "how-much-does-therapy-cost": "How Much Does Therapy Cost in Texas? | StoneOak",
-  "individual-vs-family-counseling": "Individual vs. Family Counseling | StoneOak",
-  "how-telehealth-behavioral-health-works-in-texas": "How Online Counseling Works in Texas | StoneOak",
-  "act-for-stress-and-overwhelm": "ACT Therapy for Stress and Overwhelm | StoneOak",
-};
-
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
-  const seoTitle = SEO_TITLES[slug] || post.title;
+  const seoTitle = post.seoTitle || post.title;
   return {
     title: seoTitle.length > 50 || seoTitle.includes("StoneOak") ? { absolute: seoTitle } : seoTitle,
     description: post.description,

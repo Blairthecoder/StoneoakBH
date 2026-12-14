@@ -1,0 +1,62 @@
+{
+  "home": {
+    "eyebrow": "Houston-based, online counseling anywhere in Texas",
+    "title": "Online Counseling for Children, Teens & Adults in Houston and Across Texas",
+    "intro": "Meet a StoneOak clinician by secure video from home. No commute, no waiting room, and no wait list. Aetna, Cigna, and Blue Cross Blue Shield of Texas accepted, with a free consultation to help you get started."
+  },
+  "services": {
+    "eyebrow": "Our Services",
+    "title": "Online Counseling and Community Services",
+    "intro": "StoneOak offers online counseling for children, teens, and adults located anywhere in Texas. Medicaid community services are available to eligible individuals in Greater Houston."
+  },
+  "telehealth": {
+    "eyebrow": "Online Counseling Across Texas",
+    "title": "Online Counseling in Texas for Children, Teens, and Adults",
+    "intro": "Meet a StoneOak clinician by secure video from anywhere in Texas. No commute, no waiting room, and no wait list. Aetna, Cigna, and Blue Cross Blue Shield of Texas accepted."
+  },
+  "insurance": {
+    "eyebrow": "Insurance & Payment",
+    "title": "Insurance for Online Counseling in Texas",
+    "intro": "StoneOak counseling accepts Aetna, Cigna, and Blue Cross Blue Shield of Texas. Ask about additional payment options and a free consultation. Medicaid applies to community services through a separate eligibility process."
+  },
+  "therapyApproaches": {
+    "eyebrow": "Therapy Approaches",
+    "title": "Research-Supported Approaches, Matched to You",
+    "intro": "StoneOak clinicians draw on established, research-supported methods, including CBT, TI-CBT, DBT, ACT, and neurodivergent-affirming care. Online sessions are available in English and Spanish for children, teens, and adults in Texas."
+  },
+  "about": {
+    "eyebrow": "About StoneOak",
+    "title": "Sow the Seed. Cultivate Hope.",
+    "intro": "A Houston-based practice offering online counseling for children, teens, and adults across Texas, and community services for eligible individuals in Greater Houston."
+  },
+  "faq": {
+    "eyebrow": "Frequently Asked Questions",
+    "title": "Answers Before You Start",
+    "intro": "Starting counseling can bring questions. These answers help you feel informed and confident about reaching out to our team."
+  },
+  "contact": {
+    "eyebrow": "Contact StoneOak",
+    "title": "Support for Your Next Step",
+    "intro": "Ask about online counseling or a free consultation, learn about community services, or refer someone. We currently have no wait list for counseling."
+  },
+  "communityServices": {
+    "eyebrow": "Community services",
+    "title": "Medicaid Community Services in Greater Houston",
+    "intro": "Case management, skills development, and psychosocial rehabilitation for Medicaid-eligible individuals. Delivered at home, in the community, or by telehealth, as applicable. Ask about eligibility and availability."
+  },
+  "serviceArea": {
+    "eyebrow": "Service Area",
+    "title": "Rooted in Houston, Counseling Across Texas",
+    "intro": "StoneOak is based in Houston. Online counseling is available to clients located anywhere in Texas, and community services are available to eligible individuals in Greater Houston."
+  },
+  "blog": {
+    "eyebrow": "StoneOak Resources",
+    "title": "Answers to the Questions People Ask Most",
+    "intro": "Practical, plain-language guides on online therapy, cost and insurance, anxiety, parenting, and community services, organized by topic."
+  },
+  "referral": {
+    "eyebrow": "For Community Partners",
+    "title": "Refer Someone to StoneOak",
+    "intro": "We welcome referrals from schools, healthcare providers, case managers, community organizations, and family advocates for online counseling or Medicaid community services. A member of our team will follow up during business hours."
+  }
+}

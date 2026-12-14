@@ -1,3 +1,4 @@
+import { pages } from "@/lib/pages";
 import { therapyApproaches } from "@/lib/approaches";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,10 +25,10 @@ export default function Home() {
         <div className="editorial-hero-overlay" />
         <div className="shell editorial-hero-inner">
           <div className="editorial-hero-copy">
-            <p className="eyebrow">Houston-based, online counseling anywhere in Texas</p>
+            <p className="eyebrow">{pages.home.eyebrow}</p>
             <span className="eyebrow-rule" aria-hidden="true" />
-            <h1>Online Counseling for Children, Teens &amp; Adults in Houston and Across Texas</h1>
-            <p className="lede">Meet a StoneOak clinician by secure video from home. No commute, no waiting room, and no wait list. Aetna, Cigna, and Blue Cross Blue Shield of Texas accepted, with a free consultation to help you get started.</p>
+            <h1>{pages.home.title}</h1>
+            <p className="lede">{pages.home.intro}</p>
             <div className="button-row">
               <Link className="button button-square" href="/telehealth#request">Ask about counseling</Link>
               <Link className="button button-square button-ghost-light" href="#care-path">Find your care path</Link>

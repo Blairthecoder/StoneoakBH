@@ -1,0 +1,56 @@
+{
+  "order": 30,
+  "slug": "trauma-informed-cbt-for-children-and-teens",
+  "title": "Trauma-Informed CBT for Children and Teens",
+  "description": "How trauma-informed CBT supports children and teens after difficult experiences, what research supports it, and how parents are involved.",
+  "category": "Therapy Approaches",
+  "date": "2026-12-14",
+  "readTime": "6 Minute Read",
+  "keyword": "trauma-informed CBT for children and teens",
+  "service": "child-teen-counseling",
+  "topic": "approaches",
+  "intro": "After a frightening or painful experience, children can show it through sleep problems, anger, withdrawal, or worry. Trauma-informed CBT (TI-CBT) pairs cognitive behavioral skills with an understanding of how trauma affects the mind and body.",
+  "sections": [
+    {
+      "heading": "What Trauma-Informed CBT Looks Like",
+      "paragraphs": [
+        "Care begins with safety, trust, and pacing set by the child. Sessions teach coping and relaxation skills, help children name feelings, and, when ready, gradually talk through what happened. Caregivers learn the same skills so support continues at home.",
+        "The most widely studied model in this family is trauma-focused CBT (TF-CBT), developed for children and teens ages 3 to 18 and their caregivers (Cohen et al., 2017). See our [therapy approaches](/therapy-approaches#ti-cbt) page for how StoneOak describes it."
+      ]
+    },
+    {
+      "heading": "What the Research Says",
+      "paragraphs": [
+        "Randomized trials of TF-CBT show reductions in post-traumatic stress, depression, and behavior problems in children and adolescents, along with improved caregiver support (Cohen et al., 2017).",
+        "For adults with PTSD, the American Psychological Association's clinical practice guideline strongly recommends cognitive behavioral therapies, including cognitive processing therapy and prolonged exposure (American Psychological Association, 2017). If an adult in the family is also coping with past trauma, read [how childhood trauma affects adults](/blog/how-childhood-trauma-affects-adults)."
+      ]
+    },
+    {
+      "heading": "How Parents Help",
+      "paragraphs": [
+        "Caregivers practice skills alongside the child, learn how to respond to difficult behavior, and help the child feel safe. For ideas you can use today, see [emotional regulation skills for kids](/blog/emotional-regulation-skills-for-kids) and [how to help a child in a crisis](/blog/how-to-help-a-child-in-a-behavioral-health-crisis).",
+        "If you are unsure whether what you are seeing needs support, [signs your child may need support](/blog/signs-your-child-may-need-behavioral-health-support) can help you decide."
+      ]
+    },
+    {
+      "heading": "Getting Started Online",
+      "paragraphs": [
+        "Many children find it easier to open up at home. [Telehealth counseling for kids and teens](/blog/telehealth-counseling-for-kids-and-teens) explains what a session looks like. Learn about [Child & Teen Counseling](/services/child-teen-counseling) at StoneOak."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Will my child have to describe what happened right away?",
+      "answer": "No. Skills and safety come first, and the pace is set with your child and your family."
+    },
+    {
+      "question": "Is TI-CBT the same as TF-CBT?",
+      "answer": "They are closely related. Trauma-informed CBT describes CBT delivered with attention to trauma. TF-CBT is a specific, structured model with a large research base. Your clinician will explain which methods they use."
+    }
+  ],
+  "sources": [
+    "Cohen, J. A., Mannarino, A. P., & Deblinger, E. (2017). Treating trauma and traumatic grief in children and adolescents (2nd ed.). Guilford Press.",
+    "American Psychological Association. (2017). Clinical practice guideline for the treatment of posttraumatic stress disorder (PTSD) in adults. https://www.apa.org/ptsd-guideline"
+  ]
+}

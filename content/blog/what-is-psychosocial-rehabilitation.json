@@ -1,0 +1,53 @@
+{
+  "order": 12,
+  "slug": "what-is-psychosocial-rehabilitation",
+  "title": "What Is Psychosocial Rehabilitation? Goals, Services, and Who Qualifies",
+  "seoTitle": "What Is Psychosocial Rehabilitation (PSR)?",
+  "description": "A plain-language guide to psychosocial rehabilitation: what it includes, how it differs from counseling, and who may qualify in Houston.",
+  "category": "Psychosocial Rehabilitation",
+  "date": "2026-12-07",
+  "readTime": "6 Minute Read",
+  "keyword": "what is psychosocial rehabilitation",
+  "service": "psychosocial-rehabilitation",
+  "intro": "Psychosocial rehabilitation, often called PSR, is a recovery-oriented service that helps people build the practical skills and confidence they need for everyday life.",
+  "sections": [
+    {
+      "heading": "What PSR Focuses On",
+      "paragraphs": [
+        "Common goals include symptom self-management, social and interpersonal skills, daily living routines, and participating more fully in school, work, or the community."
+      ]
+    },
+    {
+      "heading": "How It Differs From Counseling",
+      "paragraphs": [
+        "[Counseling](/services/adult-counseling) focuses on emotional healing and insight. PSR focuses on practical, real-world skills and is often provided in community settings where those skills are used."
+      ]
+    },
+    {
+      "heading": "Who May Qualify",
+      "paragraphs": [
+        "PSR may help adults managing ongoing mental health symptoms or working toward greater independence. Eligibility depends on Medicaid enrollment and program requirements."
+      ]
+    },
+    {
+      "heading": "Next Steps",
+      "paragraphs": [
+        "Learn more about [psychosocial rehabilitation](/services/psychosocial-rehabilitation) or read about [building daily living and social skills](/blog/building-daily-living-and-social-skills)."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is psychosocial rehabilitation covered by Medicaid in Texas?",
+      "answer": "PSR is a Medicaid community service for eligible adults with a separate eligibility process."
+    },
+    {
+      "question": "Where is psychosocial rehabilitation provided?",
+      "answer": "StoneOak community services are delivered at home, in the community, or by telehealth, as applicable. Ask about eligibility and availability."
+    },
+    {
+      "question": "How long does psychosocial rehabilitation last?",
+      "answer": "Length depends on goals and progress, which are reviewed regularly."
+    }
+  ]
+}

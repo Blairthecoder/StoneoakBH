@@ -1,0 +1,53 @@
+{
+  "order": 18,
+  "slug": "what-happens-in-your-first-therapy-session",
+  "title": "What Happens in Your First Therapy Session?",
+  "description": "What to expect in a first online therapy session, what your therapist may ask, and how to prepare so the appointment feels less uncertain.",
+  "category": "Adult Counseling",
+  "date": "2026-12-10",
+  "readTime": "5 Minute Read",
+  "keyword": "what happens in your first therapy session",
+  "service": "adult-counseling",
+  "intro": "Not knowing what to expect is one of the most common reasons people put off therapy. A first session is mostly a conversation. Your therapist wants to understand what brought you in and what you hope will change.",
+  "sections": [
+    {
+      "heading": "Before the Session",
+      "paragraphs": [
+        "After you [ask about counseling](/services/adult-counseling), our team explains next steps, verifies insurance when applicable, and shares a secure link for your online visit. Choose a private, quiet space and test your camera and microphone ahead of time."
+      ]
+    },
+    {
+      "heading": "What Your Therapist May Ask",
+      "paragraphs": [
+        "Expect questions about what is going on now, how long it has been happening, how it affects sleep, work, school, or relationships, and what support you already have. You decide how much to share, and it is fine to say you are not ready to talk about something yet.",
+        "Your therapist will also explain confidentiality and its limits, how sessions work online, and how often you may meet."
+      ]
+    },
+    {
+      "heading": "Setting Goals Together",
+      "paragraphs": [
+        "Toward the end of the first session, you and your therapist start to outline goals. These can be simple, such as sleeping better, worrying less, or communicating more calmly at home. Goals are reviewed and adjusted over time."
+      ]
+    },
+    {
+      "heading": "Questions You Can Ask",
+      "paragraphs": [
+        "It is okay to ask your therapist about their approach, what a typical session looks like, and how you will know if therapy is helping. Finding a good fit matters. Read [how to find the right therapist](/blog/how-to-find-the-right-therapist) for more."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How long is a first therapy session?",
+      "answer": "First sessions are often a little longer than follow-up visits. Our team will tell you what to expect when you schedule."
+    },
+    {
+      "question": "Do I have to talk about everything in the first session?",
+      "answer": "No. You choose what to share and when. Building trust takes time."
+    },
+    {
+      "question": "Can my first session be online?",
+      "answer": "Yes. StoneOak counseling is provided online for clients located anywhere in Texas."
+    }
+  ]
+}

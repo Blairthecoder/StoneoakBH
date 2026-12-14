@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>StoneOak Website Editor</title>
+  <script>window.CMS_MANUAL_INIT = true;</script>
+</head>
+<body>
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script>
+    // Deploy previews edit the working branch; the live site edits main.
+    var isPreview = location.hostname.indexOf("deploy-preview-") === 0;
+    CMS.init({
+      config: {
+        backend: {
+          name: "github",
+          repo: "Blairthecoder/StoneoakBH",
+          branch: isPreview ? "claude/intelligent-johnson-1vxo1x" : "main",
+          base_url: "https://api.netlify.com",
+          site_domain: "stoneoakbh.netlify.app",
+        },
+      },
+    });
+  </script>
+</body>
+</html>

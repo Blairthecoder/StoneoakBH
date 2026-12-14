@@ -1,0 +1,86 @@
+{
+  "faqs": [
+    {
+      "question": "How do I get started?",
+      "answer": "Ask about counseling by calling 281-504-7187 or sending a short inquiry. Here’s what happens next: our team follows up, matches you with a clinician, verifies your benefits, sends required forms, and confirms your appointment."
+    },
+    {
+      "question": "Is there a free consultation?",
+      "answer": "Yes. A free consultation is available. Call us or send an inquiry to ask."
+    },
+    {
+      "question": "Who do you serve?",
+      "answer": "Adults, adolescents, and children. Clients are matched with a clinician based on clinician availability and expertise. If you need care outside our scope, we help you identify appropriate next steps."
+    },
+    {
+      "question": "Is counseling online or in person?",
+      "answer": "Counseling is provided online by secure telehealth for clients located in Texas, so you can attend from home without a commute."
+    },
+    {
+      "question": "Does online therapy actually work?",
+      "answer": "Telehealth can be effective and convenient when clinically appropriate. Your clinician will check in about how it is going and adjust your plan as needed."
+    },
+    {
+      "question": "What insurance do you accept?",
+      "answer": "Counseling accepts Aetna, Cigna, and Blue Cross Blue Shield of Texas. Community services work with Texas Medicaid and managed care plans through a separate eligibility process. Ask about additional payment options."
+    },
+    {
+      "question": "How much does therapy cost?",
+      "answer": "Your cost depends on your plan and benefits. You enter your coverage information for verification before your first appointment, and we explain what you may owe. Ask about additional payment options."
+    },
+    {
+      "question": "Is there a wait list?",
+      "answer": "There is currently no wait list for counseling. Appointment times depend on clinician availability."
+    },
+    {
+      "question": "How do I find the right therapist?",
+      "answer": "Tell us what you are looking for. We match you with a clinician based on your needs and their availability and expertise, including faith considerations if you would like."
+    },
+    {
+      "question": "Do you offer faith-informed counseling?",
+      "answer": "Our values are informed by the Christian faith, and we welcome people of all beliefs and backgrounds. If you would like your faith considered in counseling, let us know so we can discuss a clinician match."
+    },
+    {
+      "question": "What languages do you offer?",
+      "answer": "Yes. StoneOak offers counseling in English and Spanish. Let us know your language preference when you reach out and we will match you with a clinician who can support you."
+    },
+    {
+      "question": "What happens during the first therapy session?",
+      "answer": "Your clinician gets to know you, talks through what brought you in, explains privacy and confidentiality, and sets goals with you."
+    },
+    {
+      "question": "What are community services?",
+      "answer": "Targeted case management, skills development training, and psychosocial rehabilitation for eligible individuals and families. Community services have a separate eligibility and Medicaid enrollment process. Ask about eligibility and availability."
+    },
+    {
+      "question": "Can a doctor, school, or agency refer someone?",
+      "answer": "Yes. Use our Refer Someone page. Please make sure the person or their parent or guardian knows about the referral."
+    },
+    {
+      "question": "Is my information private?",
+      "answer": "Yes. Client information is handled under HIPAA-compliant practices. Please do not send health details through the general contact form or email."
+    },
+    {
+      "question": "What should I do in an emergency?",
+      "answer": "StoneOak’s website forms and voicemail are for routine inquiries. If you or someone else is in immediate danger, call 911. For a mental health crisis, you can also call or text 988."
+    }
+  ],
+  "myths": [
+    {
+      "myth": "Myth: Therapy is only for people in crisis.",
+      "fact": "Counseling can be proactive, preventative, and supportive."
+    },
+    {
+      "myth": "Myth: Therapy is just paying someone to talk.",
+      "fact": "Therapy involves evidence-based interventions, skill development, and individualized treatment goals."
+    },
+    {
+      "myth": "Myth: Therapy, skills training, and case management are the same thing.",
+      "fact": "Each service serves a distinct purpose in supporting mental health and daily functioning."
+    },
+    {
+      "myth": "Myth: Virtual counseling is less effective than in-person counseling.",
+      "fact": "Telehealth can be effective and convenient when clinically appropriate."
+    }
+  ]
+}

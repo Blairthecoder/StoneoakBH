@@ -1,0 +1,53 @@
+{
+  "order": 15,
+  "slug": "texas-medicaid-behavioral-health-services",
+  "title": "Medicaid Community Services in Houston: How to Get Started",
+  "seoTitle": "Medicaid Community Services in Houston | StoneOak",
+  "description": "How Medicaid-eligible Houston families can ask about case management, skills development, and psychosocial rehabilitation, and what to have ready.",
+  "category": "Community Services",
+  "date": "2026-12-07",
+  "readTime": "5 Minute Read",
+  "keyword": "Medicaid community behavioral health services Houston",
+  "service": "targeted-case-management",
+  "intro": "StoneOak’s community services, including targeted case management, skills development training, and psychosocial rehabilitation, work with Texas Medicaid and managed care plans through a separate eligibility process.",
+  "sections": [
+    {
+      "heading": "Confirm Your Health Plan",
+      "paragraphs": [
+        "Most Texas Medicaid members are enrolled in a managed care health plan. Check your member ID card for the plan name and member services number."
+      ]
+    },
+    {
+      "heading": "Have These Ready",
+      "paragraphs": [
+        "Your Medicaid or health plan card, the primary care doctor’s contact information, and a short description of current concerns. Keep health details for the [secure intake form](/start) rather than email."
+      ]
+    },
+    {
+      "heading": "Verify Coverage and Authorization",
+      "paragraphs": [
+        "Some services require prior authorization. Community services have a separate eligibility process, and our team will explain the steps. [Ask about community services](/community-services) to get started."
+      ]
+    },
+    {
+      "heading": "Choose a Starting Point",
+      "paragraphs": [
+        "Start with our intake form. [Targeted case management](/services/targeted-case-management) can also help with Medicaid enrollment and connecting to resources. Read our full [insurance guide](/blog/using-insurance-for-behavioral-health-care)."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does StoneOak accept Texas Medicaid?",
+      "answer": "Community services work with Texas Medicaid and managed care plans through a separate eligibility process. Counseling currently accepts Aetna, Cigna, and BCBS of Texas."
+    },
+    {
+      "question": "Do I need a referral to use Medicaid for behavioral health?",
+      "answer": "Requirements vary by plan and service. Our team checks what your plan requires."
+    },
+    {
+      "question": "Are community services open now?",
+      "answer": "Community services are for eligible individuals in Greater Houston. Ask about eligibility and availability."
+    }
+  ]
+}

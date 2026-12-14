@@ -1,0 +1,51 @@
+{
+  "order": 4,
+  "slug": "using-insurance-for-behavioral-health-care",
+  "title": "Using Insurance for Behavioral Health Care: A Texas Family Guide",
+  "seoTitle": "Using Insurance for Counseling in Texas: A Guide",
+  "description": "Understand benefit verification, network status, authorization, and the questions to ask when using Aetna, Cigna, BCBS of Texas, or Medicaid for behavioral health care.",
+  "category": "Insurance",
+  "date": "2026-12-07",
+  "readTime": "6 Minute Read",
+  "keyword": "insurance for behavioral health Texas",
+  "service": null,
+  "topic": "insurance",
+  "intro": "Insurance terms can make the first step into care feel harder than it should. Knowing what to verify can help you understand possible costs and avoid assuming that an insurance logo guarantees coverage for every service.",
+  "sections": [
+    {
+      "heading": "Accepted Insurance Is the Beginning of Verification",
+      "paragraphs": [
+        "For counseling, StoneOak accepts Aetna, Cigna, and Blue Cross Blue Shield of Texas. Community services work with Texas Medicaid and managed care plans. Each plan has its own network, benefits, exclusions, authorization rules, and cost-sharing requirements. Those details are confirmed before enrollment.",
+        "Provide the member name, plan information, and requested service through the [secure intake process](/start). Wondering about cost? Read [how much does therapy cost](/blog/how-much-does-therapy-cost). Do not send policy numbers or protected health information through a general contact form or ordinary email."
+      ]
+    },
+    {
+      "heading": "Questions to Ask Your Health Plan",
+      "paragraphs": [
+        "Ask whether the provider and requested service are in network, whether prior authorization is required, whether telehealth is covered, and what deductible, copay, or coinsurance may apply.",
+        "It is also helpful to ask whether there are visit limits or different requirements for counseling, skills training, rehabilitation services, and case management."
+      ]
+    },
+    {
+      "heading": "What StoneOak Verifies",
+      "paragraphs": [
+        "The intake team reviews available benefit information, network status, authorization requirements, service fit, and availability. Final payment decisions are made by the health plan according to the member’s benefits and the claim.",
+        "If you are unsure where to begin, request a free [insurance verification](/insurance) and the team will explain the next step."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What insurance does StoneOak accept?",
+      "answer": "Counseling accepts Aetna, Cigna, and Blue Cross Blue Shield of Texas. Community services work with Texas Medicaid and managed care plans. Coverage is verified for each client."
+    },
+    {
+      "question": "Does having insurance guarantee coverage?",
+      "answer": "No. Benefits, network status, and authorization rules vary, so coverage is confirmed before services begin."
+    },
+    {
+      "question": "Is insurance verification free?",
+      "answer": "Yes. Request a free verification on our Insurance page or call 281-504-7187."
+    }
+  ]
+}

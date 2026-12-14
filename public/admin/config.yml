@@ -1,0 +1,166 @@
+# StoneOak website editor (Decap CMS). Changes are saved as drafts and go live when published.
+backend:
+  name: github
+  repo: Blairthecoder/StoneoakBH
+  branch: main
+  base_url: https://api.netlify.com
+  site_domain: stoneoakbh.netlify.app
+
+publish_mode: editorial_workflow
+site_url: https://stoneoakbh.com
+logo_url: /images/stoneoak-health-wellness-logo.png
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: blog
+    label: Blog Posts
+    label_singular: Blog Post
+    description: "Resources articles. Links use this format: [link text](/insurance). Publishing a change rebuilds the site in about 2 minutes."
+    folder: content/blog
+    format: json
+    extension: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: title
+    summary: "{{title}} ({{date}})"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title (page heading), widget: string }
+      - { name: slug, label: URL slug, widget: string, hint: "Lowercase words separated by hyphens. Changing this on a published post changes its URL; ask your developer to add a redirect." }
+      - { name: seoTitle, label: Google title, widget: string, required: false, hint: "About 50–60 characters. Leave blank to use the page title." }
+      - { name: description, label: Meta description, widget: text, hint: "About 140–155 characters. Shown in Google results." }
+      - { name: date, label: Publish date, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false }
+      - { name: readTime, label: Read time, widget: string, default: "5 Minute Read" }
+      - name: category
+        label: Category
+        widget: select
+        options: ["Adult Counseling", "Child & Teen Counseling", "Therapy Approaches", "Online Therapy", "Insurance", "Getting Started", "Community Services", "Case Management", "Skills Training", "Psychosocial Rehabilitation"]
+      - name: service
+        label: Related service page
+        widget: select
+        required: false
+        options:
+          - { label: Adult Counseling, value: adult-counseling }
+          - { label: Child & Teen Counseling, value: child-teen-counseling }
+          - { label: Targeted Case Management, value: targeted-case-management }
+          - { label: Skills Training, value: skills-training }
+          - { label: Psychosocial Rehabilitation, value: psychosocial-rehabilitation }
+      - name: topic
+        label: Topic group
+        widget: select
+        required: false
+        options:
+          - { label: Therapy Approaches, value: approaches }
+          - { label: Online Therapy, value: telehealth }
+          - { label: Insurance, value: insurance }
+      - { name: keyword, label: Target keyword, widget: string, required: false }
+      - { name: intro, label: Introduction, widget: text }
+      - name: sections
+        label: Sections
+        widget: list
+        summary: "{{fields.heading}}"
+        fields:
+          - { name: heading, label: Heading, widget: string }
+          - name: paragraphs
+            label: Paragraphs
+            widget: list
+            field: { name: paragraph, label: Paragraph, widget: text }
+      - name: faqs
+        label: FAQs
+        widget: list
+        required: false
+        summary: "{{fields.question}}"
+        fields:
+          - { name: question, label: Question, widget: string }
+          - { name: answer, label: Answer, widget: text }
+      - name: sources
+        label: Sources
+        widget: list
+        required: false
+        field: { name: source, label: Source citation, widget: text }
+      - { name: order, label: Sort order, widget: hidden, required: false }
+
+  - name: settings
+    label: Site Settings
+    editor: { preview: false }
+    files:
+      - name: business
+        label: Phone, Email & Hours
+        file: content/settings/business.json
+        fields:
+          - { name: phone, label: Phone, widget: string, hint: "Format: 281-504-7187" }
+          - { name: email, label: Email, widget: string }
+          - { name: hours, label: Hours, widget: string }
+          - { name: hoursNote, label: Hours note, widget: text }
+          - { name: responseTime, label: Response time message, widget: string }
+      - name: pages
+        label: Page Headings
+        file: content/settings/pages.json
+        fields:
+          - { name: home, label: Home, widget: object, collapsed: true, fields: [ { name: eyebrow, label: Small label, widget: string }, { name: title, label: Heading, widget: string }, { name: intro, label: Intro text, widget: text } ] }
+          - { name: services, label: Services, widget: object, collapsed: true, fields: [ { name: eyebrow, label: Small label, widget: string }, { name: title, label: Heading, widget: string }, { name: intro, label: Intro text, widget: text } ] }
+          - { name: telehealth, label: Online Counseling, widget: object, collapsed: true, fields: [ { name: eyebrow, label: Small label, widget: string }, { name: title, label: Heading, widget: string }, { name: intro, label: Intro text, widget: text } ] }
+          - { name: insurance, label: Insurance, widget: object, collapsed: true, fields: [ { name: eyebrow, label: Small label, widget: string }, { name: title, label: Heading, widget: string }, { name: intro, label: Intro text, widget: text } ] }
+          - { name: therapyApproaches, label: Therapy Approaches, widget: object, collapsed: true, fields: [ { name: eyebrow, label: Small label, widget: string }, { name: title, label: Heading, widget: string }, { name: intro, label: Intro text, widget: text } ] }
+          - { name: about, label: About, widget: object, collapsed: true, fields: [ { name: eyebrow, label: Small label, widget: string }, { name: title, label: Heading, widget: string }, { name: intro, label: Intro text, widget: text } ] }
+          - { name: faq, label: FAQ, widget: object, collapsed: true, fields: [ { name: eyebrow, label: Small label, widget: string }, { name: title, label: Heading, widget: string }, { name: intro, label: Intro text, widget: text } ] }
+          - { name: contact, label: Contact, widget: object, collapsed: true, fields: [ { name: eyebrow, label: Small label, widget: string }, { name: title, label: Heading, widget: string }, { name: intro, label: Intro text, widget: text } ] }
+          - { name: communityServices, label: Community Services, widget: object, collapsed: true, fields: [ { name: eyebrow, label: Small label, widget: string }, { name: title, label: Heading, widget: string }, { name: intro, label: Intro text, widget: text } ] }
+          - { name: serviceArea, label: Service Area, widget: object, collapsed: true, fields: [ { name: eyebrow, label: Small label, widget: string }, { name: title, label: Heading, widget: string }, { name: intro, label: Intro text, widget: text } ] }
+          - { name: blog, label: Resources, widget: object, collapsed: true, fields: [ { name: eyebrow, label: Small label, widget: string }, { name: title, label: Heading, widget: string }, { name: intro, label: Intro text, widget: text } ] }
+          - { name: referral, label: Refer Someone, widget: object, collapsed: true, fields: [ { name: eyebrow, label: Small label, widget: string }, { name: title, label: Heading, widget: string }, { name: intro, label: Intro text, widget: text } ] }
+      - name: faqs
+        label: FAQs & Myths
+        file: content/settings/faqs.json
+        fields:
+          - name: faqs
+            label: FAQ page questions
+            widget: list
+            summary: "{{fields.question}}"
+            fields:
+              - { name: question, label: Question, widget: string }
+              - { name: answer, label: Answer, widget: text }
+          - name: myths
+            label: Myths vs. facts
+            widget: list
+            summary: "{{fields.myth}}"
+            fields:
+              - { name: myth, label: Myth, widget: string }
+              - { name: fact, label: Fact, widget: text }
+      - name: insurance
+        label: Insurance Plans
+        file: content/settings/insurance.json
+        fields:
+          - name: plans
+            label: Plans
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Plan name, widget: string }
+              - { name: slug, label: ID, widget: string, hint: "Lowercase with hyphens, e.g. united-healthcare" }
+              - { name: scope, label: Applies to, widget: select, options: [ { label: Counseling, value: counseling }, { label: Community services, value: community } ] }
+              - { name: logo, label: Logo, widget: image, required: false }
+      - name: approaches
+        label: Therapy Approaches
+        file: content/settings/approaches.json
+        fields:
+          - name: approaches
+            label: Approaches
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Name, widget: string }
+              - { name: short, label: Short name, widget: string }
+              - { name: slug, label: ID, widget: string }
+              - { name: post, label: Related blog post slug, widget: string, required: false }
+              - { name: summary, label: One-line summary, widget: string }
+              - { name: detail, label: Description, widget: text }
+              - { name: helpsWith, label: Helps with, widget: list, field: { name: item, label: Item, widget: string } }
+          - name: faqs
+            label: Approach FAQs
+            widget: list
+            summary: "{{fields.question}}"
+            fields:
+              - { name: question, label: Question, widget: string }
+              - { name: answer, label: Answer, widget: text }

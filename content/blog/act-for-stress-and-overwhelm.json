@@ -1,0 +1,53 @@
+{
+  "order": 32,
+  "slug": "act-for-stress-and-overwhelm",
+  "title": "Acceptance and Commitment Therapy (ACT) for Stress and Overwhelm",
+  "seoTitle": "ACT Therapy for Stress and Overwhelm | StoneOak",
+  "description": "How ACT helps with chronic stress, worry, and feeling stuck, and what research says about its effectiveness.",
+  "category": "Therapy Approaches",
+  "date": "2026-12-14",
+  "readTime": "5 Minute Read",
+  "keyword": "acceptance and commitment therapy stress",
+  "service": "adult-counseling",
+  "topic": "approaches",
+  "intro": "Acceptance and commitment therapy (ACT) does not try to eliminate hard thoughts or feelings. It helps you make room for them and move toward what matters to you.",
+  "sections": [
+    {
+      "heading": "The Core Ideas",
+      "paragraphs": [
+        "ACT builds psychological flexibility through six processes: acceptance, defusion from unhelpful thoughts, present-moment awareness, a sense of self that is bigger than your thoughts, values, and committed action (Hayes et al., 2006).",
+        "That might mean noticing the thought \"I can't handle this\" without arguing with it, then taking one step that reflects what you care about. Learn more about [ACT at StoneOak](/therapy-approaches#act)."
+      ]
+    },
+    {
+      "heading": "What the Research Says",
+      "paragraphs": [
+        "A meta-analysis of 39 randomized trials found ACT more effective than waitlist, placebo, and usual care for anxiety, depression, substance use, and physical health problems. ACT did not differ significantly from established treatments such as CBT (A-Tjak et al., 2015).",
+        "Findings vary by condition and study quality, so clinicians choose methods based on your goals."
+      ]
+    },
+    {
+      "heading": "When People Choose ACT",
+      "paragraphs": [
+        "ACT is often used for chronic stress, burnout, perfectionism, chronic pain, and long-term health concerns. If constant worry has you feeling drained, see [why am I mentally exhausted?](/blog/why-am-i-mentally-exhausted) and [why am I anxious when everything is fine?](/blog/why-am-i-anxious-when-everything-is-fine).",
+        "If you prefer a more structured, skills-based approach, [CBT](/blog/cbt-for-anxiety-and-depression) may fit better. For stronger emotional swings, see [DBT skills](/blog/dbt-skills-for-emotion-regulation)."
+      ]
+    },
+    {
+      "heading": "Getting Started Online",
+      "paragraphs": [
+        "ACT exercises translate well to video sessions. Learn [how to find the right therapist](/blog/how-to-find-the-right-therapist) and explore [Adult Counseling](/services/adult-counseling)."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does ACT mean accepting things I want to change?",
+      "answer": "No. Acceptance applies to thoughts and feelings you cannot control. ACT also focuses on taking action toward what matters to you."
+    }
+  ],
+  "sources": [
+    "Hayes, S. C., Luoma, J. B., Bond, F. W., Masuda, A., & Lillis, J. (2006). Acceptance and commitment therapy: Model, processes and outcomes. Behaviour Research and Therapy, 44(1), 1–25. https://doi.org/10.1016/j.brat.2005.06.006",
+    "A-Tjak, J. G. L., Davis, M. L., Morina, N., Powers, M. B., Smits, J. A. J., & Emmelkamp, P. M. G. (2015). A meta-analysis of the efficacy of acceptance and commitment therapy for clinically relevant mental and physical health problems. Psychotherapy and Psychosomatics, 84(1), 30–36. https://doi.org/10.1159/000365764"
+  ]
+}

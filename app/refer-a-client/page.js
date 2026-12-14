@@ -1,3 +1,4 @@
+import { pages } from "@/lib/pages";
 import Link from "next/link";
 import CTA from "@/components/CTA";
 import PageHero from "@/components/PageHero";
@@ -10,7 +11,7 @@ export const metadata = { title: "Refer Someone: Schools, Doctors & Agencies", d
 export default function ReferClientPage() {
   return <>
     <Breadcrumbs items={[["Refer Someone", "/refer-a-client"]]} />
-    <PageHero eyebrow="For Community Partners" title="Refer Someone to StoneOak" intro="We welcome referrals from schools, healthcare providers, case managers, community organizations, and family advocates for online counseling or Medicaid community services. A member of our team will follow up during business hours." />
+    <PageHero eyebrow={pages.referral.eyebrow} title={pages.referral.title} intro={pages.referral.intro} />
     <section className="section"><div className="shell referral-grid">
       <div>
         <p className="eyebrow">How Referrals Work</p><h2>Help Us Make the Handoff Clear</h2>
