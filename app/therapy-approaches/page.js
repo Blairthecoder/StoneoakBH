@@ -8,8 +8,8 @@ import { faqSchema } from "@/lib/schema";
 import { approachFaqs, therapyApproaches } from "@/lib/approaches";
 
 export const metadata = {
-  title: "Therapy Approaches: CBT, TF-CBT, DBT, ACT & Neurodivergent-Affirming Care",
-  description: "StoneOak online counseling uses CBT, TF-CBT, DBT, ACT, and neurodivergent-affirming care. Services in English and Spanish for kids, teens, and adults in Texas.",
+  title: "Therapy Approaches: CBT, TI-CBT, DBT, ACT & Neurodivergent-Affirming Care",
+  description: "StoneOak online counseling uses CBT, TI-CBT, DBT, ACT, and neurodivergent-affirming care. Services in English and Spanish for kids, teens, and adults in Texas.",
   alternates: { canonical: "/therapy-approaches" },
 };
 
@@ -17,7 +17,7 @@ export default function TherapyApproachesPage() {
   return (
     <>
       <Breadcrumbs items={[["Therapy Approaches", "/therapy-approaches"]]} />
-      <PageHero eyebrow="Therapy Approaches" title="Evidence-Based Approaches, Matched to You" intro="StoneOak clinicians draw on proven methods, including CBT, TF-CBT, DBT, ACT, and neurodivergent-affirming care. Online sessions are available in English and Spanish for children, teens, and adults in Texas." />
+      <PageHero eyebrow="Therapy Approaches" title="Evidence-Based Approaches, Matched to You" intro="StoneOak clinicians draw on proven methods, including CBT, TI-CBT, DBT, ACT, and neurodivergent-affirming care. Online sessions are available in English and Spanish for children, teens, and adults in Texas." />
       <section className="section">
         <div className="shell">
           <div className="approach-list">
