@@ -643,7 +643,9 @@ p { line-height: 1.7; }
 .myth-grid { grid-template-columns: repeat(2, 1fr); }
 .myth-grid h3 { font-family: var(--font-serif), Georgia, serif; font-weight: 400; font-size: 1.3rem; line-height: 1.3; }
 
-.principles-grid article { border-radius: var(--radius); border-top: 0; background: white; box-shadow: var(--shadow-soft); }
+.principles-grid article { border-radius: var(--radius); border-top: 0; background: white; box-shadow: var(--shadow-soft); padding: 32px 28px 30px; }
+.principles-grid { gap: 20px; align-items: stretch; }
+.principles-grid article h3 { line-height: 1.3; }
 .principles-grid article h3 { margin-bottom: 10px; }
 .principles-grid article h3::before { content: ""; display: block; width: 28px; height: 3px; margin-bottom: 16px; background: var(--peach); border-radius: 2px; }
 .soft-section .principles-grid article { background: white; }
