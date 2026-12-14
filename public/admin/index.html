@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>StoneOak Website Editor</title>
+  <script>window.CMS_MANUAL_INIT = true;</script>
+</head>
+<body>
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script src="/admin/preview.js"></script>
+  <script>
+    // Deploy previews edit the working branch; the live site edits main.
+    var isPreview = location.hostname.indexOf("deploy-preview-") === 0;
+
+    // Style previews with the site's own stylesheets so edits look like the real page.
+    fetch("/")
+      .then(function (res) { return res.text(); })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var hrefs = Array.prototype.map.call(doc.querySelectorAll('link[rel="stylesheet"]'), function (link) {
+          return new URL(link.getAttribute("href"), location.origin).href;
+        });
+        hrefs.forEach(function (href) { CMS.registerPreviewStyle(href); });
+        // The site's fonts are set as CSS variables on <html>; copy them to the preview frame.
+        return Promise.all(hrefs.map(function (href) { return fetch(href).then(function (r) { return r.text(); }); })).then(function (sheets) {
+          var vars = {};
+          sheets.join("\n").replace(/(--font-(?:sans|serif)):([^;}]+)/g, function (_, name, value) { vars[name] = value; });
+          var css = Object.keys(vars).map(function (k) { return k + ":" + vars[k]; }).join(";");
+          if (css) CMS.registerPreviewStyle(":root{" + css + "}", { raw: true });
+        });
+      })
+      .catch(function () {})
+      .then(function () {
+        window.registerStoneOakPreviews(CMS);
+        CMS.init({
+          config: {
+            backend: {
+              name: "github",
+              repo: "Blairthecoder/StoneoakBH",
+              branch: isPreview ? "claude/intelligent-johnson-1vxo1x" : "main",
+              base_url: "https://api.netlify.com",
+              site_domain: "stoneoakbh.netlify.app",
+            },
+          },
+        });
+      });
+  </script>
+</body>
+</html>

@@ -1,3 +1,4 @@
+import { pages } from "@/lib/pages";
 import Link from "next/link";
 import CTA from "@/components/CTA";
 import PageHero from "@/components/PageHero";
@@ -42,7 +43,7 @@ export default function TelehealthPage() {
   return (
     <>
       <Breadcrumbs items={[["Online Counseling", "/telehealth"]]} />
-      <PageHero eyebrow="Online Counseling Across Texas" title="Online Counseling in Texas for Children, Teens, and Adults" intro="Meet a StoneOak clinician by secure video from anywhere in Texas. No commute, no waiting room, and no wait list. Aetna, Cigna, and Blue Cross Blue Shield of Texas accepted."  actions={[["Ask about counseling", "#request"], ["Verify my insurance", "/insurance#verify"]]} phone />
+      <PageHero eyebrow={pages.telehealth.eyebrow} title={pages.telehealth.title} intro={pages.telehealth.intro}  actions={[["Ask about counseling", "#request"], ["Verify my insurance", "/insurance#verify"]]} phone />
       <section className="section">
         <div className="shell">
           <div className="section-heading centered"><p className="eyebrow">How It Works</p><h2>Getting Started With Online Counseling</h2></div>

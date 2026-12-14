@@ -1,3 +1,4 @@
+import { pages } from "@/lib/pages";
 import PracticeCredentials from "@/components/PracticeCredentials";
 import Image from "next/image";
 import CTA from "@/components/CTA";
@@ -5,7 +6,7 @@ import PageHero from "@/components/PageHero";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import OwnerProfiles from "@/components/OwnerProfiles";
 import LiteYouTube from "@/components/LiteYouTube";
-import { approach, faithStatement, mission, ownersStory, site, values } from "@/lib/site";
+import { approach, faithStatement, mission, ownersStory, photos, site, values } from "@/lib/site";
 
 export const metadata = {
   title: "About Us: Owners, Mission & Values",
@@ -17,7 +18,7 @@ export default function AboutPage() {
   return (
     <>
       <Breadcrumbs items={[["About", "/about"]]} />
-      <PageHero eyebrow="About StoneOak" title="Sow the Seed. Cultivate Hope." intro="A Houston-based practice offering online counseling for children, teens, and adults across Texas, and community services for eligible individuals in Greater Houston."  actions={[["Ask about counseling", "/telehealth#request"], ["Meet our founders", "#owners"]]} phone />
+      <PageHero eyebrow={pages.about.eyebrow} title={pages.about.title} intro={pages.about.intro}  actions={[["Ask about counseling", "/telehealth#request"], ["Meet our founders", "#owners"]]} phone />
       <section className="section">
         <div className="shell image-copy-grid reverse">
           <div>
@@ -27,7 +28,7 @@ export default function AboutPage() {
             <p>StoneOak was founded to make the first step easier for people who know something needs to change but are not sure where to start. We believe in nurturing growth over time, much like a seed developing into a strong and stable oak tree. Through guidance, structure, and compassionate care, we help individuals overcome challenges and build a foundation for a healthier future. Our story is rooted in service, driven by impact, and focused on strengthening generations to come.</p>
             <p>We believe every individual can grow stronger with the right support, guidance, and environment. From early intervention to ongoing support, we help each client build a strong foundation.</p>
           </div>
-          <Image className="rounded-image" src="/images/about-care.jpg" alt="A StoneOak professional supporting a family" width={1024} height={1200} sizes="(max-width: 860px) 100vw, 46vw" />
+          <Image className="rounded-image" src={photos.about.image} alt={photos.about.alt} width={1024} height={1200} sizes="(max-width: 860px) 100vw, 46vw" />
         </div>
       </section>
       <section className="section soft-section">

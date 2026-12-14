@@ -1,3 +1,4 @@
+import { pages } from "@/lib/pages";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -31,7 +32,7 @@ export default function InsurancePage() {
   return (
     <>
       <Breadcrumbs items={[["Insurance", "/insurance"]]} />
-      <PageHero eyebrow="Insurance & Payment" title="Insurance for Online Counseling in Texas" intro="StoneOak counseling accepts Aetna, Cigna, and Blue Cross Blue Shield of Texas. Ask about additional payment options and a free consultation. Medicaid applies to community services through a separate eligibility process."  actions={[["Verify my insurance", "#verify"], ["Ask about counseling", "/telehealth#request"]]} phone />
+      <PageHero eyebrow={pages.insurance.eyebrow} title={pages.insurance.title} intro={pages.insurance.intro}  actions={[["Verify my insurance", "#verify"], ["Ask about counseling", "/telehealth#request"]]} phone />
       <section className="section">
         <div className="shell">
           <div className="section-heading"><p className="eyebrow">{programs.counseling.label}</p><h2>Plans Accepted for Counseling</h2></div>

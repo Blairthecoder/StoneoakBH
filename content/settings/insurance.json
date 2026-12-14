@@ -1,0 +1,27 @@
+{
+  "plans": [
+    {
+      "slug": "aetna",
+      "name": "Aetna",
+      "scope": "counseling",
+      "logo": "/images/insurance/aetna.png"
+    },
+    {
+      "slug": "cigna",
+      "name": "Cigna",
+      "scope": "counseling",
+      "logo": "/images/insurance/cigna.png"
+    },
+    {
+      "slug": "blue-cross-blue-shield",
+      "name": "Blue Cross Blue Shield of Texas",
+      "scope": "counseling",
+      "logo": "/images/insurance/bcbstx.png"
+    },
+    {
+      "slug": "medicaid",
+      "name": "Texas Medicaid & Managed Care Plans, including Texas Children’s Health Plan",
+      "scope": "community"
+    }
+  ]
+}

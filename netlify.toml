@@ -28,6 +28,13 @@
 [context.deploy-preview.environment]
   NEXT_PUBLIC_DEPLOY_CONTEXT = "preview"
 
+# Website editor (Decap CMS)
+[[redirects]]
+  from = "/admin"
+  to = "/admin/index.html"
+  status = 301
+  force = true
+
 # Legacy WordPress URLs -> new site (single-hop 301). Trailing-slash variants are matched by Netlify.
 [[redirects]]
   from = "/about-us"

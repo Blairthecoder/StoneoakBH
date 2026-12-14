@@ -1,0 +1,58 @@
+{
+  "order": 31,
+  "slug": "dbt-skills-for-emotion-regulation",
+  "title": "DBT Skills for Managing Intense Emotions",
+  "description": "What dialectical behavior therapy (DBT) teaches, who it helps, and the research behind it.",
+  "category": "Therapy Approaches",
+  "date": "2026-12-14",
+  "readTime": "6 Minute Read",
+  "keyword": "DBT skills for emotional regulation",
+  "service": "adult-counseling",
+  "topic": "approaches",
+  "intro": "Dialectical behavior therapy (DBT) teaches concrete skills for moments when emotions feel too big to manage. It balances acceptance of where you are with practical steps toward change.",
+  "sections": [
+    {
+      "heading": "The Four Skill Areas",
+      "paragraphs": [
+        "DBT skills fall into four areas: mindfulness, distress tolerance, emotion regulation, and interpersonal effectiveness (Linehan, 2015). Clients learn each skill in session and practice it between visits.",
+        "See how this fits among our [therapy approaches](/therapy-approaches#dbt)."
+      ]
+    },
+    {
+      "heading": "What the Research Says",
+      "paragraphs": [
+        "DBT was developed by Marsha Linehan for chronically suicidal adults, many of whom met criteria for borderline personality disorder. In a randomized trial comparing versions of DBT, suicide attempts decreased across all groups, and the versions that included skills training led to greater reductions in self-harm, depression, and anxiety (Linehan et al., 2015).",
+        "An adaptation for adolescents has also been tested. In a randomized trial with teens at high risk for suicide, DBT reduced suicide attempts and self-harm more than a comparison therapy by the end of treatment (McCauley et al., 2018).",
+        "Outside full DBT programs, clinicians often teach DBT skills for anger, mood swings, and conflict. Your clinician will explain whether DBT-informed skills or a more comprehensive program is the right fit. StoneOak is not a crisis service. If you or someone you know is in crisis, call or text 988, or call 911 in an emergency."
+      ]
+    },
+    {
+      "heading": "Everyday Uses",
+      "paragraphs": [
+        "Skills such as paced breathing, checking the facts, and pausing before reacting can help during arguments, school stress, or overwhelm. Pair them with the thought-focused tools in [CBT](/blog/cbt-for-anxiety-and-depression), or try the values-based approach in [ACT](/blog/act-for-stress-and-overwhelm).",
+        "For younger children, start with [emotional regulation skills for kids](/blog/emotional-regulation-skills-for-kids). Parents of teens may also find [why won't my teenager talk to me?](/blog/why-wont-my-teenager-talk-to-me) useful."
+      ]
+    },
+    {
+      "heading": "Getting Started Online",
+      "paragraphs": [
+        "Online counseling lets you practice DBT skills in your own space. Read [does online therapy work?](/blog/does-online-therapy-work) and explore [Adult Counseling](/services/adult-counseling)."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is DBT only for borderline personality disorder?",
+      "answer": "No. It was developed for that condition, but its skills are used for many problems involving strong emotions, stress, and relationships."
+    },
+    {
+      "question": "Is DBT an emergency service?",
+      "answer": "No. For immediate danger call 911. You can also call or text 988."
+    }
+  ],
+  "sources": [
+    "Linehan, M. M., Korslund, K. E., Harned, M. S., et al. (2015). Dialectical behavior therapy for high suicide risk in individuals with borderline personality disorder: A randomized clinical trial and component analysis. JAMA Psychiatry, 72(5), 475–482. https://doi.org/10.1001/jamapsychiatry.2014.3039",
+    "McCauley, E., Berk, M. S., Asarnow, J. R., et al. (2018). Efficacy of dialectical behavior therapy for adolescents at high risk for suicide: A randomized clinical trial. JAMA Psychiatry, 75(8), 777–785.",
+    "Linehan, M. M. (2015). DBT skills training manual (2nd ed.). Guilford Press."
+  ]
+}

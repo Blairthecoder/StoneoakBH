@@ -1,0 +1,54 @@
+{
+  "order": 8,
+  "slug": "what-is-targeted-case-management",
+  "title": "What Is Targeted Case Management? A Guide for Texas Families",
+  "seoTitle": "What Is Targeted Case Management? Texas Guide",
+  "description": "Learn what targeted case management is, how a behavioral health case manager helps, and who may qualify in Houston and across Texas.",
+  "category": "Case Management",
+  "date": "2026-12-07",
+  "readTime": "6 Minute Read",
+  "keyword": "what is targeted case management Texas",
+  "service": "targeted-case-management",
+  "intro": "When a family is working with doctors, schools, agencies, and benefits programs at the same time, it is easy for important details to fall through the cracks. Targeted case management helps keep everyone moving in the same direction.",
+  "sections": [
+    {
+      "heading": "What a Case Manager Does",
+      "paragraphs": [
+        "A behavioral health case manager coordinates care, connects families with providers and community resources, communicates with schools and professionals with consent, and monitors progress toward goals.",
+        "Case management focuses on coordination, not therapy. It can work alongside [counseling](/services/adult-counseling) or [skills training](/services/skills-training)."
+      ]
+    },
+    {
+      "heading": "Referral and Linkage Explained",
+      "paragraphs": [
+        "Referral and linkage means connecting a person to a needed service, such as a medical appointment, a community program, or benefits, and then following up to make sure the connection happened."
+      ]
+    },
+    {
+      "heading": "Who May Benefit",
+      "paragraphs": [
+        "Families juggling several providers, parents navigating school or community resources, and individuals who need help connecting to benefits are common examples. Eligibility depends on Medicaid enrollment and program requirements."
+      ]
+    },
+    {
+      "heading": "How to Start",
+      "paragraphs": [
+        "Learn more on our [targeted case management](/services/targeted-case-management) page, read how to [coordinate care with school and providers](/blog/coordinating-child-care-with-school-and-providers), or [ask about community services](/community-services)."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is targeted case management covered by Texas Medicaid?",
+      "answer": "Targeted case management is a Medicaid community service with a separate eligibility and enrollment process."
+    },
+    {
+      "question": "How is case management different from counseling?",
+      "answer": "Case management coordinates services and resources. Counseling provides therapeutic support for emotional and behavioral goals."
+    },
+    {
+      "question": "Can a case manager talk to my child’s school?",
+      "answer": "With your written consent, a case manager can communicate with school staff to support consistent care."
+    }
+  ]
+}

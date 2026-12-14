@@ -1,3 +1,4 @@
+import { pages } from "@/lib/pages";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -17,12 +18,14 @@ export default function BlogPage() {
     { id: "telehealth", label: clusterLabels.telehealth, pillar: "/telehealth", pillarLabel: "Online Counseling", items: postsForTopic("telehealth") },
     ...services.map((s) => ({ id: s.slug, label: clusterLabels[s.slug], pillar: `/services/${s.slug}`, pillarLabel: s.title, items: postsForService(s.slug) })),
     { id: "insurance", label: clusterLabels.insurance, pillar: "/insurance", pillarLabel: "Insurance", items: postsForTopic("insurance") },
+    // Catch-all so a new post without a service or topic still appears here.
+    { id: "more", label: "More Resources", pillar: "/services", pillarLabel: "Our Services", items: posts.filter((p) => !p.service && !["telehealth", "insurance"].includes(p.topic)) },
   ].filter((c) => c.items.length);
   const listSchema = { "@context": "https://schema.org", "@type": "CollectionPage", name: "StoneOak Behavioral Health Resources", url: `${site.url}/blog`, hasPart: posts.map((p) => ({ "@type": "Article", headline: p.title, url: `${site.url}/blog/${p.slug}` })) };
   return (
     <>
       <Breadcrumbs items={[["Resources", "/blog"]]} />
-      <PageHero eyebrow="StoneOak Resources" title="Answers to the Questions People Ask Most" intro="Practical, plain-language guides on online therapy, cost and insurance, anxiety, parenting, and community services, organized by topic."  actions={[["Ask about counseling", "/telehealth#request"]]} phone />
+      <PageHero eyebrow={pages.blog.eyebrow} title={pages.blog.title} intro={pages.blog.intro}  actions={[["Ask about counseling", "/telehealth#request"]]} phone />
       <nav className="shell cluster-nav" aria-label="Resource topics">
         {clusters.map((c) => <a key={c.id} href={`#${c.id}`}>{c.label}</a>)}
       </nav>

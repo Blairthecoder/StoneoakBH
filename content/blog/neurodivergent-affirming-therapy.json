@@ -1,0 +1,58 @@
+{
+  "order": 33,
+  "slug": "neurodivergent-affirming-therapy",
+  "title": "Neurodivergent-Affirming Therapy: Autism, ADHD, and Burnout",
+  "description": "What neurodivergent-affirming therapy is, why masking and burnout matter, and what research says about supporting autistic and ADHD clients.",
+  "category": "Therapy Approaches",
+  "date": "2026-12-14",
+  "readTime": "7 Minute Read",
+  "keyword": "neurodivergent affirming therapy",
+  "service": "child-teen-counseling",
+  "topic": "approaches",
+  "intro": "Neurodivergent-affirming therapy treats autism, ADHD, and other differences in how brains work as natural variation to understand and support, not as something to hide.",
+  "sections": [
+    {
+      "heading": "What Affirming Care Means",
+      "paragraphs": [
+        "Affirming care focuses on strengths, sensory and executive-function needs, and self-advocacy. Goals are set with the client, not toward appearing neurotypical. Autism researchers have called for this shift toward a neurodiversity framework in both research and practice (Pellicano & den Houting, 2022).",
+        "See how this fits among our [therapy approaches](/therapy-approaches#neurodivergent-affirming)."
+      ]
+    },
+    {
+      "heading": "Masking and Burnout",
+      "paragraphs": [
+        "Many autistic people describe hiding natural behaviors to fit in, often called masking or camouflaging. In interviews, autistic adults reported that camouflaging was exhausting and took a toll on their mental health and sense of self (Hull et al., 2017).",
+        "Autistic adults also describe a state of burnout, marked by chronic exhaustion, loss of skills, and reduced tolerance to stimulation (Raymaker et al., 2020). Therapy can help clients recognize early signs, set limits, and build supports that reduce this load. If you relate to this fatigue, see [why am I mentally exhausted?](/blog/why-am-i-mentally-exhausted)."
+      ]
+    },
+    {
+      "heading": "ADHD and Parent Support",
+      "paragraphs": [
+        "The American Academy of Pediatrics recommends parent training in behavior management as the first-line treatment for preschool-aged children (ages 4 to 5) with ADHD. For school-age children and teens, it recommends medication together with behavioral and school-based supports (Wolraich et al., 2019).",
+        "Parents can learn structure and communication strategies that fit their child's wiring. See [signs your child may need support](/blog/signs-your-child-may-need-behavioral-health-support) and [coordinating care with school and providers](/blog/coordinating-child-care-with-school-and-providers)."
+      ]
+    },
+    {
+      "heading": "Pairing With Other Approaches",
+      "paragraphs": [
+        "Affirming care can be combined with adapted [CBT](/blog/cbt-for-anxiety-and-depression) for anxiety, [ACT](/blog/act-for-stress-and-overwhelm) for values-based goals, or [DBT skills](/blog/dbt-skills-for-emotion-regulation) for emotional regulation. A formal diagnosis is not required to ask for support. [Child & Teen Counseling](/services/child-teen-counseling) and [Adult Counseling](/services/adult-counseling) are available online in English and Spanish."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do I need a diagnosis to ask for neurodivergent-affirming therapy?",
+      "answer": "No. Self-identified clients and parents who are noticing signs in a child are welcome to ask."
+    },
+    {
+      "question": "Does StoneOak diagnose autism or ADHD?",
+      "answer": "Ask our team about evaluation options. When formal testing is needed, we can explain next steps and referrals."
+    }
+  ],
+  "sources": [
+    "Pellicano, E., & den Houting, J. (2022). Annual Research Review: Shifting from 'normal science' to neurodiversity in autism science. Journal of Child Psychology and Psychiatry, 63(4), 381–396. https://doi.org/10.1111/jcpp.13534",
+    "Hull, L., Petrides, K. V., Allison, C., et al. (2017). 'Putting on my best normal': Social camouflaging in adults with autism spectrum conditions. Journal of Autism and Developmental Disorders, 47(8), 2519–2534. https://doi.org/10.1007/s10803-017-3166-5",
+    "Raymaker, D. M., Teo, A. R., Steckler, N. A., et al. (2020). 'Having all of your internal resources exhausted beyond measure and being left with no clean-up crew': Defining autistic burnout. Autism in Adulthood, 2(2), 132–143. https://doi.org/10.1089/aut.2019.0079",
+    "Wolraich, M. L., Hagan, J. F., Allan, C., et al. (2019). Clinical practice guideline for the diagnosis, evaluation, and treatment of attention-deficit/hyperactivity disorder in children and adolescents. Pediatrics, 144(4), e20192528. https://doi.org/10.1542/peds.2019-2528"
+  ]
+}

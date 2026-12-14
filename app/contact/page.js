@@ -1,3 +1,4 @@
+import { pages } from "@/lib/pages";
 import PageHero from "@/components/PageHero";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import NetlifyForm from "@/components/NetlifyForm";
@@ -8,7 +9,7 @@ export const metadata = { title: "Contact Us: Ask About Online Counseling", desc
 export default function ContactPage() {
   return <>
     <Breadcrumbs items={[["Contact", "/contact"]]} />
-    <PageHero eyebrow="Contact StoneOak" title="Support for Your Next Step" intro="Ask about online counseling or a free consultation, learn about community services, or refer someone. We currently have no wait list for counseling." />
+    <PageHero eyebrow={pages.contact.eyebrow} title={pages.contact.title} intro={pages.contact.intro} />
     <section className="section"><div className="shell contact-grid">
       <div className="contact-panel">
         <p className="eyebrow light">Connect With Us</p><h2>We’re Here to Help You Understand Your Options</h2>

@@ -1,0 +1,374 @@
+# StoneOak website editor (Decap CMS).
+# Edits save as drafts; clicking Publish puts them live after a ~2 minute rebuild.
+backend:
+  name: github
+  repo: Blairthecoder/StoneoakBH
+  branch: main
+  base_url: https://api.netlify.com
+  site_domain: stoneoakbh.netlify.app
+
+publish_mode: editorial_workflow
+site_url: https://stoneoakbh.com
+display_url: https://stoneoakbh.com
+logo_url: /images/stoneoak-health-wellness-logo.png
+media_folder: public/images/uploads
+public_folder: /images/uploads
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: blog
+    label: Blog Posts
+    label_singular: Blog Post
+    description: "Articles in the Resources section. To add a link, select text and click the link button. Use a page path like /insurance for pages on this site."
+    folder: content/blog
+    format: json
+    extension: json
+    create: true
+    slug: "{{title}}"
+    identifier_field: title
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    view_groups:
+      - { label: Category, field: category }
+    fields:
+      - { name: title, label: Title, widget: string, hint: "The heading readers see. The web address is created from this the first time you save and does not change afterward." }
+      - { name: description, label: Short summary, widget: text, hint: "One or two sentences (about 150 characters). Shown under the title and in Google results." }
+      - name: category
+        label: Category
+        widget: select
+        default: Adult Counseling
+        options: ["Adult Counseling", "Child & Teen Counseling", "Therapy Approaches", "Online Therapy", "Insurance", "Getting Started", "Community Services", "Case Management", "Skills Training", "Psychosocial Rehabilitation"]
+      - { name: date, label: Publish date, widget: datetime, default: "{{now}}", format: YYYY-MM-DD, date_format: MMMM D, YYYY, time_format: false }
+      - { name: readTime, label: Read time, widget: select, default: "5 Minute Read", options: ["3 Minute Read", "4 Minute Read", "5 Minute Read", "6 Minute Read", "7 Minute Read", "8 Minute Read", "10 Minute Read"] }
+      - { name: intro, label: Opening paragraph, widget: text }
+      - name: sections
+        label: Sections
+        label_singular: Section
+        widget: list
+        collapsed: false
+        summary: "{{fields.heading}}"
+        hint: "Each section has a heading and one or more paragraphs. Drag sections to reorder them."
+        fields:
+          - { name: heading, label: Section heading, widget: string }
+          - name: paragraphs
+            label: Paragraphs
+            label_singular: Paragraph
+            widget: list
+            collapsed: false
+            field: { name: paragraph, label: Paragraph, widget: markdown, modes: [rich_text], buttons: [link], editor_components: [], minimal: true }
+      - name: faqs
+        label: Questions & answers (optional)
+        label_singular: Question
+        widget: list
+        required: false
+        summary: "{{fields.question}}"
+        hint: "Common questions shown at the end of the article. These can appear in Google results."
+        fields:
+          - { name: question, label: Question, widget: string }
+          - { name: answer, label: Answer, widget: text }
+      - name: sources
+        label: Sources (optional)
+        label_singular: Source
+        widget: list
+        required: false
+        hint: "Research citations. Paste the full citation including the web address."
+        field: { name: source, label: Citation, widget: text }
+      - name: service
+        label: Related service (optional)
+        widget: select
+        required: false
+        hint: "Adds a box linking to this service page."
+        options:
+          - { label: Adult Counseling, value: adult-counseling }
+          - { label: Child & Teen Counseling, value: child-teen-counseling }
+          - { label: Targeted Case Management, value: targeted-case-management }
+          - { label: Skills Training, value: skills-training }
+          - { label: Psychosocial Rehabilitation, value: psychosocial-rehabilitation }
+      - name: topic
+        label: Topic group (optional)
+        widget: select
+        required: false
+        hint: "Groups the article with related reading on that page."
+        options:
+          - { label: Therapy Approaches, value: approaches }
+          - { label: Online Therapy, value: telehealth }
+          - { label: Insurance, value: insurance }
+      - { name: seoTitle, label: Google title (optional), widget: string, required: false, hint: "Only if you want a different, shorter title in Google results (about 50–60 characters)." }
+      - { name: keyword, label: Main search phrase (optional), widget: string, required: false }
+      - { name: slug, widget: hidden, required: false }
+      - { name: order, widget: hidden, required: false }
+
+  - name: pages
+    label: Pages & Photos
+    description: "Headings, photos and team profiles shown across the website."
+    editor: { preview: true }
+    files:
+      - name: pages
+        label: Page Headings
+        file: content/settings/pages.json
+        description: "The heading area at the top of each page."
+        fields:
+          - name: home
+            label: "Home page"
+            widget: object
+            collapsed: true
+            summary: "{{fields.title}}"
+            fields:
+              - { name: eyebrow, label: Small label above the heading, widget: string }
+              - { name: title, label: Heading, widget: string, hint: "Keep it under about 70 characters." }
+              - { name: intro, label: Intro text, widget: text, hint: "One or two sentences." }
+          - name: services
+            label: "Services page"
+            widget: object
+            collapsed: true
+            summary: "{{fields.title}}"
+            fields:
+              - { name: eyebrow, label: Small label above the heading, widget: string }
+              - { name: title, label: Heading, widget: string, hint: "Keep it under about 70 characters." }
+              - { name: intro, label: Intro text, widget: text, hint: "One or two sentences." }
+          - name: telehealth
+            label: "Online Counseling page"
+            widget: object
+            collapsed: true
+            summary: "{{fields.title}}"
+            fields:
+              - { name: eyebrow, label: Small label above the heading, widget: string }
+              - { name: title, label: Heading, widget: string, hint: "Keep it under about 70 characters." }
+              - { name: intro, label: Intro text, widget: text, hint: "One or two sentences." }
+          - name: insurance
+            label: "Insurance page"
+            widget: object
+            collapsed: true
+            summary: "{{fields.title}}"
+            fields:
+              - { name: eyebrow, label: Small label above the heading, widget: string }
+              - { name: title, label: Heading, widget: string, hint: "Keep it under about 70 characters." }
+              - { name: intro, label: Intro text, widget: text, hint: "One or two sentences." }
+          - name: therapyApproaches
+            label: "Therapy Approaches page"
+            widget: object
+            collapsed: true
+            summary: "{{fields.title}}"
+            fields:
+              - { name: eyebrow, label: Small label above the heading, widget: string }
+              - { name: title, label: Heading, widget: string, hint: "Keep it under about 70 characters." }
+              - { name: intro, label: Intro text, widget: text, hint: "One or two sentences." }
+          - name: about
+            label: "About page"
+            widget: object
+            collapsed: true
+            summary: "{{fields.title}}"
+            fields:
+              - { name: eyebrow, label: Small label above the heading, widget: string }
+              - { name: title, label: Heading, widget: string, hint: "Keep it under about 70 characters." }
+              - { name: intro, label: Intro text, widget: text, hint: "One or two sentences." }
+          - name: faq
+            label: "FAQ page"
+            widget: object
+            collapsed: true
+            summary: "{{fields.title}}"
+            fields:
+              - { name: eyebrow, label: Small label above the heading, widget: string }
+              - { name: title, label: Heading, widget: string, hint: "Keep it under about 70 characters." }
+              - { name: intro, label: Intro text, widget: text, hint: "One or two sentences." }
+          - name: contact
+            label: "Contact page"
+            widget: object
+            collapsed: true
+            summary: "{{fields.title}}"
+            fields:
+              - { name: eyebrow, label: Small label above the heading, widget: string }
+              - { name: title, label: Heading, widget: string, hint: "Keep it under about 70 characters." }
+              - { name: intro, label: Intro text, widget: text, hint: "One or two sentences." }
+          - name: communityServices
+            label: "Community Services page"
+            widget: object
+            collapsed: true
+            summary: "{{fields.title}}"
+            fields:
+              - { name: eyebrow, label: Small label above the heading, widget: string }
+              - { name: title, label: Heading, widget: string, hint: "Keep it under about 70 characters." }
+              - { name: intro, label: Intro text, widget: text, hint: "One or two sentences." }
+          - name: serviceArea
+            label: "Service Area page"
+            widget: object
+            collapsed: true
+            summary: "{{fields.title}}"
+            fields:
+              - { name: eyebrow, label: Small label above the heading, widget: string }
+              - { name: title, label: Heading, widget: string, hint: "Keep it under about 70 characters." }
+              - { name: intro, label: Intro text, widget: text, hint: "One or two sentences." }
+          - name: blog
+            label: "Resources (Blog) page"
+            widget: object
+            collapsed: true
+            summary: "{{fields.title}}"
+            fields:
+              - { name: eyebrow, label: Small label above the heading, widget: string }
+              - { name: title, label: Heading, widget: string, hint: "Keep it under about 70 characters." }
+              - { name: intro, label: Intro text, widget: text, hint: "One or two sentences." }
+          - name: referral
+            label: "Refer Someone page"
+            widget: object
+            collapsed: true
+            summary: "{{fields.title}}"
+            fields:
+              - { name: eyebrow, label: Small label above the heading, widget: string }
+              - { name: title, label: Heading, widget: string, hint: "Keep it under about 70 characters." }
+              - { name: intro, label: Intro text, widget: text, hint: "One or two sentences." }
+      - name: photos
+        label: Photos
+        file: content/settings/photos.json
+        description: "Click a photo, then Choose different image to upload a new one."
+        fields:
+          - name: homeHero
+            label: "Home page: main background photo"
+            widget: object
+            fields:
+              - { name: image, label: Photo, widget: image, choose_url: false, hint: "Wide landscape photo, at least 1800 pixels wide. JPG or PNG, ideally under 2 MB." }
+              - { name: alt, label: Photo description, widget: string, required: false, hint: "Describe the photo for screen readers and Google, e.g. A counselor meeting with a teen online." }
+          - name: homeStory
+            label: "Home page: About StoneOak section photo"
+            widget: object
+            fields:
+              - { name: image, label: Photo, widget: image, choose_url: false, hint: "JPG or PNG, ideally under 2 MB." }
+              - { name: alt, label: Photo description, widget: string, required: false, hint: "Describe the photo for screen readers and Google, e.g. A counselor meeting with a teen online." }
+          - name: about
+            label: "About page photo"
+            widget: object
+            fields:
+              - { name: image, label: Photo, widget: image, choose_url: false, hint: "Portrait (tall) photo works best. JPG or PNG, ideally under 2 MB." }
+              - { name: alt, label: Photo description, widget: string, required: false, hint: "Describe the photo for screen readers and Google, e.g. A counselor meeting with a teen online." }
+          - name: services
+            label: Service page photos
+            widget: object
+            collapsed: true
+            fields:
+            - name: adult-counseling
+              label: "Adult Counseling page"
+              widget: object
+              fields:
+                - { name: image, label: Photo, widget: image, choose_url: false, hint: "JPG or PNG, ideally under 2 MB." }
+                - { name: alt, label: Photo description, widget: string, required: false, hint: "Describe the photo for screen readers and Google, e.g. A counselor meeting with a teen online." }
+            - name: child-teen-counseling
+              label: "Child & Teen Counseling page"
+              widget: object
+              fields:
+                - { name: image, label: Photo, widget: image, choose_url: false, hint: "JPG or PNG, ideally under 2 MB." }
+                - { name: alt, label: Photo description, widget: string, required: false, hint: "Describe the photo for screen readers and Google, e.g. A counselor meeting with a teen online." }
+            - name: targeted-case-management
+              label: "Targeted Case Management page"
+              widget: object
+              fields:
+                - { name: image, label: Photo, widget: image, choose_url: false, hint: "JPG or PNG, ideally under 2 MB." }
+                - { name: alt, label: Photo description, widget: string, required: false, hint: "Describe the photo for screen readers and Google, e.g. A counselor meeting with a teen online." }
+            - name: skills-training
+              label: "Skills Training page"
+              widget: object
+              fields:
+                - { name: image, label: Photo, widget: image, choose_url: false, hint: "JPG or PNG, ideally under 2 MB." }
+                - { name: alt, label: Photo description, widget: string, required: false, hint: "Describe the photo for screen readers and Google, e.g. A counselor meeting with a teen online." }
+            - name: psychosocial-rehabilitation
+              label: "Psychosocial Rehabilitation page"
+              widget: object
+              fields:
+                - { name: image, label: Photo, widget: image, choose_url: false, hint: "JPG or PNG, ideally under 2 MB." }
+                - { name: alt, label: Photo description, widget: string, required: false, hint: "Describe the photo for screen readers and Google, e.g. A counselor meeting with a teen online." }
+      - name: team
+        label: Team Profiles
+        file: content/settings/team.json
+        description: "Shown on the About page and the home page."
+        fields:
+          - name: members
+            label: Team members
+            label_singular: Team member
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Name and credentials, widget: string, hint: "e.g. Tamar Batton, PMHNP" }
+              - { name: role, label: Role, widget: string }
+              - { name: photo, label: Headshot, widget: image, required: false, choose_url: false, hint: "Square photo works best. If empty, initials are shown." }
+              - { name: credentials, label: Credentials, label_singular: Credential, widget: list, field: { name: credential, label: Credential, widget: string } }
+              - { name: heading, label: Story heading, widget: string }
+              - { name: story, label: Story, widget: text }
+
+  - name: settings
+    label: Business Info
+    description: "Contact details, FAQs, insurance and therapy approaches."
+    files:
+      - name: business
+        label: Phone, Email & Hours
+        file: content/settings/business.json
+        description: "Updates the header, footer, contact page and Google business details."
+        editor: { preview: false }
+        fields:
+          - { name: phone, label: Phone number, widget: string, pattern: ["^\\d{3}-\\d{3}-\\d{4}$", "Use the format 281-504-7187"] }
+          - { name: email, label: Email, widget: string }
+          - { name: hours, label: Hours, widget: string, hint: "e.g. Monday–Friday, 9 am–5 pm" }
+          - { name: hoursNote, label: Hours details, widget: text }
+          - { name: responseTime, label: Response time message, widget: string }
+      - name: faqs
+        label: FAQs & Myths
+        file: content/settings/faqs.json
+        description: "Questions on the FAQ page. Drag to reorder."
+        editor: { preview: false }
+        fields:
+          - name: faqs
+            label: Questions
+            label_singular: Question
+            widget: list
+            summary: "{{fields.question}}"
+            fields:
+              - { name: question, label: Question, widget: string }
+              - { name: answer, label: Answer, widget: text }
+          - name: myths
+            label: Myths vs. facts
+            label_singular: Myth
+            widget: list
+            summary: "{{fields.myth}}"
+            fields:
+              - { name: myth, label: Myth, widget: string }
+              - { name: fact, label: Fact, widget: text }
+      - name: insurance
+        label: Insurance Plans
+        file: content/settings/insurance.json
+        editor: { preview: false }
+        fields:
+          - name: plans
+            label: Plans
+            label_singular: Plan
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Plan name, widget: string }
+              - { name: scope, label: Applies to, widget: select, options: [ { label: Counseling, value: counseling }, { label: Community services, value: community } ] }
+              - { name: logo, label: Logo, widget: image, required: false, choose_url: false, hint: "PNG with a transparent or white background. If empty, the plan name is shown." }
+              - { name: slug, label: Plan ID, widget: string, hint: "Lowercase with hyphens, e.g. united-healthcare. Used in the web address." }
+      - name: approaches
+        label: Therapy Approaches
+        file: content/settings/approaches.json
+        editor: { preview: false }
+        fields:
+          - name: approaches
+            label: Approaches
+            label_singular: Approach
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Name, widget: string }
+              - { name: short, label: Short name, widget: string, hint: "e.g. CBT" }
+              - { name: summary, label: One-line summary, widget: string }
+              - { name: detail, label: Description, widget: text }
+              - { name: helpsWith, label: Helps with, label_singular: Item, widget: list, field: { name: item, label: Item, widget: string } }
+              - { name: post, label: Related blog post, widget: relation, collection: blog, value_field: "{{slug}}", search_fields: [title], display_fields: [title], required: false }
+              - { name: slug, label: Approach ID, widget: string, hint: "Lowercase with hyphens. Used for page links." }
+          - name: faqs
+            label: Approach questions
+            label_singular: Question
+            widget: list
+            summary: "{{fields.question}}"
+            fields:
+              - { name: question, label: Question, widget: string }
+              - { name: answer, label: Answer, widget: text }

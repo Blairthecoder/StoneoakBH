@@ -1,3 +1,4 @@
+import { pages } from "@/lib/pages";
 import { therapyApproaches } from "@/lib/approaches";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,7 +7,7 @@ import OwnerProfiles from "@/components/OwnerProfiles";
 import CarePath from "@/components/CarePath";
 import ProofStrip from "@/components/ProofStrip";
 import FaqList from "@/components/FaqList";
-import { faqs, faithStatement, insurances, myths, programs, services, site } from "@/lib/site";
+import { faqs, faithStatement, insurances, myths, photos, programs, services, site } from "@/lib/site";
 import { posts } from "@/lib/blog";
 
 export const metadata = { alternates: { canonical: "/" } };
@@ -20,14 +21,14 @@ export default function Home() {
   return (
     <>
       <section className="editorial-hero">
-        <Image className="editorial-hero-image" src="/images/hero-counseling.jpg" alt="" fill priority sizes="100vw" />
+        <Image className="editorial-hero-image" src={photos.homeHero.image} alt={photos.homeHero.alt} fill priority sizes="100vw" />
         <div className="editorial-hero-overlay" />
         <div className="shell editorial-hero-inner">
           <div className="editorial-hero-copy">
-            <p className="eyebrow">Houston-based, online counseling anywhere in Texas</p>
+            <p className="eyebrow">{pages.home.eyebrow}</p>
             <span className="eyebrow-rule" aria-hidden="true" />
-            <h1>Online Counseling for Children, Teens &amp; Adults in Houston and Across Texas</h1>
-            <p className="lede">Meet a StoneOak clinician by secure video from home. No commute, no waiting room, and no wait list. Aetna, Cigna, and Blue Cross Blue Shield of Texas accepted, with a free consultation to help you get started.</p>
+            <h1>{pages.home.title}</h1>
+            <p className="lede">{pages.home.intro}</p>
             <div className="button-row">
               <Link className="button button-square" href="/telehealth#request">Ask about counseling</Link>
               <Link className="button button-square button-ghost-light" href="#care-path">Find your care path</Link>
@@ -150,7 +151,7 @@ export default function Home() {
           </div>
         </div>
         <div className="approach-image">
-          <Image src="/images/case-management-session.jpg" alt="A client and StoneOak counselor having a supportive conversation" fill sizes="(max-width: 760px) 100vw, 50vw" />
+          <Image src={photos.homeStory.image} alt={photos.homeStory.alt} fill sizes="(max-width: 760px) 100vw, 50vw" />
         </div>
       </section>
 

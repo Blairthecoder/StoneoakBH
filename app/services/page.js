@@ -1,3 +1,4 @@
+import { pages } from "@/lib/pages";
 import Link from "next/link";
 import CTA from "@/components/CTA";
 import PageHero from "@/components/PageHero";
@@ -28,7 +29,7 @@ export default function ServicesPage() {
   return (
     <>
       <Breadcrumbs items={[["Services", "/services"]]} />
-      <PageHero eyebrow="Our Services" title="Online Counseling and Community Services" intro="StoneOak offers online counseling for children, teens, and adults located anywhere in Texas. Medicaid community services are available to eligible individuals in Greater Houston."  actions={[["Ask about counseling", "/telehealth#request"], ["Find the right support", "/find-care"]]} phone />
+      <PageHero eyebrow={pages.services.eyebrow} title={pages.services.title} intro={pages.services.intro}  actions={[["Ask about counseling", "/telehealth#request"], ["Find the right support", "/find-care"]]} phone />
       <section className="section">
         <div className="shell">
           <div className="section-heading"><p className="eyebrow">{programs.counseling.label}</p><h2>Online Counseling Anywhere in Texas</h2><p>{programs.counseling.delivery}. Accepting {programs.counseling.coverage}. No wait list, and a free consultation is available.</p></div>

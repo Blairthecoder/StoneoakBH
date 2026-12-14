@@ -1,0 +1,64 @@
+{
+  "order": 29,
+  "slug": "cbt-for-anxiety-and-depression",
+  "title": "CBT for Anxiety and Depression: What the Research Shows",
+  "description": "How cognitive behavioral therapy (CBT) works, what research says about anxiety and depression, and what online CBT sessions look like.",
+  "category": "Therapy Approaches",
+  "date": "2026-12-14",
+  "readTime": "6 Minute Read",
+  "keyword": "CBT for anxiety and depression",
+  "service": "adult-counseling",
+  "topic": "approaches",
+  "intro": "Cognitive behavioral therapy (CBT) is among the most studied forms of talk therapy. It teaches practical skills for the thinking patterns and habits that keep anxiety and low mood going.",
+  "sections": [
+    {
+      "heading": "How CBT Works",
+      "paragraphs": [
+        "CBT is built on the link between thoughts, feelings, and behavior. A therapist helps you notice automatic thoughts, test whether they fit the facts, and try new behaviors, such as gradually facing situations you have been avoiding.",
+        "Sessions are structured and goal-focused, and usually include short practice tasks between visits. Learn more about how StoneOak uses it on our [therapy approaches](/therapy-approaches#cbt) page."
+      ]
+    },
+    {
+      "heading": "What the Research Says About Anxiety",
+      "paragraphs": [
+        "A review of 269 meta-analyses found some of the strongest support for CBT in the treatment of anxiety disorders (Hofmann et al., 2012).",
+        "In a large randomized trial of 488 children and teens ages 7 to 17 with anxiety disorders, CBT alone and medication alone each outperformed placebo, and the combination produced the highest response rate (Walkup et al., 2008). Families concerned about a young person's worry can start with [signs your child may need support](/blog/signs-your-child-may-need-behavioral-health-support)."
+      ]
+    },
+    {
+      "heading": "What the Research Says About Depression",
+      "paragraphs": [
+        "A meta-analysis of 115 studies found CBT effective for adult depression, with outcomes similar to other psychotherapies and to antidepressant medication, and better outcomes when CBT and medication were combined (Cuijpers et al., 2013).",
+        "Results vary from person to person, and CBT is not the only option. A clinician can talk through whether CBT, another approach, or a combination fits you."
+      ]
+    },
+    {
+      "heading": "Does CBT Work Online?",
+      "paragraphs": [
+        "A review of the telemental health research found video-based care effective for a range of conditions, including depression and anxiety, with outcomes generally comparable to in-person care (Bashshur et al., 2016). See [does online therapy work?](/blog/does-online-therapy-work) and [how to stop overthinking](/blog/how-to-stop-overthinking) for practical starting points."
+      ]
+    },
+    {
+      "heading": "Related Approaches",
+      "paragraphs": [
+        "If a thought-focused approach does not feel like the right fit, [acceptance and commitment therapy](/blog/act-for-stress-and-overwhelm) takes a different route. For trauma, see [trauma-informed CBT](/blog/trauma-informed-cbt-for-children-and-teens). For big emotions, see [DBT skills](/blog/dbt-skills-for-emotion-regulation)."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How long does CBT take?",
+      "answer": "Many people see progress within a few months of weekly sessions, but length depends on goals and symptoms. Your clinician will review progress with you."
+    },
+    {
+      "question": "Is CBT available in Spanish?",
+      "answer": "StoneOak offers counseling in English and Spanish. Tell us your language preference when you reach out."
+    }
+  ],
+  "sources": [
+    "Hofmann, S. G., Asnaani, A., Vonk, I. J. J., Sawyer, A. T., & Fang, A. (2012). The efficacy of cognitive behavioral therapy: A review of meta-analyses. Cognitive Therapy and Research, 36(5), 427–440. https://doi.org/10.1007/s10608-012-9476-1",
+    "Walkup, J. T., Albano, A. M., Piacentini, J., et al. (2008). Cognitive behavioral therapy, sertraline, or a combination in childhood anxiety. New England Journal of Medicine, 359(26), 2753–2766. https://doi.org/10.1056/NEJMoa0804633",
+    "Cuijpers, P., Berking, M., Andersson, G., Quigley, L., Kleiboer, A., & Dobson, K. S. (2013). A meta-analysis of cognitive-behavioural therapy for adult depression, alone and in comparison with other treatments. Canadian Journal of Psychiatry, 58(7), 376–385.",
+    "Bashshur, R. L., Shannon, G. W., Bashshur, N., & Yellowlees, P. M. (2016). The empirical evidence for telemedicine interventions in mental disorders. Telemedicine and e-Health, 22(2), 87–113."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "order": 13,
+  "slug": "building-daily-living-and-social-skills",
+  "title": "Building Daily Living and Social Skills: A Guide for Adults",
+  "seoTitle": "Building Daily Living and Social Skills | StoneOak",
+  "description": "How psychosocial rehabilitation helps adults in Greater Houston build routines, social skills, and independence while managing mental health symptoms.",
+  "category": "Psychosocial Rehabilitation",
+  "date": "2026-12-07",
+  "readTime": "5 Minute Read",
+  "keyword": "daily living skills mental health support",
+  "service": "psychosocial-rehabilitation",
+  "intro": "Independence is built one routine at a time. For people managing mental health symptoms, structured support can make everyday tasks and relationships feel more manageable.",
+  "sections": [
+    {
+      "heading": "Daily Living Skills",
+      "paragraphs": [
+        "Goals might include keeping a regular schedule, managing appointments, preparing simple meals, or handling errands. Small, consistent steps build confidence."
+      ]
+    },
+    {
+      "heading": "Social and Interpersonal Skills",
+      "paragraphs": [
+        "Practicing conversations, setting boundaries, and handling conflict in sessions at home, in the community, or by telehealth, then trying those skills in daily life, helps people build and keep healthy relationships."
+      ]
+    },
+    {
+      "heading": "Medication Routines and Self-Management",
+      "paragraphs": [
+        "Support may include building routines that help a person follow the plan set by their prescriber and recognize early signs that symptoms are changing."
+      ]
+    },
+    {
+      "heading": "Where to Start",
+      "paragraphs": [
+        "Learn [what psychosocial rehabilitation is](/blog/what-is-psychosocial-rehabilitation), explore our [psychosocial rehabilitation services](/services/psychosocial-rehabilitation), or see how [skills training](/services/skills-training) supports children and teens."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Who provides community-based support?",
+      "answer": "Services are provided by qualified mental health professionals under clinical guidance."
+    },
+    {
+      "question": "Can family members be involved?",
+      "answer": "Yes, when the client agrees. Family support can help reinforce new routines."
+    },
+    {
+      "question": "Is this support for adults?",
+      "answer": "Yes. StoneOak’s psychosocial rehabilitation is for adults."
+    }
+  ]
+}
