@@ -869,3 +869,12 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   .crisis-bar { font-size: .8125rem; line-height: 1.45; }
   .crisis-inner { padding-block: 7px; }
 }
+
+/* Formatting pass */
+.cta-section { background: var(--cream); padding: 64px 0 72px; }
+.cta-card { padding: 56px 60px; box-shadow: var(--shadow-soft); }
+.cta-card .button-row { flex-direction: column; align-items: flex-start; gap: 16px; }
+.cta-card .button-row .text-link { margin: 0; }
+.principles-grid + .note, .principles-grid + p.centered { margin: 28px auto 0; max-width: 680px; }
+.principles-grid + .note + .service-action { margin-top: 28px; }
+.section-heading:not(.centered) h2 + p { margin-left: 0; margin-right: 0; }
