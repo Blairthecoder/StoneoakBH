@@ -31,6 +31,7 @@ const SEO_TITLES = {
   "how-much-does-therapy-cost": "How Much Does Therapy Cost in Texas? | StoneOak",
   "individual-vs-family-counseling": "Individual vs. Family Counseling | StoneOak",
   "how-telehealth-behavioral-health-works-in-texas": "How Online Counseling Works in Texas | StoneOak",
+  "act-for-stress-and-overwhelm": "ACT Therapy for Stress and Overwhelm | StoneOak",
 };
 
 export async function generateMetadata({ params }) {

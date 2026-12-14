@@ -126,7 +126,7 @@ export default function Home() {
 
       <section className="section">
         <div className="shell">
-          <div className="section-heading centered"><p className="eyebrow">Therapy approaches</p><h2>Methods Matched to Your Goals</h2><p>Our clinicians use proven approaches, with counseling available in English and Spanish.</p></div>
+          <div className="section-heading centered"><p className="eyebrow">Therapy approaches</p><h2>Methods Matched to Your Goals</h2><p>Our clinicians use established, research-supported approaches. Counseling is available in English and Spanish.</p></div>
           <div className="principles-grid five">
             {therapyApproaches.map((a) => <article key={a.slug}><h3>{a.short}</h3><p>{a.summary}</p></article>)}
           </div>

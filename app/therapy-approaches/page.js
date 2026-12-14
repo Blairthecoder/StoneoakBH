@@ -8,7 +8,7 @@ import { faqSchema } from "@/lib/schema";
 import { approachFaqs, therapyApproaches } from "@/lib/approaches";
 
 export const metadata = {
-  title: "Therapy Approaches: CBT, TI-CBT, DBT, ACT & Neurodivergent-Affirming Care",
+  title: { absolute: "Therapy Approaches: CBT, TI-CBT, DBT & ACT | StoneOak" },
   description: "StoneOak online counseling uses CBT, TI-CBT, DBT, ACT, and neurodivergent-affirming care. Services in English and Spanish for kids, teens, and adults in Texas.",
   alternates: { canonical: "/therapy-approaches" },
 };
@@ -17,7 +17,7 @@ export default function TherapyApproachesPage() {
   return (
     <>
       <Breadcrumbs items={[["Therapy Approaches", "/therapy-approaches"]]} />
-      <PageHero eyebrow="Therapy Approaches" title="Evidence-Based Approaches, Matched to You" intro="StoneOak clinicians draw on proven methods, including CBT, TI-CBT, DBT, ACT, and neurodivergent-affirming care. Online sessions are available in English and Spanish for children, teens, and adults in Texas." />
+      <PageHero eyebrow="Therapy Approaches" title="Research-Supported Approaches, Matched to You" intro="StoneOak clinicians draw on established, research-supported methods, including CBT, TI-CBT, DBT, ACT, and neurodivergent-affirming care. Online sessions are available in English and Spanish for children, teens, and adults in Texas." />
       <section className="section">
         <div className="shell">
           <div className="approach-list">
@@ -37,7 +37,7 @@ export default function TherapyApproachesPage() {
               </article>
             ))}
           </div>
-          <p className="centered note">The approach used depends on your goals and your matched clinician. Your clinician will explain it before you begin. Therapy approaches are not a guarantee of any outcome.</p>
+          <p className="centered note">The approach used depends on your goals and your matched clinician. Your clinician will explain it before you begin. Results vary from person to person.</p>
         </div>
       </section>
       <section className="section soft-section" id="spanish">
