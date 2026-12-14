@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { insurances, services, site } from "@/lib/site";
+import IntakeContactFields from "@/components/IntakeContactFields";
+import { saveLeadThenOpenIntake } from "@/lib/intake";
+import { insurances, services } from "@/lib/site";
 
 const people = ["Myself", "My Child or Teen", "My Family", "Someone I Am Referring"];
 const coverage = [...insurances.map(({ name }) => name), "Medicaid", "Other or Not Sure"];
@@ -12,6 +14,7 @@ export default function GuidedIntake() {
   const [supportFor, setSupportFor] = useState("");
   const [service, setService] = useState("");
   const [insurance, setInsurance] = useState("");
+  const [sending, setSending] = useState(false);
   const selectedService = services.find((item) => item.title === service);
 
   const progress = ((step + 1) / 4) * 100;
@@ -25,7 +28,7 @@ export default function GuidedIntake() {
         <section className="guided-intake-step" aria-labelledby="intake-safety-title">
           <p className="eyebrow">Safety First</p>
           <h2 id="intake-safety-title">Is Anyone in Immediate Danger?</h2>
-          <p>This quick check does not collect or save personal information. It helps direct you to the appropriate next step.</p>
+          <p>This quick check helps direct you to the appropriate next step.</p>
           <div className="guided-choice-grid two-choice">
             <button type="button" className={urgent === false ? "selected" : ""} onClick={() => setUrgent(false)}><strong>No Immediate Danger</strong><span>Continue with Stone Oak’s intake guide.</span></button>
             <button type="button" className={urgent === true ? "selected urgent" : ""} onClick={() => setUrgent(true)}><strong>Yes or I Am Not Sure</strong><span>See immediate crisis resources.</span></button>
@@ -60,7 +63,9 @@ export default function GuidedIntake() {
       )}
 
       {step === 3 && (
-        <form className="guided-intake-step" action={site.intakeUrl} method="GET" target="_blank" aria-labelledby="intake-coverage-title">
+        <form className="guided-intake-step" name="intake-start" method="POST" data-netlify="true" netlify-honeypot="company-website" aria-labelledby="intake-coverage-title" onSubmit={async (event) => { event.preventDefault(); setSending(true); await saveLeadThenOpenIntake(event.currentTarget); }}>
+          <input type="hidden" name="form-name" value="intake-start" />
+          <p className="visually-hidden"><label>Leave this field empty<input name="company-website" tabIndex={-1} autoComplete="off" /></label></p>
           <input type="hidden" name="support-for" value={supportFor} />
           <input type="hidden" name="service" value={service} />
           <p className="eyebrow">Coverage and Next Step</p>
@@ -68,8 +73,9 @@ export default function GuidedIntake() {
           <div className="guided-choice-grid coverage-choice-grid">
             {coverage.map((item) => <label className={insurance === item ? "selected" : ""} key={item}><input type="radio" name="insurance" value={item} checked={insurance === item} onChange={() => setInsurance(item)} /><strong>{item}</strong></label>)}
           </div>
-          <div className="guided-intake-summary"><p className="eyebrow small">Your Selections</p><dl><div><dt>Support for</dt><dd>{supportFor}</dd></div><div><dt>Support need</dt><dd>{selectedService?.plainTitle || service}{selectedService && <small>Clinical service: {selectedService.title}</small>}</dd></div><div><dt>Coverage</dt><dd>{insurance || "Choose an option above"}</dd></div></dl><p>No name, diagnosis, policy number, or other clinical information is collected on this page. The button opens Stone Oak’s secure intake form in a new tab.</p></div>
-          <div className="guided-intake-actions"><button className="button button-outline" type="button" onClick={() => setStep(2)}>Back</button><button className="button" type="submit" disabled={!insurance}>Continue to Secure Intake</button></div>
+          <div className="guided-intake-summary"><p className="eyebrow small">Your Selections</p><dl><div><dt>Support for</dt><dd>{supportFor}</dd></div><div><dt>Support need</dt><dd>{selectedService?.plainTitle || service}{selectedService && <small>Clinical service: {selectedService.title}</small>}</dd></div><div><dt>Coverage</dt><dd>{insurance || "Choose an option above"}</dd></div></dl><p>Your selections and contact details are saved so our team can follow up, then carried into StoneOak’s secure intake form. Please do not include diagnoses, member IDs, or health information here.</p></div>
+          <IntakeContactFields />
+          <div className="guided-intake-actions"><button className="button button-outline" type="button" onClick={() => setStep(2)}>Back</button><button className="button" type="submit" disabled={!insurance || sending}>{sending ? "Opening secure intake…" : "Continue to Secure Intake"}</button></div>
         </form>
       )}
     </div>

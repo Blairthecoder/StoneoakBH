@@ -955,3 +955,11 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   .mobile-menu nav a { padding: 10px 12px; }
 }
 @media (min-width: 1181px) { .nav-wrap { gap: 20px; } .desktop-nav { gap: 20px; } .brand { width: 236px; } }
+.intake-contact { display: grid; gap: 14px; margin: 0; padding: 0; border: 0; }
+.intake-contact legend { margin-bottom: 4px; }
+.intake-contact > p { margin: 0 0 4px; }
+.intake-contact label { display: grid; gap: 7px; color: var(--ink-dark); font-size: .84rem; font-weight: 700; }
+.intake-contact input:not([type=checkbox]) { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius); font: inherit; font-weight: 400; background: white; }
+.intake-contact .checkbox { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; }
+.guided-intake-step .intake-contact { margin-top: 24px; }
+.guided-intake-step .intake-contact legend { font-family: var(--font-serif), Georgia, serif; font-size: 1.5rem; color: var(--ink-dark); }

@@ -1,8 +1,23 @@
-import { insurances, services, site } from "@/lib/site";
+"use client";
+
+import { useState } from "react";
+import IntakeContactFields from "@/components/IntakeContactFields";
+import { saveLeadThenOpenIntake } from "@/lib/intake";
+import { insurances, services } from "@/lib/site";
 
 export default function SecureIntakeForm({ fixedService, fixedInsurance }) {
+  const [sending, setSending] = useState(false);
+
+  async function onSubmit(event) {
+    event.preventDefault();
+    setSending(true);
+    await saveLeadThenOpenIntake(event.currentTarget);
+  }
+
   return (
-    <form className="secure-intake-form" action={site.intakeUrl} method="GET" target="_blank">
+    <form className="secure-intake-form" name="intake-start" method="POST" data-netlify="true" netlify-honeypot="company-website" onSubmit={onSubmit}>
+      <input type="hidden" name="form-name" value="intake-start" />
+      <p className="visually-hidden"><label>Leave this field empty<input name="company-website" tabIndex={-1} autoComplete="off" /></label></p>
       {fixedService ? <input type="hidden" name="service" value={fixedService.title} /> : null}
       {fixedInsurance ? <input type="hidden" name="insurance" value={fixedInsurance.name} /> : null}
 
@@ -32,11 +47,13 @@ export default function SecureIntakeForm({ fixedService, fixedInsurance }) {
         </fieldset>
       ) : null}
 
+      <IntakeContactFields />
+
       <div className="intake-privacy-note">
-        <strong>No Personal or Clinical Details Here</strong>
-        <span>Your selection opens StoneOak’s secure intake form in a new tab. Coverage, eligibility, and availability are confirmed before services begin.</span>
+        <strong>No Clinical Details Here</strong>
+        <span>Please do not include diagnoses, member IDs, or health information. You will add those on the secure intake form. Coverage, eligibility, and availability are confirmed before services begin.</span>
       </div>
-      <button className="button" type="submit">Continue to Secure Intake</button>
+      <button className="button" type="submit" disabled={sending}>{sending ? "Opening secure intake…" : "Continue to Secure Intake"}</button>
     </form>
   );
 }
