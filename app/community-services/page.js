@@ -11,7 +11,7 @@ import { programs, services, site } from "@/lib/site";
 
 export const metadata = {
   title: "Medicaid Community Services in Houston",
-  description: "Targeted case management, skills development training, and psychosocial rehabilitation for Medicaid-eligible individuals in Greater Houston. Opening soon.",
+  description: "Targeted case management, skills development training, and psychosocial rehabilitation for Medicaid-eligible individuals in Greater Houston.",
   alternates: { canonical: "/community-services" },
 };
 
@@ -24,7 +24,7 @@ const steps = [
 ];
 
 const faqs = [
-  ["Are community services available now?", "Community services are opening. Ask about eligibility and availability, and our team will explain current timing."],
+  ["Are community services available now?", "Community services are for eligible individuals in Greater Houston. Eligibility is confirmed through a separate Medicaid process, so ask our team about availability for your area."],
   ["Who may qualify?", "Medicaid-eligible individuals in Greater Houston who need help with resources, coordination, or everyday skills. Psychosocial rehabilitation is for adults. Eligibility is confirmed through a separate process."],
   ["Where are community services provided?", "At home, in the community, or by telehealth, as applicable. This is different from StoneOak counseling, which is online only."],
   ["Is counseling part of community services?", "No. Counseling is a separate program offered online anywhere in Texas and currently accepts Aetna, Cigna, and Blue Cross Blue Shield of Texas."],
@@ -50,7 +50,7 @@ export default function CommunityServicesPage() {
   return (
     <>
       <Breadcrumbs items={[["Community Services", "/community-services"]]} />
-      <PageHero eyebrow="Community services, opening soon" title="Medicaid Community Services in Greater Houston" intro="Case management, skills development, and psychosocial rehabilitation for Medicaid-eligible individuals. Delivered at home, in the community, or by telehealth, as applicable. Ask about eligibility and availability." />
+      <PageHero eyebrow="Community services" title="Medicaid Community Services in Greater Houston" intro="Case management, skills development, and psychosocial rehabilitation for Medicaid-eligible individuals. Delivered at home, in the community, or by telehealth, as applicable. Ask about eligibility and availability." />
       <section className="section">
         <div className="shell">
           <div className="section-heading centered"><p className="eyebrow">Services</p><h2>What Community Services Include</h2><p>Each service has a distinct purpose. Therapy, skills training, and case management are not the same thing, and they can work together when eligible.</p></div>

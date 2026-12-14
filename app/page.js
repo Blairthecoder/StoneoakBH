@@ -1,3 +1,4 @@
+import { therapyApproaches } from "@/lib/approaches";
 import Image from "next/image";
 import Link from "next/link";
 import CTA from "@/components/CTA";
@@ -85,7 +86,7 @@ export default function Home() {
             ))}
           </div>
           <div className="section-heading centered editorial-heading program-sub">
-            <p className="eyebrow">Community services, opening soon</p>
+            <p className="eyebrow">Community services</p>
             <h2>Medicaid Community Services in Greater Houston</h2>
             <p>{programs.community.delivery}, for eligible individuals. Community services have a separate eligibility process. Ask about eligibility and availability.</p>
           </div>
@@ -120,6 +121,16 @@ export default function Home() {
               ["Statewide Access", "Houston-based team offering online counseling to clients located anywhere in Texas."]].map(([t, d]) => <article key={t}><h3>{t}</h3><p>{d}</p></article>)}
           </div>
           <div className="centered service-action"><Link className="button" href="/telehealth">How Online Counseling Works</Link></div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="shell">
+          <div className="section-heading centered"><p className="eyebrow">Therapy approaches</p><h2>Methods Matched to Your Goals</h2><p>Our clinicians use proven approaches, with counseling available in English and Spanish.</p></div>
+          <div className="principles-grid five">
+            {therapyApproaches.map((a) => <article key={a.slug}><h3>{a.short}</h3><p>{a.summary}</p></article>)}
+          </div>
+          <div className="centered service-action"><Link className="button button-outline" href="/therapy-approaches">Explore Therapy Approaches</Link></div>
         </div>
       </section>
 
@@ -186,7 +197,7 @@ export default function Home() {
         <div className="shell two-column">
           <div><p className="eyebrow">Service Area</p><h2>Rooted in Houston, Counseling Across Texas</h2></div>
           <div>
-            <p>StoneOak is based in Houston and serves Greater Houston, including Humble, Spring, Katy, and Manvel. Online counseling is available to clients located anywhere in Texas.</p>
+            <p>StoneOak is based in Houston and serves Greater Houston, including Humble, Spring, Katy, and surrounding areas. Online counseling is available to clients located anywhere in Texas.</p>
             <Link className="button button-outline" href="/service-area">See Our Service Area</Link>
           </div>
         </div>

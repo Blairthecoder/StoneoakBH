@@ -878,3 +878,21 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .principles-grid + .note, .principles-grid + p.centered { margin: 28px auto 0; max-width: 680px; }
 .principles-grid + .note + .service-action { margin-top: 28px; }
 .section-heading:not(.centered) h2 + p { margin-left: 0; margin-right: 0; }
+
+/* Therapy approaches */
+.approach-list { display: grid; gap: 24px; }
+.approach-item { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; padding: 38px 40px; background: white; border-radius: var(--radius); box-shadow: var(--shadow-soft); }
+.approach-item h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); margin-bottom: 12px; }
+.approach-summary { color: var(--ink-dark); font-weight: 600; }
+.approach-helps { padding: 26px 28px; background: var(--cream); border-radius: var(--radius); align-self: start; }
+.approach-helps h3 { margin: 0 0 12px; font-size: 1rem; }
+.approach-helps ul { margin: 0; padding-left: 20px; color: var(--muted); }
+.approach-helps li { margin: 6px 0; }
+.approach-item + .approach-item { margin-top: 0; }
+.approach-list + .note { margin-top: 28px; }
+@media (max-width: 900px) { .approach-item { grid-template-columns: 1fr; gap: 24px; padding: 28px 24px; } }
+
+/* Owner photos */
+.owner-photo { display: block; width: 132px; height: 132px; margin: 0 auto 25px; border: 7px solid white; border-radius: 50%; object-fit: cover; outline: 1px solid #b99c5c; box-shadow: var(--shadow-soft); }
+.insurance-logo { max-height: 56px; width: auto; max-width: 80%; object-fit: contain; }
+.hours-note { font-size: .88rem; color: var(--muted); }

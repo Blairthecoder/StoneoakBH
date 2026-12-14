@@ -64,7 +64,7 @@ export default async function ServiceDetail({ params }) {
             <p>{service.telehealth}</p>
             {isCounseling
               ? <div className="tele-note"><strong>Online counseling</strong><p>StoneOak counseling is provided by secure video for clients located anywhere in Texas. No wait list, and a free consultation is available. <Link className="inline-link" href="/telehealth">See how online counseling works</Link></p></div>
-              : <div className="tele-note"><strong>Medicaid community service, opening soon</strong><p>Community services are opening for eligible individuals in <Link className="inline-link" href="/service-area">Greater Houston</Link>. They work with {program.coverage}. Ask about eligibility and availability. <Link className="inline-link" href="/community-services">About community services</Link></p></div>}
+              : <div className="tele-note"><strong>Medicaid community service</strong><p>Community services are available to eligible individuals in <Link className="inline-link" href="/service-area">Greater Houston</Link>. They work with {program.coverage}. Ask about eligibility and availability. <Link className="inline-link" href="/community-services">About community services</Link></p></div>}
           </div>
           <aside className="info-card">
             <Image className="rounded-image" src={service.image} alt={service.imageAlt} width={640} height={480} sizes="(max-width: 760px) 100vw, 380px" />

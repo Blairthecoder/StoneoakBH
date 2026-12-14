@@ -20,6 +20,7 @@ export default function Footer() {
           <Link href="/telehealth#request">Ask about counseling</Link>
           <Link href="/telehealth">Online Counseling in Texas</Link>
           <Link href="/community-services">Community Services</Link>
+          <Link href="/therapy-approaches">Therapy Approaches</Link>
           <Link href="/insurance">Verify Insurance</Link>
           <Link href="/find-care">Find the Right Support</Link>
           <Link href="/refer-a-client">Refer Someone</Link>
@@ -34,7 +35,7 @@ export default function Footer() {
             <a href={site.phoneHref} data-track="click-to-call">{site.phone}</a>
             <a href={`mailto:${site.email}`}>{site.email}</a>
             <span>{site.hours}</span>
-            <span>Serving {site.localAreas.join(", ")} and all of Texas online</span>
+            <span>Serving Houston and surrounding areas, and all of Texas online</span>
           </address>
           <Link href="/service-area">Service Area</Link>
           <Link href="/about">About Us</Link>

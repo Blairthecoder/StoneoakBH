@@ -9,14 +9,14 @@ import { services, site } from "@/lib/site";
 
 export const metadata = {
   title: "Service Area: Houston, Humble, Spring & Katy",
-  description: "Houston-based StoneOak offers online counseling anywhere in Texas and Medicaid community services in Greater Houston, including Humble, Spring, Katy, and Manvel.",
+  description: "Houston-based StoneOak offers online counseling anywhere in Texas and Medicaid community services in Greater Houston, including Humble, Spring, Katy, and surrounding areas.",
   alternates: { canonical: "/service-area" },
 };
 
 const areaFaqs = [
   ["Do you serve clients outside Houston?", "Yes. Online counseling is available to clients located anywhere in Texas. Community services are for eligible individuals in Greater Houston."],
   ["Do you have an office I can visit?", "StoneOak counseling is provided online by secure video, so there is no office visit or commute. Community services may be delivered at home, in the community, or by telehealth, as applicable."],
-  ["Which Houston-area communities do community services cover?", "Greater Houston, including Humble, Spring, Katy, and Manvel. Ask about eligibility and availability for your area."],
+  ["Which Houston-area communities do community services cover?", "Greater Houston, including Humble, Spring, Katy, and surrounding areas. Ask about eligibility and availability for your area."],
   ["Can I have online counseling if I travel outside Texas?", "Clients need to be located in Texas at the time of each session. Let your clinician know about travel so sessions can be scheduled accordingly."],
 ];
 
@@ -26,7 +26,7 @@ export default function ServiceAreaPage() {
   return (
     <>
       <Breadcrumbs items={[["Service Area", "/service-area"]]} />
-      <PageHero eyebrow="Service Area" title="Rooted in Houston, Counseling Across Texas" intro="StoneOak is based in Houston. Online counseling is available to clients located anywhere in Texas, and community services are opening for eligible individuals in Greater Houston." />
+      <PageHero eyebrow="Service Area" title="Rooted in Houston, Counseling Across Texas" intro="StoneOak is based in Houston. Online counseling is available to clients located anywhere in Texas, and community services are available to eligible individuals in Greater Houston." />
       <section className="section">
         <div className="shell values-grid">
           <article><p className="eyebrow small">Statewide</p><h2>Online Counseling Anywhere in Texas</h2><p>Children, teens, and adults located anywhere in Texas can meet a StoneOak clinician by secure video, from Houston to rural communities. <Link className="inline-link" href="/telehealth">How online counseling works</Link></p></article>

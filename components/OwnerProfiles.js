@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { owners } from "@/lib/site";
 
@@ -14,7 +15,7 @@ export default function OwnerProfiles({ compact = false }) {
           {owners.map((owner) => (
             <article className="owner-card" key={owner.name}>
               <div className="owner-head">
-                <div className="owner-monogram" aria-hidden="true">{owner.initials}</div>
+                {owner.photo ? <Image className="owner-photo" src={owner.photo} alt={`Portrait of ${owner.name}`} width={132} height={132} /> : <div className="owner-monogram" aria-hidden="true">{owner.initials}</div>}
                 <div><h3>{owner.name}</h3><p className="owner-role">{owner.role}</p></div>
               </div>
               <ul>{owner.credentials.map((credential) => <li key={credential}>{credential}</li>)}</ul>

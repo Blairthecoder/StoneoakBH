@@ -55,7 +55,7 @@ function resolve({ who, need, plan }) {
       path: service[0],
       service: service[1],
       program: "community",
-      note: "Medicaid community service, opening soon. Delivered at home, in the community, or by telehealth, as applicable.",
+      note: "Medicaid community service. Delivered at home, in the community, or by telehealth, as applicable.",
       fit,
       steps: ["Ask about eligibility online or by phone. No health details needed to start.", "Our team explains the Medicaid eligibility and enrollment steps.", "When eligible, services are planned around your goals."],
       cta: { href: "/community-services", label: "Ask about eligibility" },

@@ -31,7 +31,6 @@ export default function PracticeCredentials({ detailed = false }) {
           ))}
         </dl>
         <div className="credentials-source">
-          {detailed && <p>The NPI record was enumerated March 10, 2026. An NPI identifies the organization in the federal registry; it does not, by itself, validate professional licensure or credentialing.</p>}
           <a className="text-link" href={site.npiRegistryUrl} target="_blank" rel="noreferrer">Verify this record with the CMS NPI Registry</a>
         </div>
       </div>
