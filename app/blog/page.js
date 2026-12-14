@@ -18,6 +18,8 @@ export default function BlogPage() {
     { id: "telehealth", label: clusterLabels.telehealth, pillar: "/telehealth", pillarLabel: "Online Counseling", items: postsForTopic("telehealth") },
     ...services.map((s) => ({ id: s.slug, label: clusterLabels[s.slug], pillar: `/services/${s.slug}`, pillarLabel: s.title, items: postsForService(s.slug) })),
     { id: "insurance", label: clusterLabels.insurance, pillar: "/insurance", pillarLabel: "Insurance", items: postsForTopic("insurance") },
+    // Catch-all so a new post without a service or topic still appears here.
+    { id: "more", label: "More Resources", pillar: "/services", pillarLabel: "Our Services", items: posts.filter((p) => !p.service && !["telehealth", "insurance"].includes(p.topic)) },
   ].filter((c) => c.items.length);
   const listSchema = { "@context": "https://schema.org", "@type": "CollectionPage", name: "StoneOak Behavioral Health Resources", url: `${site.url}/blog`, hasPart: posts.map((p) => ({ "@type": "Article", headline: p.title, url: `${site.url}/blog/${p.slug}` })) };
   return (

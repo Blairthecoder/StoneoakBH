@@ -1,0 +1,36 @@
+{
+  "homeHero": {
+    "image": "/images/hero-counseling.jpg",
+    "alt": ""
+  },
+  "homeStory": {
+    "image": "/images/case-management-session.jpg",
+    "alt": "A client and StoneOak counselor having a supportive conversation"
+  },
+  "about": {
+    "image": "/images/about-care.jpg",
+    "alt": "A StoneOak professional supporting a family"
+  },
+  "services": {
+    "adult-counseling": {
+      "image": "/images/counseling-session.jpg",
+      "alt": "An adult client speaking with a counselor during a therapy session"
+    },
+    "child-teen-counseling": {
+      "image": "/images/therapist-child.jpg",
+      "alt": "A counselor working with a child"
+    },
+    "targeted-case-management": {
+      "image": "/images/case-management-session.jpg",
+      "alt": "A client speaking with a case manager"
+    },
+    "skills-training": {
+      "image": "/images/family-support.jpg",
+      "alt": "A family receiving support from a skills trainer"
+    },
+    "psychosocial-rehabilitation": {
+      "image": "/images/care-session.jpg",
+      "alt": "A mentor supporting an adult client"
+    }
+  }
+}

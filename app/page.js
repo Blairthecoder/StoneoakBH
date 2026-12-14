@@ -7,7 +7,7 @@ import OwnerProfiles from "@/components/OwnerProfiles";
 import CarePath from "@/components/CarePath";
 import ProofStrip from "@/components/ProofStrip";
 import FaqList from "@/components/FaqList";
-import { faqs, faithStatement, insurances, myths, programs, services, site } from "@/lib/site";
+import { faqs, faithStatement, insurances, myths, photos, programs, services, site } from "@/lib/site";
 import { posts } from "@/lib/blog";
 
 export const metadata = { alternates: { canonical: "/" } };
@@ -21,7 +21,7 @@ export default function Home() {
   return (
     <>
       <section className="editorial-hero">
-        <Image className="editorial-hero-image" src="/images/hero-counseling.jpg" alt="" fill priority sizes="100vw" />
+        <Image className="editorial-hero-image" src={photos.homeHero.image} alt={photos.homeHero.alt} fill priority sizes="100vw" />
         <div className="editorial-hero-overlay" />
         <div className="shell editorial-hero-inner">
           <div className="editorial-hero-copy">
@@ -151,7 +151,7 @@ export default function Home() {
           </div>
         </div>
         <div className="approach-image">
-          <Image src="/images/case-management-session.jpg" alt="A client and StoneOak counselor having a supportive conversation" fill sizes="(max-width: 760px) 100vw, 50vw" />
+          <Image src={photos.homeStory.image} alt={photos.homeStory.alt} fill sizes="(max-width: 760px) 100vw, 50vw" />
         </div>
       </section>
 
