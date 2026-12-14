@@ -51,7 +51,7 @@ export default async function ServiceDetail({ params }) {
   return (
     <>
       <Breadcrumbs items={[["Services", "/services"], [service.title, `/services/${service.slug}`]]} />
-      <PageHero eyebrow={service.eyebrow} title={isCounseling ? `Online ${service.title} in Texas` : `${service.title} in Houston`} intro={service.intro} />
+      <PageHero eyebrow={service.eyebrow} title={isCounseling ? `Online ${service.title} in Texas` : `${service.title} in Houston`} intro={service.intro}  actions={isCounseling ? [["Ask about counseling", "/telehealth#request"], ["Verify my insurance", "/insurance#verify"]] : [["Ask about eligibility", `/start/service/${service.slug}`], ["Refer someone", "/refer-a-client"]]} phone />
       <section className="section">
         <div className="shell service-detail-grid">
           <div>

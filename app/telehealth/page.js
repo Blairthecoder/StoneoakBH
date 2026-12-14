@@ -42,30 +42,13 @@ export default function TelehealthPage() {
   return (
     <>
       <Breadcrumbs items={[["Online Counseling", "/telehealth"]]} />
-      <PageHero eyebrow="Online Counseling Across Texas" title="Online Counseling in Texas for Children, Teens, and Adults" intro="Meet a StoneOak clinician by secure video from anywhere in Texas. No commute, no waiting room, and no wait list. Aetna, Cigna, and Blue Cross Blue Shield of Texas accepted." />
+      <PageHero eyebrow="Online Counseling Across Texas" title="Online Counseling in Texas for Children, Teens, and Adults" intro="Meet a StoneOak clinician by secure video from anywhere in Texas. No commute, no waiting room, and no wait list. Aetna, Cigna, and Blue Cross Blue Shield of Texas accepted."  actions={[["Ask about counseling", "#request"], ["Verify my insurance", "/insurance#verify"]]} phone />
       <section className="section">
         <div className="shell">
           <div className="section-heading centered"><p className="eyebrow">How It Works</p><h2>Getting Started With Online Counseling</h2></div>
           <ol className="how-grid">{steps.map(([t, d], i) => <li key={t}><span>{i + 1}</span><h3>{t}</h3><p>{d}</p></li>)}</ol>
         </div>
       </section>
-      <section className="section soft-section">
-        <div className="shell">
-          <div className="section-heading centered"><p className="eyebrow">Counseling</p><h2>Online Counseling Services</h2><p>{programs.counseling.delivery}.</p></div>
-          <div className="service-grid two">
-            {services.filter((s) => s.program === "counseling").map((s) => <article className="service-card" key={s.slug}><p className="eyebrow small">{s.eyebrow}</p><h3><Link href={`/services/${s.slug}`}>{s.title}</Link></h3><p>{s.telehealth}</p><Link className="card-link" href={`/services/${s.slug}`}>Explore {s.title}</Link></article>)}
-          </div>
-          <p className="centered note">Looking for Medicaid case management, skills training, or psychosocial rehabilitation? These <Link className="inline-link" href="/community-services">community services</Link> are delivered at home, in the community, or by telehealth, as applicable.</p>
-        </div>
-      </section>
-      <section className="section">
-        <div className="shell">
-          <div className="section-heading centered"><p className="eyebrow">Benefits</p><h2>Benefits of Online Counseling</h2></div>
-          <div className="benefit-grid">{telehealthBenefits.map(([t, d]) => <article key={t}><h3>{t}</h3><p>{d}</p></article>)}</div>
-          <p className="centered note">Read more: <Link className="inline-link" href="/blog/benefits-of-telehealth-behavioral-health">the benefits of telehealth</Link> and <Link className="inline-link" href="/blog/does-online-therapy-work">does online therapy work?</Link></p>
-        </div>
-      </section>
-      <ProofStrip compact />
       <section className="section soft-section" id="request">
         <div className="shell intake-form-layout">
           <div>
@@ -84,6 +67,23 @@ export default function TelehealthPage() {
             <p className="form-note">Please don’t include member IDs, dates of birth, diagnoses, or other health information.</p>
           </NetlifyForm>
           <PrefillFromQuery formName="telehealth-request" map={{ for: "care-for", plan: "plan", service: "service" }} />
+        </div>
+      </section>
+      <ProofStrip compact />
+      <section className="section">
+        <div className="shell">
+          <div className="section-heading centered"><p className="eyebrow">Counseling</p><h2>Online Counseling Services</h2><p>{programs.counseling.delivery}.</p></div>
+          <div className="service-grid two">
+            {services.filter((s) => s.program === "counseling").map((s) => <article className="service-card" key={s.slug}><p className="eyebrow small">{s.eyebrow}</p><h3><Link href={`/services/${s.slug}`}>{s.title}</Link></h3><p>{s.telehealth}</p><Link className="card-link" href={`/services/${s.slug}`}>Explore {s.title}</Link></article>)}
+          </div>
+          <p className="centered note">Looking for Medicaid case management, skills training, or psychosocial rehabilitation? These <Link className="inline-link" href="/community-services">community services</Link> are delivered at home, in the community, or by telehealth, as applicable.</p>
+        </div>
+      </section>
+      <section className="section soft-section">
+        <div className="shell">
+          <div className="section-heading centered"><p className="eyebrow">Benefits</p><h2>Benefits of Online Counseling</h2></div>
+          <div className="benefit-grid">{telehealthBenefits.map(([t, d]) => <article key={t}><h3>{t}</h3><p>{d}</p></article>)}</div>
+          <p className="centered note">Read more: <Link className="inline-link" href="/blog/benefits-of-telehealth-behavioral-health">the benefits of telehealth</Link> and <Link className="inline-link" href="/blog/does-online-therapy-work">does online therapy work?</Link></p>
         </div>
       </section>
       <section className="section">

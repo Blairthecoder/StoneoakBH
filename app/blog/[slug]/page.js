@@ -83,6 +83,7 @@ export default async function BlogPost({ params }) {
             <h1>{post.title}</h1>
             <p className="lede">{post.description}</p>
             <div className="post-meta"><time dateTime={post.date}>{formatPostDate(post.date)}</time><span>{post.readTime}</span><span>By the {site.name} team</span></div>
+            <div className="page-hero-actions"><Link className="button" href="/telehealth#request">Ask about counseling</Link><a className="text-link" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a></div>
           </div>
         </header>
         <div className="shell article-layout">

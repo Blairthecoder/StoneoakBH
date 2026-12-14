@@ -17,7 +17,7 @@ export default function TherapyApproachesPage() {
   return (
     <>
       <Breadcrumbs items={[["Therapy Approaches", "/therapy-approaches"]]} />
-      <PageHero eyebrow="Therapy Approaches" title="Research-Supported Approaches, Matched to You" intro="StoneOak clinicians draw on established, research-supported methods, including CBT, TI-CBT, DBT, ACT, and neurodivergent-affirming care. Online sessions are available in English and Spanish for children, teens, and adults in Texas." />
+      <PageHero eyebrow="Therapy Approaches" title="Research-Supported Approaches, Matched to You" intro="StoneOak clinicians draw on established, research-supported methods, including CBT, TI-CBT, DBT, ACT, and neurodivergent-affirming care. Online sessions are available in English and Spanish for children, teens, and adults in Texas."  actions={[["Ask about counseling", "/telehealth#request"], ["Verify my insurance", "/insurance#verify"]]} phone />
       <section className="section">
         <div className="shell">
           <div className="approach-list">

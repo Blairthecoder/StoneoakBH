@@ -23,8 +23,9 @@ export default function Header() {
     <>
       <div className="crisis-bar">
         <div className="shell crisis-inner">
-          <span>If you or someone else is in immediate danger, call <a href="tel:911">911</a>.</span>
-          <span>You can also <a href="tel:988">call or text 988</a>. Our forms and voicemail are for routine inquiries.</span>
+          <span className="crisis-short">Emergency? Call <a href="tel:911">911</a> · Crisis: call or text <a href="tel:988">988</a></span>
+          <span className="crisis-long">If you or someone else is in immediate danger, call <a href="tel:911">911</a>.</span>
+          <span className="crisis-long">You can also <a href="tel:988">call or text 988</a>. Our forms and voicemail are for routine inquiries.</span>
         </div>
       </div>
       <header className="site-header">

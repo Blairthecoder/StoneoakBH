@@ -31,7 +31,7 @@ export default function InsurancePage() {
   return (
     <>
       <Breadcrumbs items={[["Insurance", "/insurance"]]} />
-      <PageHero eyebrow="Insurance & Payment" title="Insurance for Online Counseling in Texas" intro="StoneOak counseling accepts Aetna, Cigna, and Blue Cross Blue Shield of Texas. Ask about additional payment options and a free consultation. Medicaid applies to community services through a separate eligibility process." />
+      <PageHero eyebrow="Insurance & Payment" title="Insurance for Online Counseling in Texas" intro="StoneOak counseling accepts Aetna, Cigna, and Blue Cross Blue Shield of Texas. Ask about additional payment options and a free consultation. Medicaid applies to community services through a separate eligibility process."  actions={[["Verify my insurance", "#verify"], ["Ask about counseling", "/telehealth#request"]]} phone />
       <section className="section">
         <div className="shell">
           <div className="section-heading"><p className="eyebrow">{programs.counseling.label}</p><h2>Plans Accepted for Counseling</h2></div>
@@ -39,8 +39,6 @@ export default function InsurancePage() {
             {counselingPlans.map((insurance) => <Link className="insurance-card" key={insurance.slug} href={`/start/insurance/${insurance.slug}`}><span>Counseling</span>{insurance.logo ? <img className="insurance-logo" src={insurance.logo} alt={insurance.name} /> : <strong>{insurance.name}</strong>}<small>Start With This Plan</small></Link>)}
           </div>
           <p className="coverage-disclaimer">Benefits and network participation can change. Coverage is confirmed for each client before services begin. Don’t see your plan? Ask about additional payment options.</p>
-          <div className="section-heading program-sub"><p className="eyebrow">{programs.community.label}</p><h2>Medicaid for Community Services</h2><p>Targeted case management, skills development training, and psychosocial rehabilitation work with {medicaid.name} through a separate eligibility process. <Link className="inline-link" href="/community-services">About community services</Link></p></div>
-          <div className="insurance-grid"><div className="insurance-card static"><span>Community services</span><img className="insurance-logo tall" src="/images/insurance/tchp.png" alt="Texas Children’s Health Plan" /><small>Medicaid managed care plan</small></div></div>
         </div>
       </section>
       <section className="section soft-section" id="verify">
@@ -69,6 +67,12 @@ export default function InsurancePage() {
         </div>
       </section>
       <section className="section">
+        <div className="shell">
+          <div className="section-heading"><p className="eyebrow">{programs.community.label}</p><h2>Medicaid for Community Services</h2><p>Targeted case management, skills development training, and psychosocial rehabilitation work with {medicaid.name} through a separate eligibility process. <Link className="inline-link" href="/community-services">About community services</Link></p></div>
+          <div className="insurance-grid"><div className="insurance-card static"><span>Community services</span><img className="insurance-logo tall" src="/images/insurance/tchp.png" alt="Texas Children’s Health Plan" /><small>Medicaid managed care plan</small></div></div>
+        </div>
+      </section>
+      <section className="section soft-section">
         <div className="shell faq-grid">
           <div><p className="eyebrow">Insurance Questions</p><h2>Coverage FAQs</h2></div>
           <FaqList items={insuranceFaqs} />
