@@ -23,14 +23,15 @@ export default function Header() {
     <>
       <div className="crisis-bar">
         <div className="shell crisis-inner">
-          <span>If you or someone else is in immediate danger, call <a href="tel:911">911</a>.</span>
-          <span>You can also <a href="tel:988">call or text 988</a>. Our forms and voicemail are for routine inquiries.</span>
+          <span className="crisis-short">Emergency? Call <a href="tel:911">911</a> · Crisis: call or text <a href="tel:988">988</a></span>
+          <span className="crisis-long">In immediate danger? Call <a href="tel:911">911</a>. For crisis support, <a href="tel:988">call or text 988</a>.</span>
+          <span className="crisis-long crisis-phone">Questions? <a href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a> · Mon–Fri, 9 am–5 pm</span>
         </div>
       </div>
       <header className="site-header">
         <div className="shell nav-wrap">
           <Link href="/" className="brand" aria-label="StoneOak Behavioral Health home">
-            <Image src="/images/stone-oak-logo-behavioral-health.png" alt="StoneOak Behavioral Health logo" width={2164} height={727} priority />
+            <Image src="/images/stoneoak-health-wellness-logo.png" alt="StoneOak Health and Wellness logo" width={1200} height={248} priority />
           </Link>
           <nav className="desktop-nav" aria-label="Primary navigation">
             <details className="nav-dropdown" ref={desktopServicesMenu}>
@@ -41,12 +42,12 @@ export default function Header() {
                 {services.filter((s) => s.program === "counseling").map((service) => <Link key={service.slug} href={`/services/${service.slug}`} onClick={closeDesktopServices}>{service.title}</Link>)}
                 <Link className="nav-dropdown-label" href="/community-services" onClick={closeDesktopServices}>Community Services</Link>
                 {services.filter((s) => s.program === "community").map((service) => <Link key={service.slug} href={`/services/${service.slug}`} onClick={closeDesktopServices}>{service.title}</Link>)}
+                <Link className="nav-dropdown-label" href="/therapy-approaches" onClick={closeDesktopServices}>Therapy Approaches</Link>
                 <Link className="nav-dropdown-all nav-dropdown-tool" href="/find-care" onClick={closeDesktopServices}>Not sure? Find the right support</Link>
               </div>
             </details>
             {navLinks.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
           </nav>
-          <a className="header-phone" href={site.phoneHref} data-track="click-to-call">{site.phone}</a>
           <Link className="button button-small desktop-cta" href="/telehealth#request">Ask about counseling</Link>
           <details className="mobile-menu" ref={mobileMenu}>
             <summary aria-label="Open navigation">Menu</summary>

@@ -17,7 +17,7 @@ export default function AboutPage() {
   return (
     <>
       <Breadcrumbs items={[["About", "/about"]]} />
-      <PageHero eyebrow="About StoneOak" title="Sow the Seed. Cultivate Hope." intro="A Houston-based practice offering online counseling for children, teens, and adults across Texas, and community services for eligible individuals in Greater Houston." />
+      <PageHero eyebrow="About StoneOak" title="Sow the Seed. Cultivate Hope." intro="A Houston-based practice offering online counseling for children, teens, and adults across Texas, and community services for eligible individuals in Greater Houston."  actions={[["Ask about counseling", "/telehealth#request"], ["Meet our founders", "#owners"]]} phone />
       <section className="section">
         <div className="shell image-copy-grid reverse">
           <div>

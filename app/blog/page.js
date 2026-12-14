@@ -22,7 +22,7 @@ export default function BlogPage() {
   return (
     <>
       <Breadcrumbs items={[["Resources", "/blog"]]} />
-      <PageHero eyebrow="StoneOak Resources" title="Answers to the Questions People Ask Most" intro="Practical, plain-language guides on online therapy, cost and insurance, anxiety, parenting, and community services, organized by topic." />
+      <PageHero eyebrow="StoneOak Resources" title="Answers to the Questions People Ask Most" intro="Practical, plain-language guides on online therapy, cost and insurance, anxiety, parenting, and community services, organized by topic."  actions={[["Ask about counseling", "/telehealth#request"]]} phone />
       <nav className="shell cluster-nav" aria-label="Resource topics">
         {clusters.map((c) => <a key={c.id} href={`#${c.id}`}>{c.label}</a>)}
       </nav>

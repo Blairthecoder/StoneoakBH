@@ -50,7 +50,7 @@ export default function CommunityServicesPage() {
   return (
     <>
       <Breadcrumbs items={[["Community Services", "/community-services"]]} />
-      <PageHero eyebrow="Community services" title="Medicaid Community Services in Greater Houston" intro="Case management, skills development, and psychosocial rehabilitation for Medicaid-eligible individuals. Delivered at home, in the community, or by telehealth, as applicable. Ask about eligibility and availability." />
+      <PageHero eyebrow="Community services" title="Medicaid Community Services in Greater Houston" intro="Case management, skills development, and psychosocial rehabilitation for Medicaid-eligible individuals. Delivered at home, in the community, or by telehealth, as applicable. Ask about eligibility and availability."  actions={[["Ask about eligibility", "/start"], ["Refer someone", "/refer-a-client"]]} phone />
       <section className="section">
         <div className="shell">
           <div className="section-heading centered"><p className="eyebrow">Services</p><h2>What Community Services Include</h2><p>Each service has a distinct purpose. Therapy, skills training, and case management are not the same thing, and they can work together when eligible.</p></div>

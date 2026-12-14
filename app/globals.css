@@ -904,3 +904,54 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .article-sources ol { padding-left: 22px; color: var(--muted); font-size: .92rem; }
 .article-sources li { margin: 10px 0; overflow-wrap: anywhere; }
 .article-sources a { color: var(--teal); }
+
+/* Compact heroes: conversion above the fold */
+.page-hero { padding: 36px 0 40px; }
+.breadcrumb-bar + .page-hero { padding-top: 14px; }
+.page-hero h1 { font-size: clamp(2rem, 3.4vw, 2.75rem); margin-bottom: 12px; }
+.page-hero .lede { font-size: 1.05rem; line-height: 1.6; }
+.page-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 22px; }
+.page-hero + .section { padding-top: 56px; }
+.article-hero { padding: 24px 0 32px; }
+.article-hero h1 { font-size: clamp(2rem, 3.6vw, 2.9rem); }
+.article-hero .post-meta { margin-bottom: 0; }
+@media (max-width: 760px) {
+  .page-hero { padding: 18px 0 28px; }
+  .page-hero h1 { font-size: 1.85rem; }
+  .page-hero .lede { font-size: 1rem; }
+  .page-hero-actions { margin-top: 18px; }
+  .page-hero-actions .button { flex: 1 1 100%; justify-content: center; text-align: center; }
+  .page-hero + .section { padding-top: 40px; }
+  .article-hero h1 { font-size: 1.8rem; }
+  .article-hero .lede { font-size: 1rem; }
+}
+@media (max-width: 760px) {
+  .page-hero-actions .button { flex: 1 1 100%; }
+  .page-hero-actions .button.button-outline { flex: 0 1 auto; }
+  .contact-grid .contact-panel { order: 2; }
+}
+.crisis-short { display: none; }
+@media (max-width: 760px) {
+  .crisis-inner .crisis-long { display: none; }
+  .crisis-inner .crisis-short { display: block; }
+}
+
+/* Health & Wellness logo + nav with Therapy Approaches */
+.brand { width: 250px; }
+.footer-logo { width: 240px; filter: none; opacity: 1; }
+.crisis-phone a { font-weight: 700; color: white; }
+@media (max-width: 1280px) { .brand { width: 210px; } .desktop-nav { gap: 16px; font-size: .85rem; } }
+@media (max-width: 760px) { .brand { width: 190px; } }
+.brand { flex-shrink: 0; }
+.crisis-inner span { white-space: nowrap; }
+@media (max-width: 1180px) { .brand { width: 180px; } .desktop-nav { gap: 14px; font-size: .82rem; } .desktop-cta { padding-inline: 16px; } }
+@media (max-width: 760px) { .crisis-inner span { white-space: normal; } .brand { width: 190px; } }
+
+@media (max-width: 1100px) {
+  .desktop-nav { display: none; }
+  .mobile-menu { display: block; position: relative; }
+  .mobile-menu nav { position: absolute; right: 0; top: 52px; min-width: 260px; display: grid; padding: 8px; background: white; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+  .mobile-menu nav .mobile-nav-cta { margin-top: 6px; color: white; background: var(--teal); border-radius: var(--radius); text-align: center; font-weight: 600; }
+  .mobile-menu nav a { padding: 10px 12px; }
+}
+@media (min-width: 1181px) { .nav-wrap { gap: 20px; } .desktop-nav { gap: 20px; } .brand { width: 236px; } }
