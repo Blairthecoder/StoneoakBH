@@ -176,7 +176,7 @@ export default function Home() {
             <p>Counseling accepts Aetna, Cigna, and Blue Cross Blue Shield of Texas. Ask about additional payment options. Medicaid applies to community services through a separate eligibility process.</p>
           </div>
           <div className="insurance-grid">
-            {counselingPlans.map((insurance) => <Link className="insurance-card" key={insurance.slug} href={`/start/insurance/${insurance.slug}`}><span>Counseling</span><strong>{insurance.name}</strong><small>Start With This Plan</small></Link>)}
+            {counselingPlans.map((insurance) => <Link className="insurance-card" key={insurance.slug} href={`/start/insurance/${insurance.slug}`}><span>Counseling</span>{insurance.logo ? <img className="insurance-logo" src={insurance.logo} alt={insurance.name} /> : <strong>{insurance.name}</strong>}<small>Start With This Plan</small></Link>)}
           </div>
           <div className="centered insurance-action"><Link className="button button-square" href="/insurance#verify">Verify My Insurance</Link></div>
         </div>
