@@ -1248,3 +1248,10 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   .cc-card:hover .cc-photo img { transform: scale(1.04); }
 }
 @media (max-width: 900px) { .cc { grid-template-columns: minmax(0, 1fr); gap: 24px; } .cc-card:nth-child(2) { margin-top: 0; } .cc-body { padding: 24px 22px 26px; } }
+
+/* Community photos (replaces the schematic) */
+.ca-photos { position: relative; padding-bottom: 36px; }
+.ca-photo-main { position: relative; aspect-ratio: 5 / 4; border-radius: 22px; overflow: hidden; }
+.ca-photo-main img, .ca-photo-inset img { object-fit: cover; }
+.ca-photo-inset { position: absolute; right: -18px; bottom: 0; width: 42%; aspect-ratio: 4 / 3; border: 6px solid #fffdf9; border-radius: 18px; overflow: hidden; box-shadow: 0 14px 30px rgba(20, 42, 28, .18); }
+@media (max-width: 900px) { .ca-photos { order: 2; } .ca-photo-inset { right: 10px; } }
