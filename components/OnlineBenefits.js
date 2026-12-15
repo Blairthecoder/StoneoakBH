@@ -28,3 +28,16 @@ export default function OnlineBenefits({ title, lede, children }) {
     </section>
   );
 }
+
+export function BenefitsRow() {
+  return (
+    <ul className="br" aria-label="Why online counseling">
+      {onlineBenefits.map((b) => (
+        <li key={b.title}>
+          <span className="ob-icon" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS[b.icon]}</svg></span>
+          <div><strong>{b.title}</strong><span>{b.text}</span></div>
+        </li>
+      ))}
+    </ul>
+  );
+}

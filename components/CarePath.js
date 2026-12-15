@@ -153,7 +153,6 @@ export default function CarePath({ heading = "h2" }) {
           <figcaption>{lead.name}, {lead.role.toLowerCase()}</figcaption>
         </figure>
         <ul className="cp-promises">
-          <li><strong>No wait list right now.</strong> Ask about a free consultation.</li>
           <li><strong>A person on our team follows up,</strong> Monday to Friday, 9 am to 5 pm.</li>
           <li><strong>Private by design.</strong> Nothing you tap here is saved or sent.</li>
         </ul>
@@ -183,7 +182,7 @@ export default function CarePath({ heading = "h2" }) {
           </>}
           {step === 3 && <>
             <p className="cp-q" tabIndex={-1} ref={stepRef}><span>Question 3 of 3</span>How would you like to pay?</p>
-            <Tiles name="How will you pay?" options={PLAN_TILES} value={plan} onPick={pickPlan} logos />
+            <Tiles name="How will you pay?" options={PLAN_TILES} value={plan} onPick={pickPlan} />
             <button type="button" className="cp-skip" onClick={() => { setTouched(true); setPlanDone(true); }}>Skip this question</button>
           </>}
           {step === 4 && result && <>
