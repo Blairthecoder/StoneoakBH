@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="shell footer-grid">
         <div>
-          <Image className="footer-logo" src="/images/stoneoak-behavioral-health-logo-white.png" alt="StoneOak Behavioral Health" width={900} height={186} />
+          <Image className="footer-logo" src="/images/stoneoak-behavioral-health-logo-white.png" alt="StoneOak Behavioral Health" width={878} height={186} />
           <p>{site.tagline} Online counseling for children, teens, and adults anywhere in Texas, and Medicaid community services in Greater Houston.</p>
           <p className="footer-note">{site.crisis} You can also call or text 988.</p>
         </div>
