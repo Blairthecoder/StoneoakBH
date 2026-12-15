@@ -1165,3 +1165,33 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 @media (prefers-reduced-motion: no-preference) and (max-width: 900px) {
   .facts-list li:not(:last-child)::after { transform: scaleY(0); }
 }
+
+/* Approach explorer (Dec 15): pick a method, read its breakdown; same tile language as the care path */
+.ax { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; margin-top: 36px; align-items: stretch; }
+.ax-tabs { display: grid; gap: 10px; align-content: start; }
+.ax-tab { text-align: left; display: grid; gap: 3px; padding: 16px 20px; background: white; border: 1.5px solid #e3dccb; border-radius: 14px; color: var(--ink-dark); cursor: pointer; font: inherit; transition: border-color .2s, background .2s, box-shadow .2s; }
+.ax-tab strong { font-family: var(--font-serif), Georgia, serif; font-size: 1.2rem; font-weight: 400; }
+.ax-tab span { font-size: .92rem; line-height: 1.45; color: #55604f; }
+.ax-tab:hover { border-color: var(--sage); }
+.ax-tab:focus-visible { outline: 3px solid var(--terracotta-text); outline-offset: 2px; }
+.ax-tab[aria-selected="true"] { background: var(--ink-dark); border-color: var(--ink-dark); box-shadow: 0 10px 26px rgba(20, 42, 28, .18); }
+.ax-tab[aria-selected="true"] strong { color: white; }
+.ax-tab[aria-selected="true"] span { color: #c3cfbd; }
+.ax-stage { background: var(--cream); border: 1.5px solid #e3dccb; border-radius: 18px; padding: 36px 40px; }
+.ax-panel h3 { margin: 0 0 14px; font-family: var(--font-serif), Georgia, serif; font-weight: 400; font-size: 1.6rem; line-height: 1.2; }
+.ax-detail { margin: 0 0 24px; max-width: 58ch; font-size: 1.05rem; line-height: 1.65; }
+.ax-panel h4 { margin: 0 0 10px; font-size: 1rem; }
+.ax-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
+.ax-chips li { padding: 7px 14px; background: white; border: 1px solid #d9d2bf; border-radius: 999px; font-size: .92rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .ax-panel:not([hidden]) { animation: ax-in .35s ease both; }
+}
+@keyframes ax-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 900px) {
+  .ax { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .ax-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
+  .ax-tab { flex: 0 0 auto; padding: 10px 18px; border-radius: 999px; scroll-snap-align: start; }
+  .ax-tab span { display: none; }
+  .ax-tab strong { font-size: 1.05rem; white-space: nowrap; }
+  .ax-stage { padding: 24px 22px; }
+}

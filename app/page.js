@@ -7,6 +7,7 @@ import OwnerProfiles from "@/components/OwnerProfiles";
 import CarePath from "@/components/CarePath";
 import ProofStrip from "@/components/ProofStrip";
 import FactsStrip from "@/components/FactsStrip";
+import ApproachExplorer from "@/components/ApproachExplorer";
 import FaqList from "@/components/FaqList";
 import { faqs, faithStatement, insurances, myths, photos, programs, services, site } from "@/lib/site";
 import { posts } from "@/lib/blog";
@@ -139,9 +140,7 @@ export default function Home() {
       <section className="section">
         <div className="shell">
           <div className="section-heading centered"><p className="eyebrow">Therapy approaches</p><h2>Methods Matched to Your Goals</h2><p>Our clinicians use established, research-supported approaches. Counseling is available in English and Spanish.</p></div>
-          <div className="principles-grid five">
-            {therapyApproaches.map((a) => <article key={a.slug}><h3>{a.short}</h3><p>{a.summary}</p></article>)}
-          </div>
+          <ApproachExplorer approaches={therapyApproaches} />
           <div className="centered service-action"><Link className="button button-outline" href="/therapy-approaches">Explore Therapy Approaches</Link></div>
         </div>
       </section>
