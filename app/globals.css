@@ -1538,3 +1538,90 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .values-leaders .approach-split { min-height: 560px; }
 .values-leaders .owner-embedded { background: transparent; padding-top: 72px; }
 .values-leaders .owner-embedded .owner-card { background: white; }
+
+/* ==========================================================================
+   Mobile pass (Dec 15): phone widths 320–430. Overflow, header and menu,
+   tap targets (44px), form zoom, sticky contact bar, anchor offsets.
+   ========================================================================== */
+
+/* In-page anchors land below the sticky header (zero specificity: existing scroll-margin rules still win). */
+:where([id]) { scroll-margin-top: 96px; }
+
+/* Payor logos now carry width/height; keep their rendered size driven by CSS. */
+.proof-logos img, .so-logos img, .sv-plate-logos img, .insurance-logo, .cp-logo { height: auto; }
+.insurance-card .insurance-logo { height: 64px; }
+.insurance-card .insurance-logo.tall { height: 96px; }
+.facts-logos img { height: 30px; }
+
+@media (max-width: 1100px) {
+  /* Only the top-level Menu button is a pill; the nested Services toggle was inheriting it (and its ☰ icon). */
+  .mobile-services-menu > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 12px; border: 0; border-radius: 10px; font-weight: 700; list-style: none; }
+  .mobile-services-menu > summary::-webkit-details-marker { display: none; }
+  .mobile-services-menu > summary::before { content: none; }
+  .mobile-services-menu > summary::after { content: ""; width: 8px; height: 8px; margin-right: 4px; border-right: 2px solid var(--teal); border-bottom: 2px solid var(--teal); transform: rotate(45deg) translateY(-2px); }
+  .mobile-services-menu[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+  .mobile-services-menu { border-bottom: 1px solid var(--line); margin-bottom: 4px; padding-bottom: 4px; }
+
+  .mobile-menu > summary { min-height: 44px; }
+  .mobile-menu[open] > summary { background: white; border-color: var(--teal); }
+  .mobile-menu nav { width: min(360px, calc(100vw - 28px)); min-width: 0; max-height: calc(100dvh - 140px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .mobile-menu nav a { display: flex; align-items: center; min-height: 48px; padding: 0 12px; border-radius: 10px; }
+  .mobile-menu nav a:active { background: #f1f5ef; }
+  .mobile-services-menu a { min-height: 44px !important; font-size: .95rem !important; }
+  .mobile-menu nav .mobile-nav-phone { margin-top: 6px; justify-content: center; border: 1px solid var(--line-strong); border-radius: 100px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .mobile-menu nav .mobile-nav-cta { justify-content: center; border-radius: 100px; }
+}
+
+@media (max-width: 760px) {
+  /* Compact sticky header: 81px -> 64px, so header + contact bar take less of a phone screen. */
+  .nav-wrap { min-height: 64px; gap: 12px; justify-content: space-between; }
+  .brand { width: 168px; }
+  .mobile-menu > summary { padding: 0 14px; }
+
+  /* Crisis bar: 911 / 988 were 16x17px targets. Extend the hit area without changing the bar's height. */
+  .crisis-inner a { display: inline-block; padding: 10px 6px; margin: -10px -3px; }
+
+  /* Breadcrumbs: 12.8px text and 24px targets. */
+  .breadcrumbs { font-size: .875rem; }
+  .breadcrumbs a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+  .breadcrumbs ol { row-gap: 2px; }
+
+  /* Stand-alone text links (not inside running text) get a 44px target. */
+  .text-link:not(p .text-link):not(li .text-link), .card-link, .sv-close-facts a, .contact-panel > a, .proof-wait > a, .cc-link, .sv-hero-call, .hero-tool-link a, .proof-links a, .faq-links a, .sv-close-phone, .sv-fine .inline-link {
+    display: inline-flex; align-items: center; min-height: 44px;
+  }
+  .proof-links { gap: 0; }
+  .faq-links { gap: 0; }
+  .proof-logos a, .so-logos a { min-height: 48px; height: 100%; }
+
+  /* Footer: 28px links -> 44px, without stretching the columns with extra gaps. */
+  .footer-grid > div { gap: 0; }
+  .footer-grid h2 { margin-bottom: 4px; }
+  .footer-grid a, .footer-nap a, .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-bottom > div { gap: 0 20px; }
+  .site-footer { padding-top: 56px; }
+  .footer-grid { padding-bottom: 32px; gap: 32px; }
+
+  /* Forms: 16px+ text so iOS Safari does not zoom the page on focus; 44px controls. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select:not([multiple]), textarea:not([hidden]) { font-size: max(16px, 1em); }
+  .contact-form input:not([type="checkbox"]):not([type="radio"]), .contact-form select, .lead-form input:not([type="checkbox"]):not([type="radio"]), .lead-form select { min-height: 48px; }
+  .checkbox, .intake-options label { min-height: 44px; }
+
+  /* Sticky contact bar: fits at 320px, clears the iPhone home indicator, and gets out of the way while typing. */
+  .sticky-cta { padding-bottom: env(safe-area-inset-bottom); background: white; }
+  .sticky-cta a { min-height: 56px; padding: 6px 10px; font-size: .9rem; line-height: 1.2; text-align: center; font-variant-numeric: tabular-nums; }
+  body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+  body:has(:is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus) .sticky-cta,
+  body:has(.mobile-menu[open]) .sticky-cta { display: none; }
+
+  /* Long words and URLs never push the page sideways. */
+  h1, h2, h3, .article-body, .faq-list { overflow-wrap: break-word; }
+  table { display: block; max-width: 100%; overflow-x: auto; }
+}
+
+@media (max-width: 374px) {
+  .shell { width: min(100% - 24px, 1180px); }
+  .brand { width: 150px; }
+  .mobile-menu > summary { padding: 0 12px; }
+  .sticky-cta a { font-size: .84rem; padding-inline: 6px; }
+}

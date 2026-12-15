@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { therapyApproaches } from "@/lib/approaches";
-import { insurances, owners, site } from "@/lib/site";
+import { insurances, owners, site, logoDims } from "@/lib/site";
 
 // Verifiable facts only, from the practice intake form. Each tile shows the evidence
 // (the person, the logos, the methods) instead of describing it.
@@ -30,7 +30,7 @@ export default function ProofStrip({ title = "Why people choose StoneOak", compa
             <div className="proof-stack">
               <article className="proof-tile proof-plans">
                 <h3>In network for counseling</h3>
-                <ul className="proof-logos">{plans.map((p) => <li key={p.slug}><Link href={`/start/insurance/${p.slug}`}><img src={p.logo} alt={p.name} /></Link></li>)}</ul>
+                <ul className="proof-logos">{plans.map((p) => <li key={p.slug}><Link href={`/start/insurance/${p.slug}`}><img src={p.logo} {...logoDims(p.logo)} loading="lazy" decoding="async" alt={p.name} /></Link></li>)}</ul>
                 <p>We verify your benefits before your first session, so you know where you stand. <Link href="/insurance#verify">Verify my insurance</Link></p>
               </article>
 

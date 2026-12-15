@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { owners, site } from "@/lib/site";
+import { owners, site, logoDims } from "@/lib/site";
 
 // "Find your care path": three short questions, one at a time, then a plain answer.
 // Facts come from the practice intake form only. Nothing here is saved or sent.
@@ -105,7 +105,7 @@ function Tiles({ name, options, value, onPick, logos = false }) {
     <div className={logos ? "cp-tiles cp-tiles-plans" : "cp-tiles"} role="radiogroup" aria-label={name}>
       {options.map(([v, title, extra]) => (
         <button type="button" role="radio" aria-checked={value === v} key={v} className={value === v ? "cp-tile is-on" : "cp-tile"} onClick={() => onPick(v)}>
-          {logos ? (extra ? <img src={extra} alt={title} className="cp-logo" /> : <span className="cp-tile-title">{title}</span>)
+          {logos ? (extra ? <img src={extra} {...logoDims(extra)} loading="lazy" decoding="async" alt={title} className="cp-logo" /> : <span className="cp-tile-title">{title}</span>)
             : <><Icon name={v} /><span className="cp-tile-title">{title}</span><span className="cp-tile-sub">{extra}</span></>}
         </button>
       ))}
