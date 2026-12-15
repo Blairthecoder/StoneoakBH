@@ -1225,3 +1225,26 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .ca-list em { display: block; margin-top: 2px; font-style: normal; color: #55604f; font-size: .95rem; line-height: 1.45; max-width: 46ch; }
 .ca-list svg { flex: 0 0 22px; width: 22px; height: 22px; fill: none; stroke: var(--forest, #2f5d3a); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 900px) { .ca { grid-template-columns: minmax(0, 1fr); gap: 28px; } .ca-body { order: -1; } }
+
+/* Counseling cards (Dec 15): photo-led cards, second one set lower for rhythm */
+.cc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 44px; align-items: start; }
+.cc-card { background: white; border: 1px solid #e3dccb; border-radius: 22px; overflow: hidden; box-shadow: 0 14px 34px rgba(20, 42, 28, .08); }
+.cc-card:nth-child(2) { margin-top: 48px; }
+.cc-photo { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--ink-dark); }
+.cc-photo img { object-fit: cover; object-position: center 62%; }
+.cc-card:nth-child(2) .cc-photo img { object-position: center 25%; }
+.cc-who { position: absolute; left: 18px; bottom: 18px; padding: 7px 16px; background: var(--ink-dark); color: white; border-radius: 999px; font-size: .95rem; }
+.cc-body { padding: 28px 32px 32px; }
+.cc-body h3 { margin: 0 0 10px; font-family: var(--font-serif), Georgia, serif; font-size: 1.7rem; font-weight: 400; }
+.cc-body h3 a { color: var(--ink-dark); text-decoration: none; }
+.cc-body p { margin: 0 0 18px; max-width: 48ch; }
+.cc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
+.cc-chips li { padding: 6px 13px; background: var(--cream); border: 1px solid #e3dccb; border-radius: 999px; font-size: .9rem; }
+.cc-link { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-dark); font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--sage); padding-bottom: 2px; }
+.cc-link svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cc-link:focus-visible, .cc-body h3 a:focus-visible { outline: 3px solid var(--terracotta-text); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .cc-photo img { transition: transform .6s ease; }
+  .cc-card:hover .cc-photo img { transform: scale(1.04); }
+}
+@media (max-width: 900px) { .cc { grid-template-columns: minmax(0, 1fr); gap: 24px; } .cc-card:nth-child(2) { margin-top: 0; } .cc-body { padding: 24px 22px 26px; } }

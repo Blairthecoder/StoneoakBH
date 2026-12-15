@@ -7,6 +7,7 @@ import OwnerProfiles from "@/components/OwnerProfiles";
 import CarePath from "@/components/CarePath";
 import ProofStrip from "@/components/ProofStrip";
 import FactsStrip from "@/components/FactsStrip";
+import CounselingCards from "@/components/CounselingCards";
 import CommunityArea from "@/components/CommunityArea";
 import OnlineBenefits from "@/components/OnlineBenefits";
 import ApproachExplorer from "@/components/ApproachExplorer";
@@ -90,16 +91,7 @@ export default function Home() {
             <h2>Counseling by Secure Video, Anywhere in Texas</h2>
             <p>{programs.counseling.delivery}. Accepting {programs.counseling.coverage}.</p>
           </div>
-          <div className="service-grid two">
-            {counseling.map((service, index) => (
-              <article className="service-card" key={service.slug}>
-                                <p className="eyebrow small">{service.eyebrow}</p>
-                <h3><Link href={`/services/${service.slug}`}>{service.title}</Link></h3>
-                <p>{service.short}</p>
-                <Link className="card-link" href={`/services/${service.slug}`}>Explore {service.title}</Link>
-              </article>
-            ))}
-          </div>
+          <CounselingCards services={counseling} />
         </div>
       </section>
 
