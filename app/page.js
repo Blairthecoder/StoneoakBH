@@ -9,17 +9,15 @@ import ProofStrip from "@/components/ProofStrip";
 import FactsStrip from "@/components/FactsStrip";
 import CounselingCards from "@/components/CounselingCards";
 import CommunityArea from "@/components/CommunityArea";
-import OnlineBenefits from "@/components/OnlineBenefits";
+import { BenefitsRow } from "@/components/OnlineBenefits";
 import ApproachExplorer from "@/components/ApproachExplorer";
 import FaqList from "@/components/FaqList";
-import { faqs, faithStatement, insurances, myths, photos, programs, services, site } from "@/lib/site";
-import { posts } from "@/lib/blog";
+import { faqs, faithStatement, photos, programs, services, site } from "@/lib/site";
 
 export const metadata = { alternates: { canonical: "/" } };
 
 const counseling = services.filter((s) => s.program === "counseling");
 const community = services.filter((s) => s.program === "community");
-const counselingPlans = insurances.filter((i) => i.scope === "counseling");
 
 
 export default function Home() {
@@ -46,7 +44,7 @@ export default function Home() {
       <FactsStrip facts={[
         { icon: "video", title: "Online Counseling", text: "Secure video from anywhere in Texas" },
         { icon: "clock", title: "No Wait List", text: "Free consultation to get started" },
-        { icon: "shield", title: "Aetna, Cigna, BCBS", text: "Benefits verified for you", logos: counselingPlans.filter((i) => i.logo).map((i) => ({ name: i.name, src: i.logo })) },
+        { icon: "shield", title: "Aetna, Cigna, BCBS", text: "Benefits verified for you" },
         { icon: "sprout", title: "All Ages", text: "Children, teens, and adults" },
       ]} />
 
@@ -56,42 +54,17 @@ export default function Home() {
 
       <ProofStrip />
 
-      <section className="intro-band" aria-labelledby="first-step">
-        <div className="shell">
-          <div className="band-top">
-            <h2 id="first-step">Making the First Step Easier</h2>
-            <p>Houston-based online counseling for children, teens, and adults anywhere in Texas. Every client is matched with a clinician based on needs, availability, and expertise.</p>
-          </div>
-          <ul className="band-points">
-            <li>
-              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="10" r="5" /><path d="M6 28c0-6 4.5-10 10-10s10 4 10 10" /></svg>
-              <h3>Support for adults</h3>
-              <p>Anxiety, stress, life changes, and relationships.</p>
-            </li>
-            <li>
-              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="4.5" /><path d="M3 28c0-5.5 4-9 9-9s9 3.5 9 9" /><circle cx="24" cy="15" r="3.2" /><path d="M19 28c0-3.6 2.2-6 5-6s5 2.4 5 6" /></svg>
-              <h3>Care for children and teens</h3>
-              <p>Parents stay involved.</p>
-            </li>
-            <li>
-              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 7h15v10H10l-4 4v-4H4z" /><path d="M22 12h6v10h-2v4l-4-4h-8v-3" /></svg>
-              <h3>Clear next steps</h3>
-              <p>You know who will follow up and what happens next.</p>
-            </li>
-          </ul>
-          <p className="band-tag">{site.tagline}</p>
-        </div>
-      </section>
-
       <section className="section services-editorial">
         <div className="shell">
           <div className="section-heading centered editorial-heading">
             <p className="eyebrow">Online counseling</p>
             <span className="eyebrow-rule centered-rule" aria-hidden="true" />
             <h2>Counseling by Secure Video, Anywhere in Texas</h2>
-            <p>{programs.counseling.delivery}. Accepting {programs.counseling.coverage}.</p>
+            <p>{programs.counseling.delivery}.</p>
           </div>
           <CounselingCards services={counseling} />
+          <BenefitsRow />
+          <div className="centered service-action"><Link className="button button-outline" href="/telehealth">How Online Counseling Works</Link></div>
         </div>
       </section>
 
@@ -100,10 +73,6 @@ export default function Home() {
           <CommunityArea services={community} delivery={programs.community.delivery} />
         </div>
       </section>
-
-      <OnlineBenefits title="Care That Comes to You" lede="StoneOak counseling happens by secure video, so getting support fits into real life.">
-        <Link className="button" href="/telehealth">How Online Counseling Works</Link>
-      </OnlineBenefits>
 
       <section className="section">
         <div className="shell">
@@ -133,39 +102,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section soft-section">
-        <div className="shell">
-          <div className="section-heading centered editorial-heading">
-            <p className="eyebrow">Myths vs. facts</p>
-            <span className="eyebrow-rule centered-rule" aria-hidden="true" />
-            <h2>Common Myths About Counseling</h2>
-          </div>
-          <div className="benefit-grid myth-grid">{myths.map(([m, f]) => <article key={m}><h3>{m}</h3><p><strong>Fact:</strong> {f}</p></article>)}</div>
-        </div>
-      </section>
-
       <OwnerProfiles compact />
-
-      <section className="section home-insurance">
-        <div className="shell">
-          <div className="section-heading centered editorial-heading">
-            <p className="eyebrow">Insurance</p>
-            <span className="eyebrow-rule centered-rule" aria-hidden="true" />
-            <h2>Insurance for Online Counseling</h2>
-            <p>Counseling accepts Aetna, Cigna, and Blue Cross Blue Shield of Texas. Ask about additional payment options. Medicaid applies to community services through a separate eligibility process.</p>
-          </div>
-          <div className="insurance-grid">
-            {counselingPlans.map((insurance) => <Link className="insurance-card" key={insurance.slug} href={`/start/insurance/${insurance.slug}`}><span>Counseling</span>{insurance.logo ? <img className="insurance-logo" src={insurance.logo} alt={insurance.name} /> : <strong>{insurance.name}</strong>}<small>Start With This Plan</small></Link>)}
-          </div>
-          <div className="centered insurance-action"><Link className="button button-square" href="/insurance#verify">Verify My Insurance</Link></div>
-        </div>
-      </section>
 
       <section className="section">
         <div className="shell process-wrap">
           <div className="section-heading centered"><p className="eyebrow">Getting Started</p><h2>Simple Steps to Get Started</h2></div>
           <div className="process-grid">
-            {[["Reach Out", "Ask about counseling online or call our team. Ask about a free consultation."], ["Insurance Check", "We verify your benefits for Aetna, Cigna, or BCBS of Texas, or discuss other payment options."], ["Clinician Match", "You are matched with a clinician based on needs, availability, and expertise."], ["Start Online", "Meet by secure video from home and set goals together."]].map(([title, text], index) => (
+            {[["Reach Out", "Ask about counseling online or call our team. Ask about a free consultation."], ["Insurance Check", "We verify your benefits before your first session, or talk through other payment options."], ["Clinician Match", "You are matched with a clinician based on needs, availability, and expertise."], ["Start Online", "Meet by secure video from home and set goals together."]].map(([title, text], index) => (
               <article key={title}><span>{index + 1}</span><h3>{title}</h3><p>{text}</p></article>
             ))}
           </div>
@@ -184,19 +127,18 @@ export default function Home() {
 
       <section className="section faq-preview">
         <div className="shell faq-grid">
-          <div><p className="eyebrow">Common Questions</p><h2>Clarity Before Care Begins</h2><p>Starting counseling can bring questions. These answers cover the most common first steps.</p><Link className="text-link" href="/faq">Read All FAQs</Link></div>
+          <div><p className="eyebrow">Common Questions</p><h2>Clarity Before Care Begins</h2><p>Starting counseling can bring questions. These answers cover the most common first steps.</p><Link className="text-link" href="/faq">Read All FAQs</Link>
+            <ul className="faq-links">
+              <li><Link className="inline-link" href="/faq#myths">Common myths about counseling</Link></li>
+              <li><Link className="inline-link" href="/blog/does-online-therapy-work">Does online therapy work?</Link></li>
+              <li><Link className="inline-link" href="/blog/how-much-does-therapy-cost">How much does therapy cost?</Link></li>
+              <li><Link className="inline-link" href="/blog/how-to-find-the-right-therapist">How to find the right therapist</Link></li>
+              <li><Link className="inline-link" href="/blog">All resources</Link></li>
+            </ul></div>
           <FaqList items={faqs.slice(0, 5)} />
         </div>
       </section>
 
-      <section className="section">
-        <div className="shell">
-          <div className="section-heading split-heading"><div><p className="eyebrow">Helpful Resources</p><h2>Guidance for the Next Step</h2></div><Link className="text-link" href="/blog">View All Resources</Link></div>
-          <div className="blog-grid home-blog-grid">
-            {["does-online-therapy-work", "how-much-does-therapy-cost", "how-to-find-the-right-therapist"].map((slug) => posts.find((p) => p.slug === slug)).filter(Boolean).map((post) => <article className="blog-card" key={post.slug}><p className="eyebrow small">{post.category}</p><h3><Link href={`/blog/${post.slug}`}>{post.title}</Link></h3><p>{post.description}</p><Link className="text-link" href={`/blog/${post.slug}`}>Read article<span className="visually-hidden">: {post.title}</span></Link></article>)}
-          </div>
-        </div>
-      </section>
       <CTA />
     </>
   );

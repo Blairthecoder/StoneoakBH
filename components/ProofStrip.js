@@ -30,14 +30,14 @@ export default function ProofStrip({ title = "Why people choose StoneOak", compa
             <div className="proof-stack">
               <article className="proof-tile proof-plans">
                 <h3>In network for counseling</h3>
-                <ul className="proof-logos">{plans.map((p) => <li key={p.slug}><img src={p.logo} alt={p.name} /></li>)}</ul>
-                <p>We verify your benefits before your first session, so you know where you stand. <Link href="/insurance">How insurance works</Link></p>
+                <ul className="proof-logos">{plans.map((p) => <li key={p.slug}><Link href={`/start/insurance/${p.slug}`}><img src={p.logo} alt={p.name} /></Link></li>)}</ul>
+                <p>We verify your benefits before your first session, so you know where you stand. <Link href="/insurance#verify">Verify my insurance</Link></p>
               </article>
 
-              <div className="proof-wait">
+              {compact && <div className="proof-wait">
                 <p><strong>No wait list</strong> for counseling right now.<br />Free consultation to start.</p>
                 <a href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
-              </div>
+              </div>}
             </div>
 
             <article className="proof-tile proof-match">
