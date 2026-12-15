@@ -4,6 +4,7 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ServiceClose from "@/components/ServiceClose";
 import ServicePath from "@/components/ServicePath";
+import FamiliarList from "@/components/FamiliarList";
 import JsonLd from "@/components/JsonLd";
 import { faqSchema, orgId } from "@/lib/schema";
 import { postsForService } from "@/lib/blog";
@@ -11,6 +12,16 @@ import { getService, insurances, programs, services, site } from "@/lib/site";
 
 const plans = insurances.filter((i) => i.scope === "counseling" && i.logo);
 // The mapped adult photo reads as a teen, so the page uses a clearly adult session photo (same as the homepage card).
+// Branded band colors per page: [who-it's-for band, FAQ band]. Light and branded sections alternate.
+const TONES = {
+  "adult-counseling": ["forest", "clay"],
+  "child-teen-counseling": ["clay", "forest"],
+  "targeted-case-management": ["spruce", "clay"],
+  "skills-training": ["clay", "forest"],
+  "psychosocial-rehabilitation": ["forest", "spruce"],
+};
+const CARE_FOR = { "adult-counseling": "Myself", "child-teen-counseling": "My child or teen" };
+const ARROW = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
 const HERO_PHOTO = { "adult-counseling": "/images/assessment-session.jpg" };
 
 export function generateStaticParams() { return services.map(({ slug }) => ({ slug })); }
@@ -51,7 +62,7 @@ export default async function ServiceDetail({ params }) {
   };
   const index = services.findIndex((s) => s.slug === service.slug);
   const flip = index % 2 === 1;
-  const tone = ["spruce", "clay", "sage"][index % 3];
+  const [tone, faqTone] = TONES[service.slug] || ["forest", "clay"];
   const heroPhoto = HERO_PHOTO[service.slug] || service.image;
   const facts = isCounseling
     ? ["Secure video, anywhere in Texas", "No wait list", "Free consultation"]
@@ -98,7 +109,12 @@ export default async function ServiceDetail({ params }) {
       <section className={`sv-familiar tone-${tone}`} aria-labelledby="sv-familiar-title">
         <div className="shell sv-familiar-grid">
           <h2 id="sv-familiar-title">{isCounseling ? "Does this sound familiar?" : `Who ${service.title} Is For`}</h2>
-          <ul className="sv-statements">{service.whoFor.map((w) => <li key={w}>{w}</li>)}</ul>
+          <FamiliarList
+            items={service.whoFor}
+            hint={isCounseling ? "Tap any that sound like you." : "Tap any that fit."}
+            cta={isCounseling
+              ? { note: "A free consultation is a good place to talk it through.", label: "Ask about counseling", href: `/telehealth?for=${encodeURIComponent(CARE_FOR[service.slug])}#request` }
+              : { note: "Our team can tell you whether this service fits.", label: "Ask about eligibility", href: `/start/service/${service.slug}` }} />
           <div className="sv-topics">
             <h3>{isCounseling ? "What we help with" : "What it can include"}</h3>
             <ul>{service.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
@@ -126,7 +142,7 @@ export default async function ServiceDetail({ params }) {
         </div>
       </section>
 
-      <section className="section sv-faq" aria-labelledby="sv-faq-title">
+      <section className={`section sv-faq tone-${faqTone}`} aria-labelledby="sv-faq-title">
         <div className="shell">
           <div className="sv-faq-head">
             <h2 id="sv-faq-title">{service.title} FAQs</h2>
@@ -145,11 +161,12 @@ export default async function ServiceDetail({ params }) {
             {related.map((r) => (
               <Link className="sv-tile" key={r.slug} href={`/services/${r.slug}`}>
                 <span className="sv-tile-photo"><Image src={HERO_PHOTO[r.slug] || r.image} alt="" fill sizes="(max-width: 760px) 100vw, 380px" /></span>
-                <span className="sv-tile-body"><small>{r.eyebrow}</small><strong>{r.title}</strong><em>{r.short}</em></span>
+                <span className="sv-tile-body"><small>{r.eyebrow}</small><strong>{r.title}</strong><em>{r.short}</em><span className="sv-tile-go">Explore {ARROW}</span></span>
               </Link>
             ))}
             <Link className="sv-tile sv-tile-guide" href="/find-care">
-              <span className="sv-tile-body"><small>Not sure?</small><strong>Find the right support</strong><em>Answer a few questions and see where to start. About one minute.</em></span>
+              <svg className="sv-tile-sprout" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V13" /><path d="M16 18c-6 0-9-3-9-8 6 0 9 3 9 8z" /><path d="M16 14c0-5 3-8 9-8 0 5-3 8-9 8z" /></svg>
+              <span className="sv-tile-body"><small>Not sure?</small><strong>Find the right support</strong><em>Answer a few questions and see where to start. About one minute.</em><span className="sv-tile-go">Start the guide {ARROW}</span></span>
             </Link>
           </div>
           {guides.length > 0 && (
@@ -158,7 +175,7 @@ export default async function ServiceDetail({ params }) {
                 <h3>{service.title} guides</h3>
                 <Link className="text-link" href="/blog">All resources</Link>
               </div>
-              <ul>{guides.map((g) => <li key={g.slug}><Link href={`/blog/${g.slug}`}><span>{g.category}</span>{g.title}</Link></li>)}</ul>
+              <ul>{guides.map((g) => <li key={g.slug}><Link href={`/blog/${g.slug}`}><span>{g.category}</span>{g.title}{ARROW}</Link></li>)}</ul>
             </div>
           )}
         </div>
