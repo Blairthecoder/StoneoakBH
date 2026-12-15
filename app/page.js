@@ -6,6 +6,7 @@ import CTA from "@/components/CTA";
 import OwnerProfiles from "@/components/OwnerProfiles";
 import CarePath from "@/components/CarePath";
 import ProofStrip from "@/components/ProofStrip";
+import FactsStrip from "@/components/FactsStrip";
 import FaqList from "@/components/FaqList";
 import { faqs, faithStatement, insurances, myths, photos, programs, services, site } from "@/lib/site";
 import { posts } from "@/lib/blog";
@@ -38,14 +39,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="trust-strip" aria-label="Highlights">
-        <div className="shell trust-strip-grid">
-          <p><strong>Online Counseling</strong><span>Secure video from anywhere in Texas</span></p>
-          <p><strong>No Wait List</strong><span>Free consultation to get started</span></p>
-          <p><strong>Aetna, Cigna, BCBS</strong><span>Benefits verified for you</span></p>
-          <p><strong>All Ages</strong><span>Children, teens, and adults</span></p>
-        </div>
-      </section>
+      <FactsStrip facts={[
+        { icon: "video", title: "Online Counseling", text: "Secure video from anywhere in Texas" },
+        { icon: "clock", title: "No Wait List", text: "Free consultation to get started" },
+        { icon: "shield", title: "Aetna, Cigna, BCBS", text: "Benefits verified for you", logos: counselingPlans.filter((i) => i.logo).map((i) => ({ name: i.name, src: i.logo })) },
+        { icon: "sprout", title: "All Ages", text: "Children, teens, and adults" },
+      ]} />
 
       <section className="section care-path-section" id="care-path">
         <div className="shell"><CarePath /></div>
