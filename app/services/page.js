@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ServiceClose from "@/components/ServiceClose";
-import { approach, insurances, programs, services, site } from "@/lib/site";
+import { approach, insurances, programs, services, site, logoDims } from "@/lib/site";
 
 export const metadata = {
   title: "Online Counseling & Community Services in Texas",
@@ -56,7 +56,7 @@ export default function ServicesPage() {
             <h2 id="so-counseling-title">Online Counseling Anywhere in Texas</h2>
             <div>
               <p>{programs.counseling.delivery}. No wait list, and a free consultation is available.</p>
-              <ul className="so-logos" aria-label="In network for counseling">{plans.map((p) => <li key={p.slug}><Link href={`/start/insurance/${p.slug}`} aria-label={`${p.name} coverage`}><img src={p.logo} alt={p.name} /></Link></li>)}</ul>
+              <ul className="so-logos" aria-label="In network for counseling">{plans.map((p) => <li key={p.slug}><Link href={`/start/insurance/${p.slug}`} aria-label={`${p.name} coverage`}><img src={p.logo} {...logoDims(p.logo)} loading="lazy" decoding="async" alt={p.name} /></Link></li>)}</ul>
             </div>
           </div>
           <div className="so-panels">
@@ -84,7 +84,7 @@ export default function ServicesPage() {
           <div className="so-community-intro">
             <h2 id="so-community-title">Medicaid Community Services in Greater Houston</h2>
             <p>{programs.community.delivery}. These services work with {programs.community.coverage} and have a separate eligibility process.</p>
-            <img className="so-tchp" src="/images/insurance/tchp.png" alt="Texas Children’s Health Plan" />
+            <img className="so-tchp" src="/images/insurance/tchp.png" width={539} height={383} loading="lazy" decoding="async" alt="Texas Children’s Health Plan" />
             <Link className="inline-link" href="/community-services">About community services</Link>
           </div>
           <ul className="so-rows">

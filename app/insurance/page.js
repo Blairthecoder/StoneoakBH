@@ -8,7 +8,7 @@ import NetlifyForm from "@/components/NetlifyForm";
 import { faqSchema } from "@/lib/schema";
 import RelatedPosts from "@/components/RelatedPosts";
 import { postsForTopic } from "@/lib/blog";
-import { insurances, programs, services, site } from "@/lib/site";
+import { insurances, programs, services, site, logoDims } from "@/lib/site";
 
 const counselingPlans = insurances.filter((i) => i.scope === "counseling");
 const medicaid = insurances.find((i) => i.scope === "community");
@@ -37,7 +37,7 @@ export default function InsurancePage() {
         <div className="shell">
           <div className="section-heading"><p className="eyebrow">{programs.counseling.label}</p><h2>Plans Accepted for Counseling</h2></div>
           <div className="insurance-grid">
-            {counselingPlans.map((insurance) => <Link className="insurance-card" key={insurance.slug} href={`/start/insurance/${insurance.slug}`}><span>Counseling</span>{insurance.logo ? <img className="insurance-logo" src={insurance.logo} alt={insurance.name} /> : <strong>{insurance.name}</strong>}<small>Start With This Plan</small></Link>)}
+            {counselingPlans.map((insurance) => <Link className="insurance-card" key={insurance.slug} href={`/start/insurance/${insurance.slug}`}><span>Counseling</span>{insurance.logo ? <img className="insurance-logo" src={insurance.logo} {...logoDims(insurance.logo)} loading="lazy" decoding="async" alt={insurance.name} /> : <strong>{insurance.name}</strong>}<small>Start With This Plan</small></Link>)}
           </div>
           <p className="coverage-disclaimer">Benefits and network participation can change. Coverage is confirmed for each client before services begin. Don’t see your plan? Ask about additional payment options.</p>
         </div>
@@ -70,7 +70,7 @@ export default function InsurancePage() {
       <section className="section">
         <div className="shell">
           <div className="section-heading"><p className="eyebrow">{programs.community.label}</p><h2>Medicaid for Community Services</h2><p>Targeted case management, skills development training, and psychosocial rehabilitation work with {medicaid.name} through a separate eligibility process. <Link className="inline-link" href="/community-services">About community services</Link></p></div>
-          <div className="insurance-grid"><div className="insurance-card static"><span>Community services</span><img className="insurance-logo tall" src="/images/insurance/tchp.png" alt="Texas Children’s Health Plan" /><small>Medicaid managed care plan</small></div></div>
+          <div className="insurance-grid"><div className="insurance-card static"><span>Community services</span><img className="insurance-logo tall" src="/images/insurance/tchp.png" width={539} height={383} loading="lazy" decoding="async" alt="Texas Children’s Health Plan" /><small>Medicaid managed care plan</small></div></div>
         </div>
       </section>
       <section className="section soft-section">

@@ -7,7 +7,7 @@ import ServicePath from "@/components/ServicePath";
 import JsonLd from "@/components/JsonLd";
 import { faqSchema, orgId } from "@/lib/schema";
 import { postsForService } from "@/lib/blog";
-import { getService, insurances, programs, services, site } from "@/lib/site";
+import { getService, insurances, programs, services, site, logoDims } from "@/lib/site";
 
 const plans = insurances.filter((i) => i.scope === "counseling" && i.logo);
 // The mapped adult photo reads as a teen, so the page uses a clearly adult session photo (same as the homepage card).
@@ -80,13 +80,13 @@ export default async function ServiceDetail({ params }) {
               {isCounseling ? (
                 <>
                   <span className="sv-plate-label">In network for counseling</span>
-                  <ul className="sv-plate-logos">{plans.map((p) => <li key={p.slug}><Link href={`/start/insurance/${p.slug}`} aria-label={`${p.name} coverage`}><img src={p.logo} alt={p.name} /></Link></li>)}</ul>
+                  <ul className="sv-plate-logos">{plans.map((p) => <li key={p.slug}><Link href={`/start/insurance/${p.slug}`} aria-label={`${p.name} coverage`}><img src={p.logo} {...logoDims(p.logo)} loading="lazy" decoding="async" alt={p.name} /></Link></li>)}</ul>
                   <span className="sv-plate-note">We verify your benefits before your first session.</span>
                 </>
               ) : (
                 <>
                   <span className="sv-plate-label">Works with Texas Medicaid</span>
-                  <ul className="sv-plate-logos is-single"><li><Link href="/start/insurance/medicaid" aria-label="Texas Medicaid coverage"><img src="/images/insurance/tchp.png" alt="Texas Children’s Health Plan" /></Link></li></ul>
+                  <ul className="sv-plate-logos is-single"><li><Link href="/start/insurance/medicaid" aria-label="Texas Medicaid coverage"><img src="/images/insurance/tchp.png" width={539} height={383} loading="lazy" decoding="async" alt="Texas Children’s Health Plan" /></Link></li></ul>
                   <span className="sv-plate-note">Managed care plans, including Texas Children’s Health Plan. Eligibility required.</span>
                 </>
               )}

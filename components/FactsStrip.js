@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { logoDims } from "@/lib/site";
 
 // The four facts under the hero. Each gets a line icon; the roots-style connector
 // draws between them once, when the strip scrolls into view. Static if motion is reduced.
@@ -37,7 +38,7 @@ export default function FactsStrip({ facts }) {
               <span>{f.text}</span>
               {f.logos && (
                 <span className="facts-logos">
-                  {f.logos.map((l) => <img key={l.name} src={l.src} alt={l.name} />)}
+                  {f.logos.map((l) => <img key={l.name} src={l.src} {...logoDims(l.src)} loading="lazy" decoding="async" alt={l.name} />)}
                 </span>
               )}
             </div>

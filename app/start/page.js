@@ -1,7 +1,7 @@
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import GuidedIntake from "@/components/GuidedIntake";
-import { insurances, services } from "@/lib/site";
+import { insurances, services, logoDims } from "@/lib/site";
 
 export const metadata = {
   title: "Start Secure Intake",
@@ -25,7 +25,7 @@ export default function StartPage() {
         <div className="shell">
           <div className="section-heading centered"><p className="eyebrow">Accepted Insurance</p><h2>Begin With Your Health Plan</h2><p>Choose a plan to select a service and continue to secure intake.</p></div>
           <div className="insurance-grid">
-            {insurances.map((insurance) => <Link className="insurance-card" key={insurance.slug} href={`/start/insurance/${insurance.slug}`}><span>{insurance.scope === "counseling" ? "Counseling" : "Community services"}</span>{insurance.logo ? <img className="insurance-logo" src={insurance.logo} alt={insurance.name} /> : <strong>{insurance.name}</strong>}<small>Start Insurance Intake</small></Link>)}
+            {insurances.map((insurance) => <Link className="insurance-card" key={insurance.slug} href={`/start/insurance/${insurance.slug}`}><span>{insurance.scope === "counseling" ? "Counseling" : "Community services"}</span>{insurance.logo ? <img className="insurance-logo" src={insurance.logo} {...logoDims(insurance.logo)} loading="lazy" decoding="async" alt={insurance.name} /> : <strong>{insurance.name}</strong>}<small>Start Insurance Intake</small></Link>)}
           </div>
           <p className="coverage-disclaimer">Benefits and network participation can change. StoneOak verifies coverage and eligibility before services begin. Not listed? Ask about additional payment options.</p>
         </div>

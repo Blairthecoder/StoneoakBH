@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { navLinks, services, site } from "@/lib/site";
 
 export default function Header() {
@@ -18,6 +19,32 @@ export default function Header() {
     if (mobileServicesMenu.current) mobileServicesMenu.current.open = false;
     if (mobileMenu.current) mobileMenu.current.open = false;
   };
+
+  // Close the open menus on navigation, on Escape, and on a tap outside them (touch users have no hover-out).
+  const pathname = usePathname();
+  useEffect(() => {
+    closeMobileNavigation();
+    closeDesktopServices();
+  }, [pathname]);
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key !== "Escape") return;
+      const open = [mobileMenu.current, desktopServicesMenu.current].find((d) => d?.open);
+      if (!open) return;
+      open.open = false;
+      open.querySelector("summary")?.focus();
+    };
+    const onPointer = (e) => {
+      if (mobileMenu.current?.open && !mobileMenu.current.contains(e.target)) closeMobileNavigation();
+      if (desktopServicesMenu.current?.open && !desktopServicesMenu.current.contains(e.target)) closeDesktopServices();
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, []);
 
   return (
     <>
@@ -50,19 +77,20 @@ export default function Header() {
           </nav>
           <Link className="button button-small desktop-cta" href="/telehealth#request">Ask about counseling</Link>
           <details className="mobile-menu" ref={mobileMenu}>
-            <summary aria-label="Open navigation">Menu</summary>
+            <summary aria-label="Site menu">Menu</summary>
             <nav aria-label="Mobile navigation">
               <details className="mobile-services-menu" ref={mobileServicesMenu}>
                 <summary>Services</summary>
                 <Link href="/services" onClick={closeMobileNavigation}>View All Services</Link>
-                {services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`} onClick={closeMobileNavigation}>{service.navTitle}</Link>)}
+                {services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`} onClick={closeMobileNavigation}>{service.navTitle || service.title}</Link>)}
               </details>
               <Link href="/community-services" onClick={closeMobileNavigation}>Community Services</Link>
               <Link href="/find-care" onClick={closeMobileNavigation}>Find the Right Support</Link>
               {navLinks.map(([label, href]) => <Link key={href} href={href} onClick={closeMobileNavigation}>{label}</Link>)}
               <Link href="/refer-a-client" onClick={closeMobileNavigation}>Refer Someone</Link>
               <Link href="/faq" onClick={closeMobileNavigation}>FAQs</Link>
-              <Link href="/telehealth#request" onClick={closeMobileNavigation}>Ask about counseling</Link>
+              <a className="mobile-nav-phone" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
+              <Link className="mobile-nav-cta" href="/telehealth#request" onClick={closeMobileNavigation}>Ask about counseling</Link>
             </nav>
           </details>
         </div>
