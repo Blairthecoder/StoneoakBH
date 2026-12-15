@@ -3,7 +3,7 @@ import { owners, site } from "@/lib/site";
 
 // Closing block for the services pages. One clear action, the phone number at full size,
 // and the facts a visitor can check (leadership, NPI) instead of a generic CTA band.
-export default function ServiceClose({ community = false, primary }) {
+export default function ServiceClose({ community = false, primary, email = false }) {
   const lead = owners[0];
   const [label, href] = primary || (community ? ["Ask about eligibility", "/start"] : ["Ask about counseling", "/telehealth#request"]);
   return (
@@ -18,7 +18,7 @@ export default function ServiceClose({ community = false, primary }) {
             <Link className="button button-light" href={href}>{label}</Link>
             <a className="sv-close-phone" href={site.phoneHref} data-track="click-to-call"><span>Or call</span> {site.phone}</a>
           </div>
-          <p className="sv-close-hours">{site.hours}.{community
+          <p className="sv-close-hours">{site.hours}.{email && <> Email <a href={`mailto:${site.email}`}>{site.email}</a>.</>}{community
             ? <> Looking for counseling instead? <Link href="/telehealth#request">Ask about counseling</Link></>
             : <> Referring a client? <Link href="/refer-a-client">Refer someone</Link></>}</p>
         </div>

@@ -1,12 +1,10 @@
 import { pages } from "@/lib/pages";
-import PracticeCredentials from "@/components/PracticeCredentials";
 import Image from "next/image";
-import CTA from "@/components/CTA";
-import PageHero from "@/components/PageHero";
+import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import OwnerProfiles from "@/components/OwnerProfiles";
 import LiteYouTube from "@/components/LiteYouTube";
-import { approach, faithStatement, mission, ownersStory, photos, site, values } from "@/lib/site";
+import ServiceClose from "@/components/ServiceClose";
+import { faithStatement, mission, owners, ownersStory, photos, site, values } from "@/lib/site";
 
 export const metadata = {
   title: "About Us: Owners, Mission & Values",
@@ -14,58 +12,119 @@ export const metadata = {
   alternates: { canonical: "/about" },
 };
 
+const facts = [
+  ["Organization NPI", site.npi],
+  ["Registry status", "Active organization record"],
+  ["Registered taxonomy", `${site.taxonomy} (${site.taxonomyCode})`],
+  ["Authorized official", site.authorizedOfficial],
+];
+
+// Where the practice comes from and who it reaches, in order.
+const route = [
+  ["Louisiana", "Where our values of hospitality and resilience began"],
+  ["Houston", "Home base, with community services in Greater Houston"],
+  ["All of Texas", "Online counseling for clients anywhere in the state"],
+];
+
 export default function AboutPage() {
   return (
     <>
       <Breadcrumbs items={[["About", "/about"]]} />
-      <PageHero eyebrow={pages.about.eyebrow} title={pages.about.title} intro={pages.about.intro}  actions={[["Ask about counseling", "/telehealth#request"], ["Meet our founders", "#owners"]]} phone />
-      <section className="section">
-        <div className="shell image-copy-grid reverse">
-          <div>
-            <p className="eyebrow">Our Story</p>
-            <h2>Planting the Seeds of Lasting Stability</h2>
-            <p className="lede-small">{mission}</p>
-            <p>StoneOak was founded to make the first step easier for people who know something needs to change but are not sure where to start. We believe in nurturing growth over time, much like a seed developing into a strong and stable oak tree. Through guidance, structure, and compassionate care, we help individuals overcome challenges and build a foundation for a healthier future. Our story is rooted in service, driven by impact, and focused on strengthening generations to come.</p>
-            <p>We believe every individual can grow stronger with the right support, guidance, and environment. From early intervention to ongoing support, we help each client build a strong foundation.</p>
+
+      <section className="sv-hero ab-hero">
+        <div className="shell sv-hero-grid">
+          <div className="sv-hero-copy">
+            <p className="sv-kicker">{pages.about.eyebrow}</p>
+            <h1>{pages.about.title}</h1>
+            <p className="lede">{pages.about.intro}</p>
+            <div className="sv-hero-actions">
+              <Link className="button" href="/telehealth#request">Ask about counseling</Link>
+              <a className="button button-outline" href="#owners">Meet our founders</a>
+            </div>
+            <a className="sv-hero-call" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
           </div>
-          <Image className="rounded-image" src={photos.about.image} alt={photos.about.alt} width={1024} height={1200} sizes="(max-width: 860px) 100vw, 46vw" />
+          <figure className="sv-hero-media">
+            <div className="sv-hero-photo"><Image src={photos.about.image} alt={photos.about.alt} fill priority sizes="(max-width: 900px) 100vw, 520px" /></div>
+            <figcaption className="sv-plate ab-plate">
+              <span className="sv-plate-label">Registered practice</span>
+              <span className="ab-plate-npi">NPI {site.npi}</span>
+              <a className="ab-plate-link" href={site.npiRegistryUrl} target="_blank" rel="noreferrer">Verify with the CMS NPI Registry</a>
+            </figcaption>
+          </figure>
         </div>
       </section>
-      <section className="section soft-section">
-        <div className="shell two-column">
-          <div><p className="eyebrow">Watch</p><h2>Get to Know StoneOak</h2><p>Hear how our team supports people across Houston and Texas.</p></div>
-          <LiteYouTube id={site.videoId} title="About StoneOak Behavioral Health" />
+
+      <section className="ab-story" aria-labelledby="ab-story-title">
+        <div className="shell ab-story-grid">
+          <div>
+            <h2 id="ab-story-title">From Louisiana Roots to the Heart of Houston</h2>
+            <p className="ab-quote">{ownersStory}</p>
+            <p className="ab-mission">{mission} Like a seed growing into a strong oak, lasting change takes guidance, structure, and time.</p>
+          </div>
+          <ol className="ab-route" aria-label="Where StoneOak comes from and who it serves">
+            {route.map(([place, text]) => <li key={place}><strong>{place}</strong><span>{text}</span></li>)}
+          </ol>
         </div>
       </section>
-      <PracticeCredentials detailed />
-      <div id="owners"><OwnerProfiles /></div>
-      <section className="section">
-        <div className="shell narrow centered"><p className="eyebrow">Our Story &amp; Calling</p><h2>From Louisiana Roots to the Heart of Houston</h2><p className="lede-small">{ownersStory}</p></div>
-      </section>
-      <section className="section soft-section">
-        <div className="shell values-grid">
-          <article><p className="eyebrow small">Our Mission</p><h2>Making the First Step Easier</h2><p>{mission}</p></article>
-          <article><p className="eyebrow small">Faith &amp; Values</p><h2>Faith-Informed, Open to All</h2><p>{faithStatement}</p></article>
+
+      <section className="section ab-owners" id="owners" aria-labelledby="ab-owners-title">
+        <div className="shell">
+          <div className="ab-owners-head">
+            <h2 id="ab-owners-title">The Dedicated Hearts Behind StoneOak</h2>
+            <p>Tamar and Darius Batton bring nursing, psychiatric care, and mentorship experience to helping people find a clearer path forward.</p>
+          </div>
+          {owners.map((o, i) => (
+            <article className={`ab-person${i % 2 ? " is-flipped" : ""}`} key={o.name}>
+              <div className="ab-portrait">
+                {o.photo ? <Image src={o.photo} alt={`Portrait of ${o.name}`} fill sizes="(max-width: 760px) 70vw, 340px" /> : <span aria-hidden="true">{o.initials}</span>}
+              </div>
+              <div className="ab-person-body">
+                <p className="ab-role">{o.role}</p>
+                <h3>{o.name}</h3>
+                <ul className="ab-creds">{o.credentials.map((c) => <li key={c}>{c}</li>)}</ul>
+                <h4>{o.heading}</h4>
+                <blockquote><p>{o.story}</p></blockquote>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
-      <section className="section" id="values">
-        <div className="shell"><div className="section-heading centered"><p className="eyebrow">Our Values</p><h2>The Principles That Guide Us</h2><p>Our work is anchored in a commitment to excellence, integrity, and the long-term well-being of the families we serve.</p></div><div className="principles-grid five">{values.map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}</div></div>
-      </section>
-      <section className="section soft-section">
-        <div className="shell"><div className="section-heading centered"><p className="eyebrow">Our Approach</p><h2>How We Care for Clients</h2><p>Each client is matched with a clinician based on needs, clinician availability, and expertise.</p></div><div className="principles-grid">{approach.map((t) => <article key={t}><h3>{t}</h3></article>)}</div></div>
-      </section>
-      <section className="section">
-        <div className="shell trust-contact">
-          <div><p className="eyebrow">Contact Information</p><h2>A Houston-Based Team</h2><p>Questions about counseling, community services, insurance, or referrals? {site.responseTime}</p></div>
-          <address>
-            <a href={site.phoneHref} data-track="click-to-call">{site.phone}</a>
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-            <span>Houston, Texas</span>
-            <span>{site.hours}</span>
-          </address>
+
+      <section className="ab-proof" aria-label="Verify and watch">
+        <div className="shell ab-proof-grid">
+          <div>
+            <h2 id="credentials-title">Practice information you can verify</h2>
+            <p>{site.legalName} is a Houston-based behavioral health organization serving eligible clients across Texas by secure telehealth.</p>
+            <dl className="ab-facts">
+              {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+            </dl>
+            <a className="ab-verify" href={site.npiRegistryUrl} target="_blank" rel="noreferrer">Verify this record with the CMS NPI Registry<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg></a>
+          </div>
+          <div className="ab-video">
+            <h2>Get to Know StoneOak</h2>
+            <p>Hear how our team supports people across Houston and Texas.</p>
+            <LiteYouTube id={site.videoId} title="About StoneOak Behavioral Health" />
+          </div>
         </div>
       </section>
-      <CTA />
+
+      <section className="section ab-values" id="values" aria-labelledby="ab-values-title">
+        <div className="shell ab-values-grid">
+          <div className="ab-values-intro">
+            <h2 id="ab-values-title">The Principles That Guide Us</h2>
+            <p>Our work is anchored in a commitment to excellence, integrity, and the long-term well-being of the families we serve.</p>
+            <div className="ab-faith">
+              <h2>Faith-Informed, Open to All</h2>
+              <p>{faithStatement}</p>
+            </div>
+          </div>
+          <ul className="ab-values-list">
+            {values.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}
+          </ul>
+        </div>
+      </section>
+
+      <ServiceClose email />
     </>
   );
 }
