@@ -1208,3 +1208,20 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .ob-list strong { display: block; font-family: var(--font-serif), Georgia, serif; font-size: 1.25rem; font-weight: 400; color: var(--ink-dark); }
 .ob-list li > div > span { display: block; margin-top: 2px; color: #55604f; line-height: 1.5; }
 @media (max-width: 900px) { .ob-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } .ob-intro p { max-width: none; } }
+
+/* Community area (Dec 15): service-area schematic beside a plain list of the three services */
+.ca { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 56px; align-items: center; }
+.ca-map { margin: 0; padding: 20px 20px 16px; background: var(--ink-dark); border-radius: 22px; }
+.ca-map svg { display: block; width: 100%; height: auto; font-family: var(--font-sans, "DM Sans"), system-ui, sans-serif; }
+.ca-map figcaption { margin-top: 8px; text-align: center; color: #c3cfbd; font-size: .85rem; }
+.ca-body h2 { margin: 0 0 14px; text-wrap: balance; }
+.ca-body > p { margin: 0 0 24px; max-width: 52ch; }
+.ca-list { margin: 0 0 28px; padding: 0; list-style: none; border-top: 1px solid #ddd4bf; }
+.ca-list li { border-bottom: 1px solid #ddd4bf; }
+.ca-list a { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 4px; color: var(--ink-dark); text-decoration: none; transition: padding .2s, background .2s; }
+.ca-list a:hover, .ca-list a:focus-visible { background: var(--cream); padding-left: 14px; }
+.ca-list a:focus-visible { outline: 3px solid var(--terracotta-text); outline-offset: -3px; }
+.ca-list strong { display: block; font-family: var(--font-serif), Georgia, serif; font-size: 1.3rem; font-weight: 400; }
+.ca-list em { display: block; margin-top: 2px; font-style: normal; color: #55604f; font-size: .95rem; line-height: 1.45; max-width: 46ch; }
+.ca-list svg { flex: 0 0 22px; width: 22px; height: 22px; fill: none; stroke: var(--forest, #2f5d3a); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 900px) { .ca { grid-template-columns: minmax(0, 1fr); gap: 28px; } .ca-body { order: -1; } }

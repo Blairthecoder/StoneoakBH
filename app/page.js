@@ -7,6 +7,7 @@ import OwnerProfiles from "@/components/OwnerProfiles";
 import CarePath from "@/components/CarePath";
 import ProofStrip from "@/components/ProofStrip";
 import FactsStrip from "@/components/FactsStrip";
+import CommunityArea from "@/components/CommunityArea";
 import OnlineBenefits from "@/components/OnlineBenefits";
 import ApproachExplorer from "@/components/ApproachExplorer";
 import FaqList from "@/components/FaqList";
@@ -99,22 +100,12 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <div className="section-heading centered editorial-heading program-sub">
-            <p className="eyebrow">Community services</p>
-            <h2>Medicaid Community Services in Greater Houston</h2>
-            <p>{programs.community.delivery}, for eligible individuals. Community services have a separate eligibility process. Ask about eligibility and availability.</p>
-          </div>
-          <div className="service-grid three">
-            {community.map((service) => (
-              <article className="service-card" key={service.slug}>
-                <p className="eyebrow small">{service.eyebrow}</p>
-                <h3><Link href={`/services/${service.slug}`}>{service.title}</Link></h3>
-                <p>{service.short}</p>
-                <Link className="card-link" href={`/services/${service.slug}`}>Learn more<span className="visually-hidden"> about {service.title}</span></Link>
-              </article>
-            ))}
-          </div>
-          <div className="centered service-action"><Link className="button button-outline" href="/community-services">Explore Community Services</Link></div>
+        </div>
+      </section>
+
+      <section className="section ca-section">
+        <div className="shell">
+          <CommunityArea services={community} delivery={programs.community.delivery} />
         </div>
       </section>
 
