@@ -31,7 +31,7 @@ export default function Header() {
       <header className="site-header">
         <div className="shell nav-wrap">
           <Link href="/" className="brand" aria-label="StoneOak Behavioral Health home">
-            <Image src="/images/stoneoak-health-wellness-logo.png" alt="StoneOak Health and Wellness logo" width={1200} height={248} priority />
+            <Image src="/images/stoneoak-behavioral-health-logo.png" alt="StoneOak Behavioral Health logo" width={1170} height={248} priority />
           </Link>
           <nav className="desktop-nav" aria-label="Primary navigation">
             <details className="nav-dropdown" ref={desktopServicesMenu}>
