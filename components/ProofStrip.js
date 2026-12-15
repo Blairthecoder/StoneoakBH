@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { therapyApproaches } from "@/lib/approaches";
 import { insurances, owners, site } from "@/lib/site";
@@ -20,23 +19,25 @@ export default function ProofStrip({ title = "Why people choose StoneOak", compa
         </div>
         <div className="proof-bento">
           <article className="proof-tile proof-lead">
-            {lead.photo && <Image className="proof-lead-photo" src={lead.photo} alt={`Portrait of ${lead.name}`} width={360} height={360} sizes="120px" />}
-            <h3>Led by a psychiatric nurse practitioner</h3>
-            <p>{lead.name}, is a psychiatric mental health nurse practitioner and registered nurse. She started StoneOak for people who know something needs to change but not where to start.</p>
-            <ul className="proof-creds">{lead.credentials.map((c) => <li key={c}>{c}</li>)}</ul>
+            <div>
+              <h3>Nurse practitioner-led</h3>
+              <p>Founded by {lead.name}, a psychiatric mental health nurse practitioner and registered nurse.</p>
+            </div>
             <p className="proof-links"><Link href="/about#owners">Meet our leadership</Link><a href={site.npiRegistryUrl} target="_blank" rel="noreferrer">Verify our NPI ({site.npi})</a></p>
           </article>
 
-          <div className="proof-stack">
-            <article className="proof-tile proof-plans">
-              <h3>In network for counseling</h3>
-              <ul className="proof-logos">{plans.map((p) => <li key={p.slug}><img src={p.logo} alt={p.name} /></li>)}</ul>
-              <p>We verify your benefits before your first session, so you know where you stand. <Link href="/insurance">How insurance works</Link></p>
-            </article>
+          <div className="proof-row">
+            <div className="proof-stack">
+              <article className="proof-tile proof-plans">
+                <h3>In network for counseling</h3>
+                <ul className="proof-logos">{plans.map((p) => <li key={p.slug}><img src={p.logo} alt={p.name} /></li>)}</ul>
+                <p>We verify your benefits before your first session, so you know where you stand. <Link href="/insurance">How insurance works</Link></p>
+              </article>
 
-            <div className="proof-wait">
-              <p><strong>No wait list</strong> for counseling right now.<br />Free consultation to start.</p>
-              <a href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
+              <div className="proof-wait">
+                <p><strong>No wait list</strong> for counseling right now.<br />Free consultation to start.</p>
+                <a href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
+              </div>
             </div>
 
             <article className="proof-tile proof-match">

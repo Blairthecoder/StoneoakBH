@@ -1052,26 +1052,30 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   .cp-quote blockquote { font-size: 1.1rem; }
 }
 
-/* Proof (Dec 15): one dark lead tile beside three stacked tiles, then a single faith line */
+/* Proof (Dec 15): a slim dark lead banner, then insurance + wait list beside the matching tile, then one faith line */
 .proof-section { background: var(--paper); }
 .proof-head { margin-bottom: 36px; }
 .proof-head p { color: var(--muted); font-size: 1.05rem; }
-.proof-bento { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 16px; align-items: stretch; }
+.proof-bento { display: grid; gap: 16px; }
+.proof-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
 .proof-stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.proof-stack .proof-lead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; padding: 30px 36px; color: white; background: #1f3a28; }
+.proof-lead h3 { margin: 0 0 8px; color: white; font-size: clamp(1.7rem, 2.6vw, 2.2rem); }
+.proof-lead p { max-width: 52ch; color: rgba(255,255,255,.86); }
+.proof-links { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin: 0 !important; }
+.proof-lead a { color: white; text-decoration-color: rgba(255,255,255,.45); }
+.proof-lead :focus-visible { outline-color: #f6d4c0; }
+
 .proof-tile { position: relative; padding: 30px 32px; background: #f2f5ef; border-radius: 20px; }
 .proof-tile h3 { margin: 0 0 12px; color: var(--ink-dark); font-family: var(--font-serif), Georgia, serif; font-size: clamp(1.35rem, 1.9vw, 1.6rem); font-weight: 400; line-height: 1.2; }
 .proof-tile p { margin: 0 0 14px; }
 .proof-tile p:last-child { margin-bottom: 0; }
 .proof-tile a, .proof-wait a, .proof-faith a { color: var(--teal); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(53,94,59,.35); text-underline-offset: 4px; }
 
-.proof-lead { display: flex; flex-direction: column; padding: 36px; color: white; background: #1f3a28; }
-.proof-lead h3 { max-width: 14ch; color: white; font-size: clamp(1.8rem, 2.8vw, 2.4rem); }
-.proof-lead p { color: rgba(255,255,255,.84); }
-.proof-lead-photo { width: 168px; height: 168px; margin-bottom: 32px; object-fit: cover; border-radius: 50%; border: 3px solid rgba(255,255,255,.9); }
-.proof-creds { margin: 4px 0 0; padding: 0; list-style: none; }
-.proof-creds li { padding: 10px 0; color: white; border-top: 1px solid rgba(255,255,255,.16); font-weight: 600; }
-.proof-creds { margin-bottom: 24px; }
-.proof-links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: auto !important; padding-top: 22px; }
+.proof-lead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; padding: 30px 36px; color: white; background: #1f3a28; }
+.proof-lead h3 { margin: 0 0 8px; color: white; font-size: clamp(1.7rem, 2.6vw, 2.2rem); }
+.proof-lead p { max-width: 52ch; color: rgba(255,255,255,.86); }
+.proof-links { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin: 0 !important; }
 .proof-lead a { color: white; text-decoration-color: rgba(255,255,255,.45); }
 .proof-lead :focus-visible { outline-color: #f6d4c0; }
 
@@ -1093,16 +1097,14 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .proof-faith strong { color: var(--ink-dark); }
 
 @media (max-width: 900px) {
-  .proof-bento { grid-template-columns: minmax(0, 1fr); }
-  .proof-lead h3 { max-width: none; }
+  .proof-row { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
-  .proof-bento, .proof-stack { gap: 12px; }
+  .proof-bento, .proof-stack, .proof-row { gap: 12px; }
   .proof-tile, .proof-lead { padding: 24px 22px; }
-  .proof-lead-photo { margin-bottom: 20px; }
   .proof-logos { gap: 8px; }
   .proof-logos li { min-height: 64px; padding: 8px; }
   .proof-wait { flex-wrap: wrap; padding: 18px 22px; }
-  .proof-lead-photo { width: 120px; height: 120px; }
   .proof-faith { text-align: left; }
 }
+.proof-match { display: flex; flex-direction: column; justify-content: center; }
