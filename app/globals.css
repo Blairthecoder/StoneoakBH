@@ -1735,3 +1735,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   .ta-fig-cbt { width: calc(100% - 70px); }
   .ta-fig-cbt span { padding: 8px 13px; font-size: 1rem; }
 }
+.sv-statements button { padding-left: 14px; }
+.sv-statements button:hover { padding-left: 18px; }
+@media (max-width: 760px) { .sv-statements button { padding: 16px 10px 16px 12px; } .sv-statements button:hover { padding-left: 12px; } }
+@media (prefers-reduced-motion: reduce) { .sv-statements button:hover { padding-left: 14px; } }
