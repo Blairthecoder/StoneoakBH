@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { owners, site } from "@/lib/site";
 
-// "Find your care path": one screen, three choices, a live answer.
+// "Find your care path": three short questions, one at a time, then a plain answer.
 // Facts come from the practice intake form only. Nothing here is saved or sent.
 
 const PLANS = [
@@ -67,70 +68,139 @@ function resolve({ who, need, plan }) {
   };
 }
 
-// A visible phrase sized to its text, with the native select laid over it.
-// The select stays the real, accessible control; the phrase is what people read.
-function Blank({ id, label, value, onChange, options, placeholder, tail }) {
-  const text = value ? options.find(([v]) => v === value)[1] : placeholder;
-  const cut = text.lastIndexOf(" ");
+const Icon = ({ name }) => {
+  const paths = {
+    adult: <><circle cx="16" cy="10" r="5" /><path d="M6 28c0-6 4.5-10 10-10s10 4 10 10" /></>,
+    child: <><circle cx="12" cy="9" r="4.5" /><path d="M3 28c0-5.5 4-9 9-9s9 3.5 9 9" /><circle cx="24" cy="15" r="3.2" /><path d="M19 28c0-3.6 2.2-6 5-6s5 2.4 5 6" /></>,
+    pro: <><rect x="7" y="5" width="18" height="23" rx="2.5" /><path d="M12 5V3.5h8V5M11.5 13h9M11.5 18h9M11.5 23h5" /></>,
+    talk: <><path d="M4 7h15v10H10l-4 4v-4H4z" /><path d="M22 12h6v10h-2v4l-4-4h-8v-3" /></>,
+    resources: <><circle cx="7" cy="8" r="3" /><circle cx="25" cy="8" r="3" /><circle cx="16" cy="25" r="3" /><path d="M9.5 9.5l5 13M22.5 9.5l-5 13M10 8h12" /></>,
+    skills: <><path d="M4 27h8v-7h8v-7h8" /><path d="M24 6l4 4-4 4" /></>,
+  };
+  return <svg className="cp-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">{paths[name]}</svg>;
+};
+
+const WHO_TILES = [
+  ["adult", "Myself or another adult", "For you, a partner, or a family member 18 or older"],
+  ["child", "My child or teen", "Parents and caregivers stay involved"],
+  ["pro", "Someone I support professionally", "Teachers, case workers, physicians, and other referrers"],
+];
+const NEED_TILES = [
+  ["talk", "Someone to talk with", "Counseling for stress, anxiety, mood, grief, or family changes"],
+  ["resources", "Help with resources and coordination", "Connecting school, doctors, and community supports"],
+  ["skills", "Help with daily living or social skills", "Practical routines, emotional regulation, independence"],
+];
+const PLAN_TILES = [
+  ["aetna", "Aetna", "/images/insurance/aetna.png"],
+  ["cigna", "Cigna", "/images/insurance/cigna.png"],
+  ["bcbs", "Blue Cross Blue Shield of Texas", "/images/insurance/bcbstx.png"],
+  ["medicaid", "Texas Medicaid or a Medicaid plan"],
+  ["other", "Another plan or self-pay"],
+  ["unsure", "I'm not sure"],
+];
+const label = (list, v) => (list.find(([k]) => k === v) || [])[1];
+
+function Tiles({ name, options, value, onPick, logos = false }) {
   return (
-    <span className={value ? "cp-blank is-set" : "cp-blank"}>
-      <span className="cp-blank-text" aria-hidden="true">{text.slice(0, cut + 1)}<span className="cp-blank-end">{text.slice(cut + 1)}</span></span>{tail}
-      <label className="visually-hidden" htmlFor={id}>{label}</label>
-      <select id={id} value={value} onChange={(e) => onChange(e.target.value)}>
-        <option value="">{placeholder}</option>
-        {options.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
-      </select>
-    </span>
+    <div className={logos ? "cp-tiles cp-tiles-plans" : "cp-tiles"} role="radiogroup" aria-label={name}>
+      {options.map(([v, title, extra]) => (
+        <button type="button" role="radio" aria-checked={value === v} key={v} className={value === v ? "cp-tile is-on" : "cp-tile"} onClick={() => onPick(v)}>
+          {logos ? (extra ? <img src={extra} alt={title} className="cp-logo" /> : <span className="cp-tile-title">{title}</span>)
+            : <><Icon name={v} /><span className="cp-tile-title">{title}</span><span className="cp-tile-sub">{extra}</span></>}
+        </button>
+      ))}
+    </div>
   );
 }
-
-const WHO_PHRASE = [["adult", "myself or another adult"], ["child", "my child or teen"], ["pro", "someone I support professionally"]];
-const NEED_PHRASE = [["talk", "someone to talk with"], ["resources", "help with resources and coordination"], ["skills", "help with daily living or social skills"]];
-const PLAN_PHRASE = [["aetna", "Aetna"], ["cigna", "Cigna"], ["bcbs", "Blue Cross Blue Shield of Texas"], ["medicaid", "Texas Medicaid"], ["other", "another plan or self-pay"], ["unsure", "a plan I'm not sure about"]];
 
 export default function CarePath({ heading = "h2" }) {
   const [who, setWho] = useState("");
   const [need, setNeed] = useState("");
   const [plan, setPlan] = useState("");
+  const [planDone, setPlanDone] = useState(false);
+  const stepRef = useRef(null);
+  const [touched, setTouched] = useState(false);
   const H = heading;
-  const ready = who === "pro" || (who && need);
-  const result = ready ? resolve({ who, need, plan }) : null;
+  const lead = owners[0];
+
+  const step = !who ? 1 : who !== "pro" && !need ? 2 : who !== "pro" && !planDone ? 3 : 4;
+  const total = who === "pro" ? 1 : 3;
+  const result = step === 4 ? resolve({ who, need, plan: planDone ? plan : "" }) : null;
+
+  useEffect(() => { if (touched && stepRef.current) stepRef.current.focus({ preventScroll: true }); }, [step, touched]);
+
+  const pickWho = (v) => { setTouched(true); setWho(v); setNeed(""); setPlan(""); setPlanDone(false); };
+  const pickNeed = (v) => { setTouched(true); setNeed(v); };
+  const pickPlan = (v) => { setTouched(true); setPlan(v); setPlanDone(true); };
+  const restart = () => { setTouched(true); setWho(""); setNeed(""); setPlan(""); setPlanDone(false); };
+
+  const answered = [
+    who && ["Care for", label(WHO_TILES, who), () => { setTouched(true); setWho(""); setNeed(""); setPlanDone(false); }],
+    need && ["Looking for", label(NEED_TILES, need), () => { setTouched(true); setNeed(""); setPlanDone(false); }],
+    planDone && ["Paying with", plan ? label(PLAN_TILES, plan) : "Skipped", () => { setTouched(true); setPlan(""); setPlanDone(false); }],
+  ].filter(Boolean);
 
   return (
     <div className="care-path">
-      <div className="cp-intro-row">
+      <div className="cp-head">
         <H className="cp-title">Not sure where to start?</H>
-        <p className="cp-intro">Fill in the blanks and we will point you to the right service, tell you whether your insurance fits, and explain what happens next. Nothing you choose is saved.</p>
+        <p className="cp-intro">Answer three quick questions. You&rsquo;ll see which service fits, whether your insurance is accepted, and what happens next.</p>
       </div>
-      <p className="cp-sentence">
-        I&rsquo;m looking for care for{" "}
-        <Blank id="cp-who" label="Who is the care for?" value={who} onChange={(v) => { setWho(v); if (v === "pro") setNeed(""); }} options={WHO_PHRASE} placeholder="choose who" tail={who === "pro" ? "." : ","} />
-        {who !== "pro" && <>
-          {" "}and we could use{" "}
-          <Blank id="cp-need" label="What kind of help?" value={need} onChange={setNeed} options={NEED_PHRASE} placeholder="choose what kind of help" tail="." />
-          {" "}We&rsquo;d pay with{" "}
-          <Blank id="cp-plan" label="How will you pay? (optional)" value={plan} onChange={setPlan} options={PLAN_PHRASE} placeholder="our plan (optional)" tail="." />
-        </>}
-      </p>
-      <div className="cp-answer" aria-live="polite">
-        {!result ? (
-          <p className="cp-empty-text">Our suggestion will appear here as soon as you choose who the care is for and what kind of help you need.</p>
-        ) : (
-          <div className="cp-answer-grid" key={result.path + (result.fit ? result.fit.text : "")}>
-            <div>
-              <p className="cp-kicker">We&rsquo;d suggest</p>
-              <p className="cp-path">{result.path}</p>
-              {result.note && <p className="cp-note">{result.note}</p>}
-              {result.fit && <p className={`cp-fit cp-fit-${result.fit.tone}`}>{result.fit.text}</p>}
-            </div>
-            <div>
-              <p className="cp-kicker">What happens next</p>
-              <ol className="cp-steps">{result.steps.map((s) => <li key={s}>{s}</li>)}</ol>
-              <Link className="button cp-cta" href={result.cta.href}>{result.cta.label}</Link>
-              {result.service && <p className="cp-more"><Link className="text-link" href={`/services/${result.service}`}>Read about {result.path.replace("Online ", "")}</Link> or call <a className="text-link" href={site.phoneHref} data-track="click-to-call">{site.phone}</a>.</p>}
-            </div>
-          </div>
+      <aside className="cp-trust" aria-label="About StoneOak">
+        <figure className="cp-quote">
+          {lead.photo && <Image src={lead.photo} alt={`Portrait of ${lead.name}`} width={72} height={72} className="cp-quote-photo" />}
+          <blockquote>&ldquo;I have seen adults and families recognize that something needs to change and struggle to know where to start.&rdquo;</blockquote>
+          <figcaption>{lead.name}, {lead.role.toLowerCase()}</figcaption>
+        </figure>
+        <ul className="cp-promises">
+          <li><strong>No wait list right now.</strong> Ask about a free consultation.</li>
+          <li><strong>A person on our team follows up,</strong> Monday to Friday, 9 am to 5 pm.</li>
+          <li><strong>Private by design.</strong> Nothing you tap here is saved or sent.</li>
+        </ul>
+      </aside>
+
+      <div className="cp-panel">
+        <div className="cp-progress" aria-hidden="true">
+          {Array.from({ length: total }, (_, i) => <span key={i} className={i + 1 < step || step === 4 ? "is-done" : i + 1 === step ? "is-now" : ""} />)}
+        </div>
+
+        {answered.length > 0 && (
+          <dl className="cp-answered">
+            {answered.map(([k, v, change]) => (
+              <div key={k}><dt>{k}</dt><dd>{v}</dd><button type="button" className="cp-change" onClick={change}>Change<span className="visually-hidden"> {k.toLowerCase()}</span></button></div>
+            ))}
+          </dl>
         )}
+
+        <div className="cp-step" key={step} aria-live="polite">
+          {step === 1 && <>
+            <p className="cp-q" tabIndex={-1} ref={stepRef}><span>Question 1 of 3</span>Who is the care for?</p>
+            <Tiles name="Who is the care for?" options={WHO_TILES} value={who} onPick={pickWho} />
+          </>}
+          {step === 2 && <>
+            <p className="cp-q" tabIndex={-1} ref={stepRef}><span>Question 2 of 3</span>What kind of help would make the biggest difference?</p>
+            <Tiles name="What kind of help?" options={NEED_TILES} value={need} onPick={pickNeed} />
+          </>}
+          {step === 3 && <>
+            <p className="cp-q" tabIndex={-1} ref={stepRef}><span>Question 3 of 3</span>How would you like to pay?</p>
+            <Tiles name="How will you pay?" options={PLAN_TILES} value={plan} onPick={pickPlan} logos />
+            <button type="button" className="cp-skip" onClick={() => { setTouched(true); setPlanDone(true); }}>Skip this question</button>
+          </>}
+          {step === 4 && result && <>
+            <p className="cp-q cp-q-result" tabIndex={-1} ref={stepRef}><span>Our suggestion</span>{result.path}</p>
+            {result.note && <p className="cp-note">{result.note}</p>}
+            {result.fit && <p className={`cp-fit cp-fit-${result.fit.tone}`}>{result.fit.text}</p>}
+            <ol className="cp-steps">{result.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+            <div className="cp-actions">
+              <Link className="button cp-cta" href={result.cta.href}>{result.cta.label}</Link>
+              <a className="cp-call" href={site.phoneHref} data-track="click-to-call">Or call {site.phone}</a>
+            </div>
+            <p className="cp-more">
+              {result.service && <><Link className="text-link" href={`/services/${result.service}`}>Read about {result.path.replace("Online ", "")}</Link>{" "}or{" "}</>}
+              <button type="button" className="cp-change" onClick={restart}>{result.service ? "start over" : "Start over"}</button>.
+            </p>
+          </>}
+        </div>
         <p className="cp-safety">If you or someone else is in immediate danger, call <a href="tel:911">911</a>. You can also call or text <a href="tel:988">988</a>.</p>
       </div>
     </div>
