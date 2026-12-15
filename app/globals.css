@@ -1632,3 +1632,4 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   .ab-person:hover .ab-portrait img, .ab-verify:hover svg, .ab-video .lite-yt button:hover span { transform: none; }
 }
 .ab-proof .ab-video .lite-yt button:focus-visible { outline: 4px solid #f1c9b2; outline-offset: -4px; }
+.ab-hero-photo img { object-position: 45% 70%; }

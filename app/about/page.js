@@ -44,7 +44,7 @@ export default function AboutPage() {
             <a className="sv-hero-call" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
           </div>
           <figure className="sv-hero-media">
-            <div className="sv-hero-photo"><Image src={photos.about.image} alt={photos.about.alt} fill priority sizes="(max-width: 900px) 100vw, 520px" /></div>
+            <div className="sv-hero-photo ab-hero-photo"><Image src={photos.about.image} alt={photos.about.alt} fill priority sizes="(max-width: 900px) 100vw, 520px" /></div>
             <figcaption className="sv-plate ab-plate">
               <span className="sv-plate-label">Registered practice</span>
               <span className="ab-plate-npi">NPI {site.npi}</span>
