@@ -1520,3 +1520,21 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   .so-panel-photo::after { background: linear-gradient(180deg, rgba(20,42,28,.05) 0%, rgba(20,42,28,.7) 32%, rgba(20,42,28,.95) 60%); }
 }
 .sv-fine .inline-link { display: inline-block; padding-block: 4px; }
+
+/* Homepage shortening, round 2 (Dec 15): steps under the care path, service area in the FAQ block, values joined with leadership */
+.cp-flow { margin-top: 48px; padding-top: 32px; border-top: 1px solid rgba(20, 42, 28, .16); }
+.cp-flow h3 { margin: 0 0 20px; font-family: var(--font-serif), Georgia, serif; font-size: 1.5rem; font-weight: 400; }
+.cp-flow ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 0; list-style: none; counter-reset: cpf; }
+.cp-flow li { position: relative; padding-top: 46px; counter-increment: cpf; }
+.cp-flow li::before { content: counter(cpf); position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink-dark); color: white; font-weight: 600; font-size: .95rem; }
+.cp-flow li:not(:last-child)::after { content: ""; position: absolute; top: 16px; left: 46px; right: 12px; height: 2px; background: repeating-linear-gradient(90deg, rgba(20, 42, 28, .35) 0 4px, transparent 4px 10px); }
+.cp-flow strong { display: block; margin-bottom: 4px; font-family: var(--font-serif), Georgia, serif; font-size: 1.15rem; font-weight: 400; color: var(--ink-dark); }
+.cp-flow li > span { display: block; font-size: .93rem; line-height: 1.5; color: #55604f; max-width: 30ch; }
+@media (max-width: 900px) { .cp-flow ol { grid-template-columns: minmax(0, 1fr); gap: 22px; } .cp-flow li { padding: 0 0 0 52px; } .cp-flow li:not(:last-child)::after { display: none; } }
+.faq-area { margin-top: 28px; padding: 22px 24px; background: white; border: 1px solid #d5e0d3; border-radius: 16px; }
+.faq-area h3 { margin: 0 0 8px; font-family: var(--font-serif), Georgia, serif; font-size: 1.3rem; font-weight: 400; }
+.faq-area p { margin: 0 0 10px; font-size: .95rem; line-height: 1.55; }
+.values-leaders { background: var(--cream); }
+.values-leaders .approach-split { min-height: 560px; }
+.values-leaders .owner-embedded { background: transparent; padding-top: 72px; }
+.values-leaders .owner-embedded .owner-card { background: white; }

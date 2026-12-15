@@ -49,7 +49,17 @@ export default function Home() {
       ]} />
 
       <section className="section care-path-section" id="care-path">
-        <div className="shell"><CarePath /></div>
+        <div className="shell">
+          <CarePath />
+          <div className="cp-flow">
+            <h3>Simple Steps to Get Started</h3>
+            <ol>
+              {[["Reach out", "Ask about counseling online or call our team. Ask about a free consultation."], ["Insurance check", "We verify your benefits before your first session, or talk through other payment options."], ["Clinician match", "You are matched with a clinician based on needs, availability, and expertise."], ["Start online", "Meet by secure video from home and set goals together."]].map(([title, text]) => (
+                <li key={title}><strong>{title}</strong><span>{text}</span></li>
+              ))}
+            </ol>
+          </div>
+        </div>
       </section>
 
       <ProofStrip />
@@ -82,7 +92,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="approach-split">
+      <section className="values-leaders">
+      <div className="approach-split">
         <div className="approach-copy">
           <div className="approach-copy-inner">
             <p className="eyebrow">The StoneOak Difference</p>
@@ -100,34 +111,19 @@ export default function Home() {
         <div className="approach-image">
           <Image src={photos.homeStory.image} alt={photos.homeStory.alt} fill sizes="(max-width: 760px) 100vw, 50vw" />
         </div>
-      </section>
+      </div>
 
-      <OwnerProfiles compact />
-
-      <section className="section">
-        <div className="shell process-wrap">
-          <div className="section-heading centered"><p className="eyebrow">Getting Started</p><h2>Simple Steps to Get Started</h2></div>
-          <div className="process-grid">
-            {[["Reach Out", "Ask about counseling online or call our team. Ask about a free consultation."], ["Insurance Check", "We verify your benefits before your first session, or talk through other payment options."], ["Clinician Match", "You are matched with a clinician based on needs, availability, and expertise."], ["Start Online", "Meet by secure video from home and set goals together."]].map(([title, text], index) => (
-              <article key={title}><span>{index + 1}</span><h3>{title}</h3><p>{text}</p></article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section soft-section">
-        <div className="shell two-column">
-          <div><p className="eyebrow">Service Area</p><h2>Rooted in Houston, Counseling Across Texas</h2></div>
-          <div>
-            <p>StoneOak is based in Houston and serves Greater Houston, including Humble, Spring, Katy, and surrounding areas. Online counseling is available to clients located anywhere in Texas.</p>
-            <Link className="button button-outline" href="/service-area">See Our Service Area</Link>
-          </div>
-        </div>
+      <OwnerProfiles compact embedded />
       </section>
 
       <section className="section faq-preview">
         <div className="shell faq-grid">
           <div><p className="eyebrow">Common Questions</p><h2>Clarity Before Care Begins</h2><p>Starting counseling can bring questions. These answers cover the most common first steps.</p><Link className="text-link" href="/faq">Read All FAQs</Link>
+            <div className="faq-area">
+              <h3>Rooted in Houston, Counseling Across Texas</h3>
+              <p>StoneOak is based in Houston and serves Greater Houston, including Humble, Spring, Katy, and surrounding areas. Online counseling is available to clients located anywhere in Texas.</p>
+              <Link className="text-link" href="/service-area">See our service area</Link>
+            </div>
             <ul className="faq-links">
               <li><Link className="inline-link" href="/faq#myths">Common myths about counseling</Link></li>
               <li><Link className="inline-link" href="/blog/does-online-therapy-work">Does online therapy work?</Link></li>
