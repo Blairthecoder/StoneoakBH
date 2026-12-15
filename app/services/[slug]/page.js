@@ -1,16 +1,17 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import CTA from "@/components/CTA";
-import PageHero from "@/components/PageHero";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import FaqList from "@/components/FaqList";
+import ServiceClose from "@/components/ServiceClose";
+import ServicePath from "@/components/ServicePath";
 import JsonLd from "@/components/JsonLd";
 import { faqSchema, orgId } from "@/lib/schema";
-import RelatedPosts from "@/components/RelatedPosts";
-import ProofStrip from "@/components/ProofStrip";
 import { postsForService } from "@/lib/blog";
-import { getService, programs, services, site } from "@/lib/site";
+import { getService, insurances, programs, services, site } from "@/lib/site";
+
+const plans = insurances.filter((i) => i.scope === "counseling" && i.logo);
+// The mapped adult photo reads as a teen, so the page uses a clearly adult session photo (same as the homepage card).
+const HERO_PHOTO = { "adult-counseling": "/images/assessment-session.jpg" };
 
 export function generateStaticParams() { return services.map(({ slug }) => ({ slug })); }
 
@@ -48,66 +49,122 @@ export default async function ServiceDetail({ params }) {
       : { "@type": "ServiceChannel", name: program.delivery, serviceUrl: `${site.url}/community-services`, servicePhone: site.phoneE164 },
     url: `${site.url}/services/${service.slug}`,
   };
+  const index = services.findIndex((s) => s.slug === service.slug);
+  const flip = index % 2 === 1;
+  const tone = ["spruce", "clay", "sage"][index % 3];
+  const heroPhoto = HERO_PHOTO[service.slug] || service.image;
+  const facts = isCounseling
+    ? ["Secure video, anywhere in Texas", "No wait list", "Free consultation"]
+    : ["Home, community, or telehealth", "Greater Houston", "Medicaid eligibility required"];
   return (
     <>
       <Breadcrumbs items={[["Services", "/services"], [service.title, `/services/${service.slug}`]]} />
-      <PageHero eyebrow={service.eyebrow} title={isCounseling ? `Online ${service.title} in Texas` : `${service.title} in Houston`} intro={service.intro}  actions={isCounseling ? [["Ask about counseling", "/telehealth#request"], ["Verify my insurance", "/insurance#verify"]] : [["Ask about eligibility", `/start/service/${service.slug}`], ["Refer someone", "/refer-a-client"]]} phone />
-      <section className="section">
-        <div className="shell service-detail-grid">
-          <div>
-            <p className="eyebrow">What This Service Can Include</p>
-            <h2>Support Shaped Around Individual Goals</h2>
-            <ul className="large-check-list">{service.bullets.map((item) => <li key={item}>{item}</li>)}</ul>
-            <h2 className="subhead">Who {service.title} May Help</h2>
-            <ul className="check-list">{service.whoFor.map((item) => <li key={item}>{item}</li>)}</ul>
-            <h2 className="subhead">{isCounseling ? "How Online Counseling Works" : "Where Services Happen"}</h2>
-            <p>{service.telehealth}</p>
-            {isCounseling
-              ? <div className="tele-note"><strong>Online counseling</strong><p>StoneOak counseling is provided by secure video for clients located anywhere in Texas. No wait list, and a free consultation is available. <Link className="inline-link" href="/telehealth">See how online counseling works</Link></p></div>
-              : <div className="tele-note"><strong>Medicaid community service</strong><p>Community services are available to eligible individuals in <Link className="inline-link" href="/service-area">Greater Houston</Link>. They work with {program.coverage}. Ask about eligibility and availability. <Link className="inline-link" href="/community-services">About community services</Link></p></div>}
+
+      <section className={`sv-hero${flip ? " is-flipped" : ""}`}>
+        <div className="shell sv-hero-grid">
+          <div className="sv-hero-copy">
+            <p className="sv-kicker">{service.eyebrow}</p>
+            <h1>{isCounseling ? `Online ${service.title} in Texas` : `${service.title} in Houston`}</h1>
+            <p className="lede">{service.intro}</p>
+            <div className="sv-hero-actions">
+              {isCounseling
+                ? <><Link className="button" href="/telehealth#request">Ask about counseling</Link><Link className="button button-outline" href="/insurance#verify">Verify my insurance</Link></>
+                : <><Link className="button" href={`/start/service/${service.slug}`}>Ask about eligibility</Link><Link className="button button-outline" href="/refer-a-client">Refer someone</Link></>}
+            </div>
+            <a className="sv-hero-call" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
+            <ul className="sv-facts" aria-label="At a glance">{facts.map((f) => <li key={f}>{f}</li>)}</ul>
           </div>
-          <aside className="info-card">
-            <Image className="rounded-image" src={service.image} alt={service.imageAlt} width={640} height={480} sizes="(max-width: 760px) 100vw, 380px" />
-            <h2>{isCounseling ? "Ask about counseling" : "Ask about eligibility"}</h2>
-            <p>{isCounseling ? "Ask about a free consultation. We verify Aetna, Cigna, and BCBS of Texas benefits before you start." : "Community services have a separate eligibility process. Our team will explain the steps and current availability."}</p>
-            <Link className="button" href={isCounseling ? "/telehealth#request" : `/start/service/${service.slug}`}>{isCounseling ? "Ask about counseling" : "Ask about eligibility"}</Link>
-            {isCounseling ? <Link className="button button-outline" href="/insurance#verify">Verify My Insurance</Link> : <Link className="button button-outline" href="/refer-a-client">Refer Someone</Link>}
-            <a className="text-link" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
+          <figure className="sv-hero-media">
+            <div className="sv-hero-photo"><Image src={heroPhoto} alt={service.imageAlt} fill priority sizes="(max-width: 900px) 100vw, 520px" /></div>
+            <figcaption className="sv-plate">
+              {isCounseling ? (
+                <>
+                  <span className="sv-plate-label">In network for counseling</span>
+                  <ul className="sv-plate-logos">{plans.map((p) => <li key={p.slug}><Link href={`/start/insurance/${p.slug}`} aria-label={`${p.name} coverage`}><img src={p.logo} alt={p.name} /></Link></li>)}</ul>
+                  <span className="sv-plate-note">We verify your benefits before your first session.</span>
+                </>
+              ) : (
+                <>
+                  <span className="sv-plate-label">Works with Texas Medicaid</span>
+                  <ul className="sv-plate-logos is-single"><li><Link href="/start/insurance/medicaid" aria-label="Texas Medicaid coverage"><img src="/images/insurance/tchp.png" alt="Texas Children’s Health Plan" /></Link></li></ul>
+                  <span className="sv-plate-note">Managed care plans, including Texas Children’s Health Plan. Eligibility required.</span>
+                </>
+              )}
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className={`sv-familiar tone-${tone}`} aria-labelledby="sv-familiar-title">
+        <div className="shell sv-familiar-grid">
+          <h2 id="sv-familiar-title">{isCounseling ? "Does this sound familiar?" : `Who ${service.title} Is For`}</h2>
+          <ul className="sv-statements">{service.whoFor.map((w) => <li key={w}>{w}</li>)}</ul>
+          <div className="sv-topics">
+            <h3>{isCounseling ? "What we help with" : "What it can include"}</h3>
+            <ul>{service.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="section sv-how" aria-labelledby="sv-how-title">
+        <div className="shell sv-how-grid">
+          <div className="sv-how-steps">
+            <h2 id="sv-how-title">How {service.title} Works</h2>
+            <p className="sv-how-sub">{service.telehealth} {isCounseling
+              ? <Link className="inline-link" href="/telehealth">See how online counseling works</Link>
+              : <>Available in <Link className="inline-link" href="/service-area">Greater Houston</Link>. <Link className="inline-link" href="/community-services">About community services</Link></>}</p>
+            <ServicePath steps={service.howItWorks} />
+          </div>
+          <aside className="sv-expect" aria-labelledby="sv-expect-title">
+            <h3 id="sv-expect-title">{isCounseling ? "Your first session" : "What a session is like"}</h3>
+            {service.expect.map((p) => <p key={p}>{p}</p>)}
+            <h3 className="sv-expect-sub">How it may help</h3>
+            <ul>{service.benefits.map((b) => <li key={b}>{b}</li>)}</ul>
+            {isCounseling && <p className="sv-fine"><Link className="inline-link" href="/therapy-approaches">About our therapy approaches</Link></p>}
+            <p className="sv-fine">Every person is different. Goals and progress are reviewed together and are not guaranteed.</p>
           </aside>
         </div>
       </section>
-      <section className="section soft-section">
+
+      <section className="section sv-faq" aria-labelledby="sv-faq-title">
         <div className="shell">
-          <div className="section-heading centered"><p className="eyebrow">How It Works</p><h2>How {service.title} Works at StoneOak</h2></div>
-          <ol className="how-grid">
-            {service.howItWorks.map(([title, text], i) => <li key={title}><span>{i + 1}</span><h3>{title}</h3><p>{text}</p></li>)}
-          </ol>
-        </div>
-      </section>
-      {isCounseling && <ProofStrip compact title="Why clients choose StoneOak" />}
-      <section className="section">
-        <div className="shell two-column">
-          <div><p className="eyebrow">What to Expect</p><h2>What You Can Expect</h2>{service.expect.map((p) => <p key={p}>{p}</p>)}</div>
-          <div><p className="eyebrow">Potential Benefits</p><h2 className="h3-size">How {service.title} May Help</h2><ul className="large-check-list single">{service.benefits.map((b) => <li key={b}>{b}</li>)}</ul><p className="note">Every person is different. Goals and progress are reviewed together and are not guaranteed.</p></div>
-        </div>
-      </section>
-      <section className="section">
-        <div className="shell faq-grid">
-          <div><p className="eyebrow">Common Questions</p><h2>{service.title} FAQs</h2><p>Have a question that is not answered here? <Link className="text-link" href="/contact">Contact our team</Link>.</p></div>
-          <FaqList items={service.faqs} />
-        </div>
-      </section>
-      <section className="section soft-section">
-        <div className="shell">
-          <div className="section-heading centered"><p className="eyebrow">Related Services</p><h2>Services Often Paired With {service.title}</h2></div>
-          <div className="intake-link-grid">
-            {related.map((r) => <Link className="intake-link-card" key={r.slug} href={`/services/${r.slug}`}><span>{r.eyebrow}</span><strong>{r.title}</strong><small>Learn More</small></Link>)}
-            <Link className="intake-link-card" href="/find-care"><span>Not sure?</span><strong>Find the Right Support</strong><small>Take the 1-minute guide</small></Link>
+          <div className="sv-faq-head">
+            <h2 id="sv-faq-title">{service.title} FAQs</h2>
+            <p>Have a question that is not answered here? <Link className="text-link" href="/contact">Contact our team</Link>.</p>
           </div>
+          <dl className={`sv-qa count-${service.faqs.length}`}>
+            {service.faqs.map(([q, a]) => <div key={q}><dt className="faq-q">{q}</dt><dd>{a}</dd></div>)}
+          </dl>
         </div>
       </section>
-      <RelatedPosts posts={guides} eyebrow={`${service.title} Guides`} title={`Learn More About ${service.title}`} intro="Plain-language articles from our team to help you prepare and decide on next steps." />
-      <CTA />
+
+      <section className="section sv-next" aria-labelledby="sv-next-title">
+        <div className="shell">
+          <h2 id="sv-next-title">Services Often Paired With {service.title}</h2>
+          <div className="sv-tiles">
+            {related.map((r) => (
+              <Link className="sv-tile" key={r.slug} href={`/services/${r.slug}`}>
+                <span className="sv-tile-photo"><Image src={HERO_PHOTO[r.slug] || r.image} alt="" fill sizes="(max-width: 760px) 100vw, 380px" /></span>
+                <span className="sv-tile-body"><small>{r.eyebrow}</small><strong>{r.title}</strong><em>{r.short}</em></span>
+              </Link>
+            ))}
+            <Link className="sv-tile sv-tile-guide" href="/find-care">
+              <span className="sv-tile-body"><small>Not sure?</small><strong>Find the right support</strong><em>Answer a few questions and see where to start. About one minute.</em></span>
+            </Link>
+          </div>
+          {guides.length > 0 && (
+            <div className="sv-reading">
+              <div className="sv-reading-head">
+                <h3>{service.title} guides</h3>
+                <Link className="text-link" href="/blog">All resources</Link>
+              </div>
+              <ul>{guides.map((g) => <li key={g.slug}><Link href={`/blog/${g.slug}`}><span>{g.category}</span>{g.title}</Link></li>)}</ul>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <ServiceClose community={!isCounseling} primary={isCounseling ? undefined : ["Ask about eligibility", `/start/service/${service.slug}`]} />
       <JsonLd data={schema} />
       <JsonLd data={faqSchema(service.faqs)} />
     </>
