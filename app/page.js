@@ -53,18 +53,30 @@ export default function Home() {
 
       <ProofStrip />
 
-      <section className="intro-band">
-        <div className="shell band-grid">
-          <p className="eyebrow">{site.tagline}</p>
-          <h2>Making the First Step Easier</h2>
-          <div>
-            <p>StoneOak Behavioral Health is a Houston-based practice offering online counseling for children, teens, and adults located anywhere in Texas. Our care is evidence-based, trauma-informed, person-centered, and holistic, and every client is matched with a clinician based on needs, availability, and expertise.</p>
-            <ul className="check-list">
-              <li>Support for anxiety, stress, life changes, and relationships</li>
-              <li>Counseling for children and teens with parents involved</li>
-              <li>Clear communication about who will follow up and what happens next</li>
-            </ul>
+      <section className="intro-band" aria-labelledby="first-step">
+        <div className="shell">
+          <div className="band-top">
+            <h2 id="first-step">Making the First Step Easier</h2>
+            <p>Houston-based online counseling for children, teens, and adults anywhere in Texas. Every client is matched with a clinician based on needs, availability, and expertise.</p>
           </div>
+          <ul className="band-points">
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="10" r="5" /><path d="M6 28c0-6 4.5-10 10-10s10 4 10 10" /></svg>
+              <h3>Support for adults</h3>
+              <p>Anxiety, stress, life changes, and relationships.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="4.5" /><path d="M3 28c0-5.5 4-9 9-9s9 3.5 9 9" /><circle cx="24" cy="15" r="3.2" /><path d="M19 28c0-3.6 2.2-6 5-6s5 2.4 5 6" /></svg>
+              <h3>Care for children and teens</h3>
+              <p>Parents stay involved.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 7h15v10H10l-4 4v-4H4z" /><path d="M22 12h6v10h-2v4l-4-4h-8v-3" /></svg>
+              <h3>Clear next steps</h3>
+              <p>You know who will follow up and what happens next.</p>
+            </li>
+          </ul>
+          <p className="band-tag">{site.tagline}</p>
         </div>
       </section>
 

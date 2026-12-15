@@ -1108,3 +1108,27 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   .proof-faith { text-align: left; }
 }
 .proof-match { display: flex; flex-direction: column; justify-content: center; }
+
+/* Intro band (Dec 15): heading and lede on one row, three icon points beneath */
+.intro-band { padding: 72px 0 56px; }
+.band-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 80px; align-items: end; }
+.band-top h2 { margin: 0; color: white; text-wrap: balance; font-size: clamp(2rem, 3.4vw, 3rem); }
+.band-top p { max-width: 50ch; margin: 0; color: rgba(255,255,255,.88); font-size: 1.1rem; }
+.band-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 48px 0 0; padding: 0; list-style: none; border-top: 1px solid rgba(255,255,255,.22); }
+.band-points li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 16px; align-items: start; padding: 28px 28px 0 0; }
+.band-points li + li { padding-left: 28px; border-left: 1px solid rgba(255,255,255,.18); }
+.band-points svg { grid-row: span 2; width: 40px; height: 40px; fill: none; stroke: #f1c9b2; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.band-points h3 { margin: 0; color: white; font-size: 1.25rem; }
+.band-points p { margin: 0; color: rgba(255,255,255,.82); }
+.band-tag { margin: 40px 0 0; color: #f1c9b2; font-weight: 600; }
+@media (max-width: 900px) {
+  .band-points { grid-template-columns: minmax(0, 1fr); }
+  .band-points li, .band-points li + li { padding: 22px 0 0; border-left: 0; }
+  .band-points li + li { margin-top: 22px; border-top: 1px solid rgba(255,255,255,.18); }
+}
+@media (max-width: 760px) {
+  .intro-band { padding: 52px 0 44px; }
+  .band-top { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .band-points { margin-top: 32px; }
+  .band-tag { margin-top: 28px; }
+}
