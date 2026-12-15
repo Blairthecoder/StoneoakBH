@@ -1195,3 +1195,16 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   .ax-tab strong { font-size: 1.05rem; white-space: nowrap; }
   .ax-stage { padding: 24px 22px; }
 }
+
+/* Online benefits (Dec 15): intro left, four one-line benefits right */
+.ob-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; }
+.ob-intro h2 { margin: 0 0 16px; text-wrap: balance; }
+.ob-intro p { margin: 0 0 26px; max-width: 40ch; }
+.ob-intro .note { max-width: 44ch; font-size: .95rem; }
+.ob-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid #ddd4bf; }
+.ob-list li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 20px; align-items: center; padding: 22px 0; border-bottom: 1px solid #ddd4bf; }
+.ob-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #e4ecdc; }
+.ob-icon svg { width: 26px; height: 26px; fill: none; stroke: var(--ink-dark); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.ob-list strong { display: block; font-family: var(--font-serif), Georgia, serif; font-size: 1.25rem; font-weight: 400; color: var(--ink-dark); }
+.ob-list li > div > span { display: block; margin-top: 2px; color: #55604f; line-height: 1.5; }
+@media (max-width: 900px) { .ob-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } .ob-intro p { max-width: none; } }

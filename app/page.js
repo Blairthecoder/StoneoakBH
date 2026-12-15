@@ -7,6 +7,7 @@ import OwnerProfiles from "@/components/OwnerProfiles";
 import CarePath from "@/components/CarePath";
 import ProofStrip from "@/components/ProofStrip";
 import FactsStrip from "@/components/FactsStrip";
+import OnlineBenefits from "@/components/OnlineBenefits";
 import ApproachExplorer from "@/components/ApproachExplorer";
 import FaqList from "@/components/FaqList";
 import { faqs, faithStatement, insurances, myths, photos, programs, services, site } from "@/lib/site";
@@ -117,25 +118,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section soft-section">
-        <div className="shell">
-          <div className="section-heading centered editorial-heading">
-            <p className="eyebrow">Why online counseling</p>
-            <span className="eyebrow-rule centered-rule" aria-hidden="true" />
-            <h2>Care That Comes to You</h2>
-            <p>StoneOak counseling happens by secure video, so getting support fits into real life.</p>
-          </div>
-          <div className="benefit-grid">
-            {[["No Commute or Waiting Room", "Join from home, so there is no traffic, parking, or time lost getting to an office."],
-              ["Scheduling That Fits", "Easier to fit sessions around school, work, and caregiving without taking a full day off."],
-              ["Comfort and Privacy", "Meet from a familiar, private space where children and adults often feel more at ease."],
-              ["Parents Stay Involved", "Parents and caregivers can join check-ins from home, or from different locations, so everyone stays informed."],
-              ["No Wait List", "We currently have no wait list. Ask about a free consultation to get started."],
-              ["Statewide Access", "Houston-based team offering online counseling to clients located anywhere in Texas."]].map(([t, d]) => <article key={t}><h3>{t}</h3><p>{d}</p></article>)}
-          </div>
-          <div className="centered service-action"><Link className="button" href="/telehealth">How Online Counseling Works</Link></div>
-        </div>
-      </section>
+      <OnlineBenefits title="Care That Comes to You" lede="StoneOak counseling happens by secure video, so getting support fits into real life.">
+        <Link className="button" href="/telehealth">How Online Counseling Works</Link>
+      </OnlineBenefits>
 
       <section className="section">
         <div className="shell">
