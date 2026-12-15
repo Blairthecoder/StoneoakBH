@@ -1,5 +1,5 @@
 import "./globals.css";
-import { DM_Sans, Marcellus } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Young_Serif } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import StickyMobileCTA from "@/components/StickyMobileCTA";
@@ -7,8 +7,10 @@ import JsonLd from "@/components/JsonLd";
 import { organizationSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
-const sans = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
-const serif = Marcellus({ subsets: ["latin"], weight: "400", variable: "--font-serif", display: "swap" });
+// Young Serif: soft, sturdy display face with rounded terminals, like the StoneOak wordmark grown up.
+// Atkinson Hyperlegible Next: built for low-vision readers, so body text stays easy on tired or anxious eyes.
+const sans = Atkinson_Hyperlegible_Next({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-sans", display: "swap" });
+const serif = Young_Serif({ subsets: ["latin"], weight: "400", variable: "--font-serif", display: "swap" });
 
 const defaultTitle = "Online Counseling in Houston & Across Texas | StoneOak";
 const defaultDescription = "Online counseling for children, teens, and adults anywhere in Texas. Houston-based. No wait list, free consultation. Aetna, Cigna, and BCBS of Texas accepted.";
@@ -33,7 +35,7 @@ export const metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
 };
 
-export const viewport = { themeColor: "#355e3b", colorScheme: "light only" };
+export const viewport = { themeColor: "#10302b", colorScheme: "light only" };
 
 export default function RootLayout({ children }) {
   return (

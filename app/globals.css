@@ -963,3 +963,60 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .intake-contact .checkbox { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; }
 .guided-intake-step .intake-contact { margin-top: 24px; }
 .guided-intake-step .intake-contact legend { font-family: var(--font-serif), Georgia, serif; font-size: 1.5rem; color: var(--ink-dark); }
+
+/* =========================================================
+   Design v3 "Roots" (Dec 15): sitewide tokens
+   Palette from the logo: spruce wordmark, clay root bulb.
+   Cool mist and lichen grounds replace warm ivory.
+   Type: Young Serif (display) + Atkinson Hyperlegible Next (text).
+   ========================================================= */
+:root {
+  --soil: #10302b;
+  --spruce: #22564e;
+  --lichen: #e3ece7;
+  --mist: #f3f7f4;
+  --clay: #cf8a5e;
+  --clay-text: #9b4d29;
+  --ink: #1c3f39;
+  --ink-dark: var(--soil);
+  --teal: var(--spruce);
+  --teal-light: var(--lichen);
+  --cream: var(--mist);
+  --paper: #fbfcfa;
+  --peach: var(--clay);
+  --terracotta-text: var(--clay-text);
+  --muted: #4c5f5a;
+  --line: #d3dfd9;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --shadow: 0 18px 50px rgba(16,48,43,.10);
+  --shadow-soft: 0 1px 0 rgba(16,48,43,.04);
+}
+body { font-size: 1.0625rem; color: var(--soil); }
+h1, h2, h3 { font-family: var(--font-serif), Georgia, serif; font-weight: 400; letter-spacing: -0.012em; }
+h1 { line-height: 1.04; }
+h2 { line-height: 1.1; }
+h3 { line-height: 1.25; font-size: 1.3rem; }
+.accordion-list summary, .faq-q, .cp-group legend, .cp-select-label, .footer-grid h2, .quiz-options button, form h3, .secure-intake-form h3 { font-family: var(--font-sans), system-ui, sans-serif; letter-spacing: 0; }
+.faq-q { font-size: 1.06rem; font-weight: 700; line-height: 1.4; margin: 0; }
+
+/* Labels: sentence case, no tracking */
+.eyebrow, .eyebrow.small, .nav-dropdown-label, .insurance-card span, .insurance-card small, .intake-link-card span, .intake-link-card small, .card-link-inline, .footer-grid h2, .owner-story h4 { text-transform: none; letter-spacing: 0; }
+.eyebrow { color: var(--clay-text); font-size: .95rem; font-weight: 700; }
+.eyebrow.small { font-size: .85rem; }
+.eyebrow-rule { display: none; }
+
+/* Buttons: calm, no lift */
+.button, .button-square { border-radius: 12px; font-weight: 700; letter-spacing: 0; }
+.button:hover, .button:focus-visible { transform: none; box-shadow: none; }
+.text-link, .card-link { text-decoration-color: rgba(34,86,78,.35); }
+
+/* Dark surfaces share the soil colour */
+.crisis-bar, .site-footer { background: var(--soil); }
+.cta-section { background: var(--paper); padding: 0 0 96px; }
+.cta-card { background: var(--soil); }
+.cta-card p { color: rgba(255,255,255,.8); }
+.cp-result { background: var(--soil); }
+.care-path { box-shadow: none; border: 1px solid var(--line); }
+.owner-card { box-shadow: none; }
+.site-header { background: rgba(251,252,250,.95); }
