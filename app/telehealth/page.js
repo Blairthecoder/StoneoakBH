@@ -11,7 +11,8 @@ import RelatedPosts from "@/components/RelatedPosts";
 import ProofStrip from "@/components/ProofStrip";
 import { faqSchema, orgId } from "@/lib/schema";
 import { postsForTopic } from "@/lib/blog";
-import { telehealthBenefits, telehealthFaqs } from "@/lib/telehealth";
+import { telehealthFaqs } from "@/lib/telehealth";
+import OnlineBenefits from "@/components/OnlineBenefits";
 import { insurances, programs, services, site } from "@/lib/site";
 
 export const metadata = {
@@ -80,13 +81,9 @@ export default function TelehealthPage() {
           <p className="centered note">Looking for Medicaid case management, skills training, or psychosocial rehabilitation? These <Link className="inline-link" href="/community-services">community services</Link> are delivered at home, in the community, or by telehealth, as applicable.</p>
         </div>
       </section>
-      <section className="section soft-section">
-        <div className="shell">
-          <div className="section-heading centered"><p className="eyebrow">Benefits</p><h2>Benefits of Online Counseling</h2></div>
-          <div className="benefit-grid">{telehealthBenefits.map(([t, d]) => <article key={t}><h3>{t}</h3><p>{d}</p></article>)}</div>
-          <p className="centered note">Read more: <Link className="inline-link" href="/blog/benefits-of-telehealth-behavioral-health">the benefits of telehealth</Link> and <Link className="inline-link" href="/blog/does-online-therapy-work">does online therapy work?</Link></p>
-        </div>
-      </section>
+      <OnlineBenefits title="Benefits of Online Counseling" lede="Secure video sessions from wherever you are in Texas.">
+        <p className="note">Read more: <Link className="inline-link" href="/blog/benefits-of-telehealth-behavioral-health">the benefits of telehealth</Link> and <Link className="inline-link" href="/blog/does-online-therapy-work">does online therapy work?</Link></p>
+      </OnlineBenefits>
       <section className="section">
         <div className="shell faq-grid">
           <div><p className="eyebrow">Online Counseling FAQs</p><h2>Questions About Online Counseling</h2><p>See also our <Link className="text-link" href="/insurance">insurance page</Link>.</p></div>

@@ -6,6 +6,11 @@ import CTA from "@/components/CTA";
 import OwnerProfiles from "@/components/OwnerProfiles";
 import CarePath from "@/components/CarePath";
 import ProofStrip from "@/components/ProofStrip";
+import FactsStrip from "@/components/FactsStrip";
+import CounselingCards from "@/components/CounselingCards";
+import CommunityArea from "@/components/CommunityArea";
+import OnlineBenefits from "@/components/OnlineBenefits";
+import ApproachExplorer from "@/components/ApproachExplorer";
 import FaqList from "@/components/FaqList";
 import { faqs, faithStatement, insurances, myths, photos, programs, services, site } from "@/lib/site";
 import { posts } from "@/lib/blog";
@@ -38,14 +43,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="trust-strip" aria-label="Highlights">
-        <div className="shell trust-strip-grid">
-          <p><strong>Online Counseling</strong><span>Secure video from anywhere in Texas</span></p>
-          <p><strong>No Wait List</strong><span>Free consultation to get started</span></p>
-          <p><strong>Aetna, Cigna, BCBS</strong><span>Benefits verified for you</span></p>
-          <p><strong>All Ages</strong><span>Children, teens, and adults</span></p>
-        </div>
-      </section>
+      <FactsStrip facts={[
+        { icon: "video", title: "Online Counseling", text: "Secure video from anywhere in Texas" },
+        { icon: "clock", title: "No Wait List", text: "Free consultation to get started" },
+        { icon: "shield", title: "Aetna, Cigna, BCBS", text: "Benefits verified for you", logos: counselingPlans.filter((i) => i.logo).map((i) => ({ name: i.name, src: i.logo })) },
+        { icon: "sprout", title: "All Ages", text: "Children, teens, and adults" },
+      ]} />
 
       <section className="section care-path-section" id="care-path">
         <div className="shell"><CarePath /></div>
@@ -53,18 +56,30 @@ export default function Home() {
 
       <ProofStrip />
 
-      <section className="intro-band">
-        <div className="shell band-grid">
-          <p className="eyebrow">{site.tagline}</p>
-          <h2>Making the First Step Easier</h2>
-          <div>
-            <p>StoneOak Behavioral Health is a Houston-based practice offering online counseling for children, teens, and adults located anywhere in Texas. Our care is evidence-based, trauma-informed, person-centered, and holistic, and every client is matched with a clinician based on needs, availability, and expertise.</p>
-            <ul className="check-list">
-              <li>Support for anxiety, stress, life changes, and relationships</li>
-              <li>Counseling for children and teens with parents involved</li>
-              <li>Clear communication about who will follow up and what happens next</li>
-            </ul>
+      <section className="intro-band" aria-labelledby="first-step">
+        <div className="shell">
+          <div className="band-top">
+            <h2 id="first-step">Making the First Step Easier</h2>
+            <p>Houston-based online counseling for children, teens, and adults anywhere in Texas. Every client is matched with a clinician based on needs, availability, and expertise.</p>
           </div>
+          <ul className="band-points">
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="10" r="5" /><path d="M6 28c0-6 4.5-10 10-10s10 4 10 10" /></svg>
+              <h3>Support for adults</h3>
+              <p>Anxiety, stress, life changes, and relationships.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="4.5" /><path d="M3 28c0-5.5 4-9 9-9s9 3.5 9 9" /><circle cx="24" cy="15" r="3.2" /><path d="M19 28c0-3.6 2.2-6 5-6s5 2.4 5 6" /></svg>
+              <h3>Care for children and teens</h3>
+              <p>Parents stay involved.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 7h15v10H10l-4 4v-4H4z" /><path d="M22 12h6v10h-2v4l-4-4h-8v-3" /></svg>
+              <h3>Clear next steps</h3>
+              <p>You know who will follow up and what happens next.</p>
+            </li>
+          </ul>
+          <p className="band-tag">{site.tagline}</p>
         </div>
       </section>
 
@@ -76,61 +91,24 @@ export default function Home() {
             <h2>Counseling by Secure Video, Anywhere in Texas</h2>
             <p>{programs.counseling.delivery}. Accepting {programs.counseling.coverage}.</p>
           </div>
-          <div className="service-grid two">
-            {counseling.map((service, index) => (
-              <article className="service-card" key={service.slug}>
-                                <p className="eyebrow small">{service.eyebrow}</p>
-                <h3><Link href={`/services/${service.slug}`}>{service.title}</Link></h3>
-                <p>{service.short}</p>
-                <Link className="card-link" href={`/services/${service.slug}`}>Explore {service.title}</Link>
-              </article>
-            ))}
-          </div>
-          <div className="section-heading centered editorial-heading program-sub">
-            <p className="eyebrow">Community services</p>
-            <h2>Medicaid Community Services in Greater Houston</h2>
-            <p>{programs.community.delivery}, for eligible individuals. Community services have a separate eligibility process. Ask about eligibility and availability.</p>
-          </div>
-          <div className="service-grid three">
-            {community.map((service) => (
-              <article className="service-card" key={service.slug}>
-                <p className="eyebrow small">{service.eyebrow}</p>
-                <h3><Link href={`/services/${service.slug}`}>{service.title}</Link></h3>
-                <p>{service.short}</p>
-                <Link className="card-link" href={`/services/${service.slug}`}>Learn more<span className="visually-hidden"> about {service.title}</span></Link>
-              </article>
-            ))}
-          </div>
-          <div className="centered service-action"><Link className="button button-outline" href="/community-services">Explore Community Services</Link></div>
+          <CounselingCards services={counseling} />
         </div>
       </section>
 
-      <section className="section soft-section">
+      <section className="section ca-section">
         <div className="shell">
-          <div className="section-heading centered editorial-heading">
-            <p className="eyebrow">Why online counseling</p>
-            <span className="eyebrow-rule centered-rule" aria-hidden="true" />
-            <h2>Care That Comes to You</h2>
-            <p>StoneOak counseling happens by secure video, so getting support fits into real life.</p>
-          </div>
-          <div className="benefit-grid">
-            {[["No Commute or Waiting Room", "Join from home, so there is no traffic, parking, or time lost getting to an office."],
-              ["Scheduling That Fits", "Easier to fit sessions around school, work, and caregiving without taking a full day off."],
-              ["Comfort and Privacy", "Meet from a familiar, private space where children and adults often feel more at ease."],
-              ["Parents Stay Involved", "Parents and caregivers can join check-ins from home, or from different locations, so everyone stays informed."],
-              ["No Wait List", "We currently have no wait list. Ask about a free consultation to get started."],
-              ["Statewide Access", "Houston-based team offering online counseling to clients located anywhere in Texas."]].map(([t, d]) => <article key={t}><h3>{t}</h3><p>{d}</p></article>)}
-          </div>
-          <div className="centered service-action"><Link className="button" href="/telehealth">How Online Counseling Works</Link></div>
+          <CommunityArea services={community} delivery={programs.community.delivery} />
         </div>
       </section>
+
+      <OnlineBenefits title="Care That Comes to You" lede="StoneOak counseling happens by secure video, so getting support fits into real life.">
+        <Link className="button" href="/telehealth">How Online Counseling Works</Link>
+      </OnlineBenefits>
 
       <section className="section">
         <div className="shell">
           <div className="section-heading centered"><p className="eyebrow">Therapy approaches</p><h2>Methods Matched to Your Goals</h2><p>Our clinicians use established, research-supported approaches. Counseling is available in English and Spanish.</p></div>
-          <div className="principles-grid five">
-            {therapyApproaches.map((a) => <article key={a.slug}><h3>{a.short}</h3><p>{a.summary}</p></article>)}
-          </div>
+          <ApproachExplorer approaches={therapyApproaches} />
           <div className="centered service-action"><Link className="button button-outline" href="/therapy-approaches">Explore Therapy Approaches</Link></div>
         </div>
       </section>
