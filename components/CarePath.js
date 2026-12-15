@@ -7,18 +7,6 @@ import { site } from "@/lib/site";
 // "Find your care path": one screen, three choices, a live answer.
 // Facts come from the practice intake form only. Nothing here is saved or sent.
 
-const WHO = [
-  ["adult", "Myself or another adult"],
-  ["child", "My child or teen"],
-  ["pro", "Someone I support professionally"],
-];
-
-const NEED = [
-  ["talk", "Someone to talk with"],
-  ["resources", "Help with resources and coordination"],
-  ["skills", "Help with daily living or social skills"],
-];
-
 const PLANS = [
   ["aetna", "Aetna"],
   ["cigna", "Cigna"],
@@ -79,21 +67,26 @@ function resolve({ who, need, plan }) {
   };
 }
 
-function Choice({ name, legend, options, value, onChange }) {
+// A visible phrase sized to its text, with the native select laid over it.
+// The select stays the real, accessible control; the phrase is what people read.
+function Blank({ id, label, value, onChange, options, placeholder, tail }) {
+  const text = value ? options.find(([v]) => v === value)[1] : placeholder;
+  const cut = text.lastIndexOf(" ");
   return (
-    <fieldset className="cp-group">
-      <legend>{legend}</legend>
-      <div className="cp-options">
-        {options.map(([v, label]) => (
-          <label key={v} className={value === v ? "cp-option is-on" : "cp-option"}>
-            <input type="radio" name={name} value={v} checked={value === v} onChange={() => onChange(v)} />
-            <span>{label}</span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
+    <span className={value ? "cp-blank is-set" : "cp-blank"}>
+      <span className="cp-blank-text" aria-hidden="true">{text.slice(0, cut + 1)}<span className="cp-blank-end">{text.slice(cut + 1)}</span></span>{tail}
+      <label className="visually-hidden" htmlFor={id}>{label}</label>
+      <select id={id} value={value} onChange={(e) => onChange(e.target.value)}>
+        <option value="">{placeholder}</option>
+        {options.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
+      </select>
+    </span>
   );
 }
+
+const WHO_PHRASE = [["adult", "myself or another adult"], ["child", "my child or teen"], ["pro", "someone I support professionally"]];
+const NEED_PHRASE = [["talk", "someone to talk with"], ["resources", "help with resources and coordination"], ["skills", "help with daily living or social skills"]];
+const PLAN_PHRASE = [["aetna", "Aetna"], ["cigna", "Cigna"], ["bcbs", "Blue Cross Blue Shield of Texas"], ["medicaid", "Texas Medicaid"], ["other", "another plan or self-pay"], ["unsure", "a plan I'm not sure about"]];
 
 export default function CarePath({ heading = "h2" }) {
   const [who, setWho] = useState("");
@@ -105,37 +98,38 @@ export default function CarePath({ heading = "h2" }) {
 
   return (
     <div className="care-path">
-      <div className="cp-form">
-        <H className="cp-title">Find your care path</H>
-        <p className="cp-intro">Three quick choices. See which service fits, whether your insurance is accepted, and exactly what happens next. Nothing you choose is saved.</p>
-        <Choice name="cp-who" legend="1. Who is the care for?" options={WHO} value={who} onChange={(v) => { setWho(v); if (v === "pro") setNeed(""); }} />
-        {who !== "pro" && <Choice name="cp-need" legend="2. What kind of help?" options={NEED} value={need} onChange={setNeed} />}
-        {who !== "pro" && (
-          <div className="cp-group">
-            <label className="cp-select-label" htmlFor="cp-plan">3. How will you pay? <span>(optional)</span></label>
-            <select id="cp-plan" value={plan} onChange={(e) => setPlan(e.target.value)}>
-              <option value="">Choose a plan</option>
-              {PLANS.map(([v, label]) => <option key={v} value={v}>{label}</option>)}
-            </select>
-          </div>
-        )}
+      <div className="cp-intro-row">
+        <H className="cp-title">Not sure where to start?</H>
+        <p className="cp-intro">Fill in the blanks and we will point you to the right service, tell you whether your insurance fits, and explain what happens next. Nothing you choose is saved.</p>
       </div>
-      <div className="cp-result" aria-live="polite">
+      <p className="cp-sentence">
+        I&rsquo;m looking for care for{" "}
+        <Blank id="cp-who" label="Who is the care for?" value={who} onChange={(v) => { setWho(v); if (v === "pro") setNeed(""); }} options={WHO_PHRASE} placeholder="choose who" tail={who === "pro" ? "." : ","} />
+        {who !== "pro" && <>
+          {" "}and we could use{" "}
+          <Blank id="cp-need" label="What kind of help?" value={need} onChange={setNeed} options={NEED_PHRASE} placeholder="choose what kind of help" tail="." />
+          {" "}We&rsquo;d pay with{" "}
+          <Blank id="cp-plan" label="How will you pay? (optional)" value={plan} onChange={setPlan} options={PLAN_PHRASE} placeholder="our plan (optional)" tail="." />
+        </>}
+      </p>
+      <div className="cp-answer" aria-live="polite">
         {!result ? (
-          <div className="cp-empty">
-            <p className="cp-kicker">Your path</p>
-            <p className="cp-empty-text">Choose who the care is for and what kind of help you need. Your recommended service, insurance fit, and next steps appear here.</p>
-          </div>
+          <p className="cp-empty-text">Our suggestion will appear here as soon as you choose who the care is for and what kind of help you need.</p>
         ) : (
-          <>
-            <p className="cp-kicker">Your path</p>
-            <p className="cp-path">{result.path}</p>
-            {result.note && <p className="cp-note">{result.note}</p>}
-            {result.fit && <p className={`cp-fit cp-fit-${result.fit.tone}`}>{result.fit.text}</p>}
-            <ol className="cp-steps">{result.steps.map((s) => <li key={s}>{s}</li>)}</ol>
-            <Link className="button cp-cta" href={result.cta.href}>{result.cta.label}</Link>
-            {result.service && <p className="cp-more"><Link className="text-link" href={`/services/${result.service}`}>Read about {result.path.replace("Online ", "")}</Link> or call <a className="text-link" href={site.phoneHref} data-track="click-to-call">{site.phone}</a>.</p>}
-          </>
+          <div className="cp-answer-grid" key={result.path + (result.fit ? result.fit.text : "")}>
+            <div>
+              <p className="cp-kicker">We&rsquo;d suggest</p>
+              <p className="cp-path">{result.path}</p>
+              {result.note && <p className="cp-note">{result.note}</p>}
+              {result.fit && <p className={`cp-fit cp-fit-${result.fit.tone}`}>{result.fit.text}</p>}
+            </div>
+            <div>
+              <p className="cp-kicker">What happens next</p>
+              <ol className="cp-steps">{result.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+              <Link className="button cp-cta" href={result.cta.href}>{result.cta.label}</Link>
+              {result.service && <p className="cp-more"><Link className="text-link" href={`/services/${result.service}`}>Read about {result.path.replace("Online ", "")}</Link> or call <a className="text-link" href={site.phoneHref} data-track="click-to-call">{site.phone}</a>.</p>}
+            </div>
+          </div>
         )}
         <p className="cp-safety">If you or someone else is in immediate danger, call <a href="tel:911">911</a>. You can also call or text <a href="tel:988">988</a>.</p>
       </div>

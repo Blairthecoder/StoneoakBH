@@ -963,3 +963,48 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .intake-contact .checkbox { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; }
 .guided-intake-step .intake-contact { margin-top: 24px; }
 .guided-intake-step .intake-contact legend { font-family: var(--font-serif), Georgia, serif; font-size: 1.5rem; color: var(--ink-dark); }
+
+/* Care path (Dec 15): a sentence to fill in, answered in plain writing.
+   Replaces the two-panel widget (pill buttons + dark results card). */
+.care-path-section { background: #eef3ec; padding-block: 96px; }
+.care-path { display: block; padding: 0; overflow: visible; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.cp-intro-row { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 20px 64px; align-items: end; margin-bottom: 40px; }
+.cp-title { margin: 0; font-size: clamp(2rem, 3.4vw, 2.75rem); }
+.cp-intro { max-width: 58ch; margin: 0; color: var(--muted); }
+.cp-sentence { max-width: 30em; margin: 0; color: var(--ink-dark); font-family: var(--font-serif), Georgia, serif; font-size: clamp(1.6rem, 3vw, 2.6rem); line-height: 1.65; }
+.cp-blank { position: relative; display: inline-block; max-width: 100%; }
+.cp-blank-text { padding: 0 .2em 0 .1em; color: #5c6c6b; border-bottom: 2px dashed #8fa58a; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.cp-blank-end { white-space: nowrap; }
+.cp-blank-end::after { content: ""; display: inline-block; width: .45em; height: .45em; margin: 0 .1em .18em .35em; border-right: 2px solid var(--teal); border-bottom: 2px solid var(--teal); transform: rotate(45deg); }
+.cp-blank.is-set .cp-blank-text { color: var(--teal); border-bottom: 2px solid var(--teal); }
+.cp-blank:hover .cp-blank-text { border-bottom-color: var(--teal); }
+.cp-blank select, #cp-plan { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; min-height: 0; margin: 0; padding: 0; opacity: 0; border: 0; border-radius: 0; font: inherit; font-size: 1rem; cursor: pointer; appearance: none; -webkit-appearance: none; }
+.cp-blank:has(select:focus-visible) .cp-blank-text { outline: 3px solid var(--teal); outline-offset: 4px; border-radius: 4px; }
+.cp-answer { margin-top: 44px; padding-top: 32px; border-top: 1px solid rgba(53,94,59,.22); }
+.cp-empty-text { margin: 0; color: var(--muted); font-size: 1.05rem; }
+.cp-answer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 72px; }
+.cp-kicker { margin: 0 0 8px; color: var(--teal); font-weight: 700; }
+.cp-path { margin: 0 0 12px; color: var(--ink-dark); font-family: var(--font-serif), Georgia, serif; font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.15; }
+.cp-note { color: var(--muted); }
+.cp-fit { margin: 0; padding: 0 0 0 16px; color: var(--ink); background: none; border-left: 3px solid #b9c7b5; border-radius: 0; font-weight: 500; }
+.cp-fit-good { border-left-color: var(--teal); }
+.cp-fit-warn { border-left-color: #b99c5c; }
+.cp-steps { margin: 0 0 24px; padding-left: 1.3em; color: var(--ink); }
+.cp-steps li { margin: 6px 0; padding-left: 4px; }
+.cp-steps li::marker { color: var(--teal); font-weight: 700; }
+.cp-cta { color: white; background: var(--teal); border-color: var(--teal); }
+.cp-cta:hover, .cp-cta:focus-visible { color: white; background: var(--ink-dark); border-color: var(--ink-dark); }
+.cp-more { margin: 16px 0 0; color: var(--muted); font-size: .95rem; }
+.cp-more .text-link { color: var(--teal); }
+.cp-safety { margin: 28px 0 0; padding: 0; color: var(--muted); font-size: .9rem; }
+.cp-safety a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .cp-answer-grid { animation: cp-reveal .35s ease-out; }
+}
+@keyframes cp-reveal { from { opacity: 0; transform: translateY(-6px); } }
+@media (max-width: 760px) {
+  .care-path-section { padding-block: 64px; }
+  .cp-intro-row, .cp-answer-grid { grid-template-columns: minmax(0, 1fr); }
+  .cp-intro-row { margin-bottom: 28px; }
+  .cp-sentence { font-size: 1.5rem; line-height: 1.75; }
+}
