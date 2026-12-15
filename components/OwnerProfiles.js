@@ -2,9 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { owners } from "@/lib/site";
 
-export default function OwnerProfiles({ compact = false }) {
+export default function OwnerProfiles({ compact = false, embedded = false }) {
+  const Wrap = embedded ? "div" : "section";
   return (
-    <section className={`section owner-section${compact ? " compact-owner-section" : ""}`}>
+    <Wrap className={`section owner-section${compact ? " compact-owner-section" : ""}${embedded ? " owner-embedded" : ""}`}>
       <div className="shell">
         <div className="section-heading centered editorial-heading">
           <p className="eyebrow">Meet Our Leadership</p>
@@ -25,6 +26,6 @@ export default function OwnerProfiles({ compact = false }) {
         </div>
         {compact && <div className="centered owner-action"><Link className="button button-square button-outline" href="/about#owners">Meet Tamar and Darius</Link></div>}
       </div>
-    </section>
+    </Wrap>
   );
 }
