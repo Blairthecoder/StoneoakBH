@@ -3,7 +3,7 @@ https://stoneoakbh.com/,Stone Oak Behavioral Health – Rooted in purpose. Grown
 https://stoneoakbh.com/about-us/,About Us – Stone Oak Behavioral Health,/about,301,Story/mission/vision/video merged
 https://stoneoakbh.com/services/,Services – Stone Oak Behavioral Health,/services,308 (trailing slash),Next.js strips trailing slash; 6 service child pages added
 https://stoneoakbh.com/values/,Values – Stone Oak Behavioral Health,/about#values,301,5 values ported to About
-https://stoneoakbh.com/owners/,Owners – Stone Oak Behavioral Health,/about#owners,301,Owner bios + Our Story & Calling ported
+https://stoneoakbh.com/owners/,Owners – Stone Oak Behavioral Health,/about#care-model,301,Organization story + care model (founder bios removed Dec 16 at client request)
 https://stoneoakbh.com/intake-form/,Intake Form – Stone Oak Behavioral Health,/start,301,Secure intake (Jotform) hub
 https://stoneoakbh.com/faqs/,FAQs – Stone Oak Behavioral Health,/faq,301,All 10 legacy FAQs merged (13 total) + per-service FAQs
 https://stoneoakbh.com/contact-us/,Contact Us – Stone Oak Behavioral Health,/contact,301,Netlify form

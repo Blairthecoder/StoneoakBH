@@ -1,25 +1,3 @@
 {
-  "members": [
-    {
-      "name": "Tamar Batton, PMHNP",
-      "photo": "/images/tamar-batton.jpg",
-      "role": "Founder & Owner",
-      "credentials": [
-        "Psychiatric Mental Health Nurse Practitioner (PMHNP)",
-        "Registered Nurse"
-      ],
-      "heading": "Why We Started",
-      "story": "We started StoneOak from a dream: to impact the lives of people who want quality care to help them reach their full potential. In nursing and community behavioral health, I have seen adults and families recognize that something needs to change and struggle to know where to start."
-    },
-    {
-      "name": "Darius Batton, B.S.",
-      "photo": "/images/darius-batton.jpg",
-      "role": "Co-Founder",
-      "credentials": [
-        "Bachelor of Science"
-      ],
-      "heading": "Mentorship and Guidance",
-      "story": "My work in behavioral health began with a desire to mentor and guide. I saw a need for structured, compassionate support that treats the whole person, not just the symptoms."
-    }
-  ]
+  "members": []
 }

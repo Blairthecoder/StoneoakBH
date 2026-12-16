@@ -4,10 +4,11 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ServiceClose from "@/components/ServiceClose";
 import ServicePath from "@/components/ServicePath";
+import ClinicianCard from "@/components/ClinicianCard";
 import JsonLd from "@/components/JsonLd";
 import { faqSchema, orgId } from "@/lib/schema";
 import { postsForService } from "@/lib/blog";
-import { getService, insurances, programs, services, site, logoDims } from "@/lib/site";
+import { cliniciansFor, getService, insurances, programs, services, site, logoDims } from "@/lib/site";
 
 const plans = insurances.filter((i) => i.scope === "counseling" && i.logo);
 // The mapped adult photo reads as a teen, so the page uses a clearly adult session photo (same as the homepage card).
@@ -125,6 +126,19 @@ export default async function ServiceDetail({ params }) {
           </aside>
         </div>
       </section>
+
+      {/* Clinician slot: appears once profiles that list this service are added in /admin. */}
+      {cliniciansFor(service.slug).length > 0 && (
+        <section className="section sv-clinicians" aria-labelledby="sv-clinicians-title">
+          <div className="shell">
+            <div className="sv-clinicians-head">
+              <h2 id="sv-clinicians-title">Clinicians for {service.title}</h2>
+              <Link className="text-link" href="/clinicians">All clinicians</Link>
+            </div>
+            <div className="cl-grid">{cliniciansFor(service.slug).map((c) => <ClinicianCard key={c.slug} c={c} />)}</div>
+          </div>
+        </section>
+      )}
 
       <section className="section sv-faq" aria-labelledby="sv-faq-title">
         <div className="shell">

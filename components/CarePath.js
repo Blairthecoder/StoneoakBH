@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { owners, site, logoDims } from "@/lib/site";
+import { site, logoDims } from "@/lib/site";
 
 // "Find your care path": three short questions, one at a time, then a plain answer.
 // Facts come from the practice intake form only. Nothing here is saved or sent.
@@ -121,7 +120,6 @@ export default function CarePath({ heading = "h2" }) {
   const stepRef = useRef(null);
   const [touched, setTouched] = useState(false);
   const H = heading;
-  const lead = owners[0];
 
   const step = !who ? 1 : who !== "pro" && !need ? 2 : who !== "pro" && !planDone ? 3 : 4;
   const total = who === "pro" ? 1 : 3;
@@ -147,10 +145,9 @@ export default function CarePath({ heading = "h2" }) {
         <p className="cp-intro">Answer three quick questions. You&rsquo;ll see which service fits, whether your insurance is accepted, and what happens next.</p>
       </div>
       <aside className="cp-trust" aria-label="About StoneOak">
-        <figure className="cp-quote">
-          {lead.photo && <Image src={lead.photo} alt={`Portrait of ${lead.name}`} width={72} height={72} className="cp-quote-photo" />}
-          <blockquote>&ldquo;I have seen adults and families recognize that something needs to change and struggle to know where to start.&rdquo;</blockquote>
-          <figcaption>{lead.name}, {lead.role.toLowerCase()}</figcaption>
+        <figure className="cp-quote cp-quote-org">
+          <blockquote>Many people know something needs to change but are not sure where to start. We built StoneOak to make that first step easier.</blockquote>
+          <figcaption>The StoneOak team</figcaption>
         </figure>
         <ul className="cp-promises">
           <li><strong>A person on our team follows up,</strong> Monday to Friday, 9 am to 5 pm.</li>
