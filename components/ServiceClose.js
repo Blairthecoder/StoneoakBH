@@ -22,7 +22,7 @@ export default function ServiceClose({ community = false, primary, email = false
             : <> Referring a client? <Link href="/refer-a-client">Refer someone</Link></>}</p>
         </div>
         <ul className="sv-close-facts">
-          <li><strong>Texas-licensed clinicians</strong><span>Matched to your needs, availability, and expertise.</span><Link href="/clinicians">How we match you</Link></li>
+          <li><strong>Matched to you</strong><span>A Texas-licensed clinician chosen for your needs and goals.</span><Link href="/clinicians">How we match you</Link></li>
           <li><strong>Registered provider</strong><span>NPI {site.npi}, listed with CMS.</span><a href={site.npiRegistryUrl} target="_blank" rel="noreferrer">Verify our NPI</a></li>
           {community
             ? <li><strong>Referring someone?</strong><span>Schools, doctors, and agencies can refer with permission.</span><Link href="/refer-a-client">Refer someone</Link></li>

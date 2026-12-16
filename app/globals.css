@@ -1045,6 +1045,10 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .proof-links { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin: 0 !important; }
 .proof-lead a { color: white; text-decoration-color: rgba(255,255,255,.45); }
 .proof-lead :focus-visible { outline-color: #f6d4c0; }
+.proof-lead .proof-quiet { margin: 14px 0 0; color: rgba(255,255,255,.7); font-size: .88rem; }
+.proof-lead .proof-quiet a { color: rgba(255,255,255,.9); text-decoration: underline; text-underline-offset: 3px; }
+.proof-lead .button-light { text-decoration: none; }
+.proof-lead .button-light:not(:hover):not(:focus-visible) { color: #1f3a28; }
 
 .proof-tile { position: relative; padding: 30px 32px; background: #f2f5ef; border-radius: 20px; }
 .proof-tile h3 { margin: 0 0 12px; color: var(--ink-dark); font-family: var(--font-serif), Georgia, serif; font-size: clamp(1.35rem, 1.9vw, 1.6rem); font-weight: 400; line-height: 1.2; }

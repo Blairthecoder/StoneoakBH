@@ -2,8 +2,8 @@ import Link from "next/link";
 import { therapyApproaches } from "@/lib/approaches";
 import { insurances, site, logoDims } from "@/lib/site";
 
-// Verifiable facts only, from the practice intake form. Each tile shows the evidence
-// (the registry record, the logos, the methods) instead of describing it.
+// Facts from the practice intake form only. The lead tile is warm and personal; license
+// and NPI checks sit underneath as quiet links. Each other tile shows its evidence (logos, methods).
 // Add reviews here once the practice supplies real, consented testimonials.
 
 const plans = insurances.filter((i) => i.scope === "counseling" && i.logo);
@@ -14,15 +14,16 @@ export default function ProofStrip({ title = "Why people choose StoneOak", compa
       <div className="shell">
         <div className="proof-head">
           <h2 id="proof-title">{title}</h2>
-          <p>Facts you can check before your first session.</p>
+          <p>What working with us looks like, from the first conversation on.</p>
         </div>
         <div className="proof-bento">
           <article className="proof-tile proof-lead">
             <div>
-              <h3>Licensed clinicians. Verifiable credentials.</h3>
-              <p>Every StoneOak clinician is licensed in Texas, and you can look up each license yourself. {site.legalName} is also listed in the CMS NPI Registry.</p>
+              <h3>Care that feels like a conversation, not a form</h3>
+              <p>Tell us what is going on in your own words. We match you with a Texas-licensed clinician who fits, and you meet by secure video from home, around school, work, and family.</p>
+              <p className="proof-quiet">Licensed in Texas: <Link href="/clinicians#verify-a-license">look up a license</Link> · <a href={site.npiRegistryUrl} target="_blank" rel="noreferrer">verify our NPI</a></p>
             </div>
-            <p className="proof-links"><Link href="/clinicians#verify-a-license">Look up a license</Link><a href={site.npiRegistryUrl} target="_blank" rel="noreferrer">Verify our NPI ({site.npi})</a></p>
+            <p className="proof-links"><Link className="button button-light" href="/telehealth#request">Ask about counseling</Link></p>
           </article>
 
           <div className="proof-row">
