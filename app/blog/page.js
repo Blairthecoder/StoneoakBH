@@ -25,7 +25,7 @@ export default function BlogPage() {
   return (
     <>
       <Breadcrumbs items={[["Resources", "/blog"]]} />
-      <PageHero eyebrow={pages.blog.eyebrow} title={pages.blog.title} intro={pages.blog.intro}  actions={[["Ask about counseling", "/telehealth#request"]]} phone />
+      <PageHero eyebrow={pages.blog.eyebrow} title={pages.blog.title} intro={pages.blog.intro}  actions={["counseling"]} phone />
       <nav className="shell cluster-nav" aria-label="Resource topics">
         {clusters.map((c) => <a key={c.id} href={`#${c.id}`}>{c.label}</a>)}
       </nav>

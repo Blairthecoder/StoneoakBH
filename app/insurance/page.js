@@ -32,7 +32,7 @@ export default function InsurancePage() {
   return (
     <>
       <Breadcrumbs items={[["Insurance", "/insurance"]]} />
-      <PageHero eyebrow={pages.insurance.eyebrow} title={pages.insurance.title} intro={pages.insurance.intro}  actions={[["Verify my insurance", "#verify"], ["Ask about counseling", "/telehealth#request"]]} phone />
+      <PageHero eyebrow={pages.insurance.eyebrow} title={pages.insurance.title} intro={pages.insurance.intro}  actions={[["Verify my insurance", "#verify"], "counseling"]} phone />
       <section className="section">
         <div className="shell">
           <div className="section-heading"><p className="eyebrow">{programs.counseling.label}</p><h2>Plans Accepted for Counseling</h2></div>

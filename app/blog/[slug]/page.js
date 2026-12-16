@@ -9,6 +9,7 @@ import RichText, { plainText } from "@/components/RichText";
 import { formatPostDate, getPost, posts, relatedPosts } from "@/lib/blog";
 import { faqSchema, orgId } from "@/lib/schema";
 import { getService, site } from "@/lib/site";
+import IntakeCTA from "@/components/IntakeCTA";
 
 export function generateStaticParams() { return posts.map(({ slug }) => ({ slug })); }
 
@@ -62,7 +63,7 @@ export default async function BlogPost({ params }) {
             <h1>{post.title}</h1>
             <p className="lede">{post.description}</p>
             <div className="post-meta"><time dateTime={post.date}>{formatPostDate(post.date)}</time><span>{post.readTime}</span><span>By the {site.name} team</span></div>
-            <div className="page-hero-actions"><Link className="button" href="/telehealth#request">Ask about counseling</Link><a className="text-link" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a></div>
+            <div className="page-hero-actions"><IntakeCTA program="counseling" className="button" /><a className="text-link" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a></div>
           </div>
         </header>
         <div className="shell article-layout">
@@ -79,7 +80,7 @@ export default async function BlogPost({ params }) {
                 <p className="eyebrow small">Related Service</p>
                 <h2><Link href={`/services/${service.slug}`}>{service.program === "counseling" ? `Online ${service.title} in Texas` : `${service.title} in Houston`}</Link></h2>
                 <p>{service.short}</p>
-                <div className="button-row"><Link className="button" href={`/services/${service.slug}`}>Learn about {service.title}</Link><Link className="text-link" href={service.program === "counseling" ? "/telehealth#request" : "/community-services"}>{service.program === "counseling" ? "Ask about counseling" : "Ask about eligibility"}</Link></div>
+                <div className="button-row"><Link className="button" href={`/services/${service.slug}`}>Learn about {service.title}</Link><IntakeCTA program={service.program} className="text-link" /></div>
               </aside>
             )}
             {post.topic === "insurance" && (
@@ -95,7 +96,7 @@ export default async function BlogPost({ params }) {
                 <p className="eyebrow small">Online Counseling Across Texas</p>
                 <h2><Link href="/telehealth">StoneOak Online Counseling</Link></h2>
                 <p>Secure video counseling for children, teens, and adults located anywhere in Texas. No wait list, free consultation.</p>
-                <div className="button-row"><Link className="button" href="/telehealth#request">Ask about counseling</Link></div>
+                <div className="button-row"><IntakeCTA program="counseling" className="button" /></div>
               </aside>
             )}
             {post.sources?.length > 0 && (
@@ -116,7 +117,7 @@ export default async function BlogPost({ params }) {
             <p className="eyebrow small">Take the Next Step</p>
             <h2>Talk With StoneOak</h2>
             <p>Tell us what support you are looking for. Ask about a free consultation. We currently have no wait list for counseling.</p>
-            <Link className="button" href="/telehealth#request">Ask about counseling</Link>
+            <IntakeCTA program="counseling" className="button" />
             <Link className="text-link" href="/community-services">Explore Community Services</Link>
             <a className="text-link" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
             <Link className="text-link" href="/find-care">Find the Right Support</Link>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ServiceClose from "@/components/ServiceClose";
 import { approach, insurances, programs, services, site, logoDims } from "@/lib/site";
+import IntakeCTA from "@/components/IntakeCTA";
 
 export const metadata = {
   title: "Online Counseling & Community Services in Texas",
@@ -45,7 +46,7 @@ export default function ServicesPage() {
           </nav>
         </div>
         <div className="shell so-hero-actions">
-          <Link className="button" href="/telehealth#request">Ask about counseling</Link>
+          <IntakeCTA program="counseling" className="button" />
           <a className="sv-hero-call" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
         </div>
       </section>

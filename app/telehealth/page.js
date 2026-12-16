@@ -6,6 +6,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import NetlifyForm from "@/components/NetlifyForm";
+import SecureFormLink from "@/components/SecureFormLink";
 import PrefillFromQuery from "@/components/PrefillFromQuery";
 import RelatedPosts from "@/components/RelatedPosts";
 import ProofStrip from "@/components/ProofStrip";
@@ -45,7 +46,7 @@ export default function TelehealthPage() {
   return (
     <>
       <Breadcrumbs items={[["Online Counseling", "/telehealth"]]} />
-      <PageHero eyebrow={pages.telehealth.eyebrow} title={pages.telehealth.title} intro={pages.telehealth.intro}  actions={[["Ask about counseling", "#request"], ["Verify my insurance", "/insurance#verify"]]} phone />
+      <PageHero eyebrow={pages.telehealth.eyebrow} title={pages.telehealth.title} intro={pages.telehealth.intro}  actions={["counseling", ["Verify my insurance", "/insurance#verify"]]} phone />
       <section className="section">
         <div className="shell">
           <div className="section-heading centered"><p className="eyebrow">How It Works</p><h2>Getting Started With Online Counseling</h2></div>
@@ -59,6 +60,7 @@ export default function TelehealthPage() {
             <h2>We’ll Call You to Get Started</h2>
             <ul className="check-list"><li>Available for clients located anywhere in Texas</li><li>No wait list, free consultation</li><li>We verify Aetna, Cigna, and BCBS of Texas benefits</li><li>No health details needed on this form</li></ul>
             <p>Prefer to talk? Call <a className="text-link" href={site.phoneHref} data-track="click-to-call">{site.phone}</a>. {site.responseTime}</p>
+            <p>Prefer to share more details now? Complete our secure <SecureFormLink program="counseling" />.</p>
           </div>
           <NetlifyForm name="telehealth-request" className="contact-form lead-form" submitLabel="Ask about counseling">
             <input type="hidden" name="service" defaultValue="" />

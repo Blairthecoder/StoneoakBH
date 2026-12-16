@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { therapyApproaches } from "@/lib/approaches";
 import { insurances, site, logoDims } from "@/lib/site";
+import IntakeCTA from "@/components/IntakeCTA";
 
 // Facts from the practice intake form only. The lead tile is warm and personal; license
 // and NPI checks sit underneath as quiet links. Each other tile shows its evidence (logos, methods).
@@ -23,7 +24,7 @@ export default function ProofStrip({ title = "Why people choose StoneOak", compa
               <p>Tell us what is going on in your own words. We match you with a Texas-licensed clinician who fits, and you meet by secure video from home, around school, work, and family.</p>
               <p className="proof-quiet">Licensed in Texas: <Link href="/clinicians#verify-a-license">look up a license</Link> · <a href={site.npiRegistryUrl} target="_blank" rel="noreferrer">verify our NPI</a></p>
             </div>
-            <p className="proof-links"><Link className="button button-light" href="/telehealth#request">Ask about counseling</Link></p>
+            <p className="proof-links"><IntakeCTA program="counseling" className="button button-light" /></p>
           </article>
 
           <div className="proof-row">

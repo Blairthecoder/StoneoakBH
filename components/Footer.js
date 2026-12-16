@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { services, site } from "@/lib/site";
+import IntakeCTA from "@/components/IntakeCTA";
 
 export default function Footer() {
   return (
@@ -17,7 +18,8 @@ export default function Footer() {
         </div>
         <div>
           <h2>Get Started</h2>
-          <Link href="/telehealth#request">Ask about counseling</Link>
+          <IntakeCTA className="" />
+          <IntakeCTA program="community" className="" />
           <Link href="/telehealth">Online Counseling in Texas</Link>
           <Link href="/community-services">Community Services</Link>
           <Link href="/therapy-approaches">Therapy Approaches</Link>

@@ -1764,3 +1764,11 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   .sticky-cta a { font-size: .84rem; padding-inline: 6px; }
 }
 .ab-plate-link { padding-block: 6px; }
+
+/* Secure JotForm links on the contact panel */
+.secure-form-links { display: flex; flex-direction: column; gap: 4px; margin-top: 30px; padding: 18px; border: 1px solid rgba(255,255,255,.35); border-radius: var(--radius); }
+.secure-form-links a { display: flex; align-items: center; min-height: 44px; color: white; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Support line under intake form CTAs */
+.cta-note { margin: 10px 0 0; font-size: .86rem; line-height: 1.45; color: var(--muted, #5b6660); }
+.cta-note.light { color: rgba(255,255,255,.85); }

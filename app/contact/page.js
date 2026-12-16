@@ -2,6 +2,7 @@ import { pages } from "@/lib/pages";
 import PageHero from "@/components/PageHero";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import NetlifyForm from "@/components/NetlifyForm";
+import SecureFormLink from "@/components/SecureFormLink";
 import { services, site } from "@/lib/site";
 
 export const metadata = { title: "Contact Us: Ask About Online Counseling", description: "Contact StoneOak Behavioral Health in Houston. Call 281-504-7187 or send a message to ask about online counseling, a free consultation, or community services.", alternates: { canonical: "/contact" } };
@@ -15,6 +16,7 @@ export default function ContactPage() {
         <p className="eyebrow light">Connect With Us</p><h2>We’re Here to Help You Understand Your Options</h2>
         <a href={site.phoneHref} data-track="click-to-call">{site.phone}</a><a href={`mailto:${site.email}`}>{site.email}</a>
         <p>{site.name}<br />Houston, Texas<br />{site.responseTime}</p>
+        <div className="secure-form-links"><strong>Ready to Start? Use a Secure Form</strong><SecureFormLink program="counseling" className="">Counseling Inquiry Form</SecureFormLink><SecureFormLink program="community" className="">Community Services Intake Form</SecureFormLink></div>
         <div className="emergency-note"><strong>Need Immediate Help?</strong><span>{site.crisis} You can also call or text 988.</span></div>
       </div>
       <NetlifyForm name="general-inquiry" className="contact-form" submitLabel="Send Message">

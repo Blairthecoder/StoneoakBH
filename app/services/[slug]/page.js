@@ -9,6 +9,7 @@ import JsonLd from "@/components/JsonLd";
 import { faqSchema, orgId } from "@/lib/schema";
 import { postsForService } from "@/lib/blog";
 import { cliniciansFor, getService, insurances, programs, services, site, logoDims } from "@/lib/site";
+import IntakeCTA, { CtaNote } from "@/components/IntakeCTA";
 
 const plans = insurances.filter((i) => i.scope === "counseling" && i.logo);
 // The mapped adult photo reads as a teen, so the page uses a clearly adult session photo (same as the homepage card).
@@ -69,9 +70,10 @@ export default async function ServiceDetail({ params }) {
             <p className="lede">{service.intro}</p>
             <div className="sv-hero-actions">
               {isCounseling
-                ? <><Link className="button" href="/telehealth#request">Ask about counseling</Link><Link className="button button-outline" href="/insurance#verify">Verify my insurance</Link></>
-                : <><Link className="button" href={`/start/service/${service.slug}`}>Ask about eligibility</Link><Link className="button button-outline" href="/refer-a-client">Refer someone</Link></>}
+                ? <><IntakeCTA program="counseling" /><Link className="button button-outline" href="/insurance#verify">Verify my insurance</Link></>
+                : <><IntakeCTA program="community" /><Link className="button button-outline" href="/refer-a-client">Refer someone</Link></>}
             </div>
+            <CtaNote program={service.program} />
             <a className="sv-hero-call" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
             <ul className="sv-facts" aria-label="At a glance">{facts.map((f) => <li key={f}>{f}</li>)}</ul>
           </div>
@@ -178,7 +180,7 @@ export default async function ServiceDetail({ params }) {
         </div>
       </section>
 
-      <ServiceClose community={!isCounseling} primary={isCounseling ? undefined : ["Ask about eligibility", `/start/service/${service.slug}`]} />
+      <ServiceClose community={!isCounseling} />
       <JsonLd data={schema} />
       <JsonLd data={faqSchema(service.faqs)} />
     </>

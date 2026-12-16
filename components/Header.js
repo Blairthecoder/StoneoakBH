@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { navLinks, services, site } from "@/lib/site";
+import IntakeCTA from "@/components/IntakeCTA";
 
 export default function Header() {
   const desktopServicesMenu = useRef(null);
@@ -75,7 +76,7 @@ export default function Header() {
             </details>
             {navLinks.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
           </nav>
-          <Link className="button button-small desktop-cta" href="/telehealth#request">Ask about counseling</Link>
+          <IntakeCTA className="button button-small desktop-cta" />
           <details className="mobile-menu" ref={mobileMenu}>
             <summary aria-label="Site menu">Menu</summary>
             <nav aria-label="Mobile navigation">
@@ -90,7 +91,7 @@ export default function Header() {
               <Link href="/refer-a-client" onClick={closeMobileNavigation}>Refer Someone</Link>
               <Link href="/faq" onClick={closeMobileNavigation}>FAQs</Link>
               <a className="mobile-nav-phone" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
-              <Link className="mobile-nav-cta" href="/telehealth#request" onClick={closeMobileNavigation}>Ask about counseling</Link>
+              <IntakeCTA className="mobile-nav-cta" onClick={closeMobileNavigation} />
             </nav>
           </details>
         </div>

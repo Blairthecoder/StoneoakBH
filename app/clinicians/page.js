@@ -5,6 +5,7 @@ import JsonLd from "@/components/JsonLd";
 import ServiceClose from "@/components/ServiceClose";
 import { orgId } from "@/lib/schema";
 import { clinicians, licenseBoards, site } from "@/lib/site";
+import IntakeCTA from "@/components/IntakeCTA";
 
 const hasProfiles = clinicians.length > 0;
 
@@ -66,7 +67,7 @@ export default function CliniciansPage() {
               <h3>Clinician profiles are on the way</h3>
               <p>We are preparing profiles for our clinical team, with credentials, license numbers you can look up, and areas of focus. Until then, our team will tell you about your clinician when we match you, and you are welcome to ask about their background and approach.</p>
               <div className="cl-soon-actions">
-                <Link className="button" href="/telehealth#request">Ask about counseling</Link>
+                <IntakeCTA program="counseling" className="button" />
                 <a className="text-link" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>
               </div>
             </div>
