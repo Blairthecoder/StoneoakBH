@@ -18,6 +18,7 @@ export default function SecureIntakeForm({ fixedService, fixedInsurance }) {
     <form className="secure-intake-form" name="intake-start" method="POST" data-netlify="true" netlify-honeypot="company-website" onSubmit={onSubmit}>
       <input type="hidden" name="form-name" value="intake-start" />
       <p className="visually-hidden"><label>Leave this field empty<input name="company-website" tabIndex={-1} autoComplete="off" /></label></p>
+      {fixedService || fixedInsurance ? <input type="hidden" name="program" value={fixedService?.program || fixedInsurance?.scope} /> : null}
       {fixedService ? <input type="hidden" name="service" value={fixedService.title} /> : null}
       {fixedInsurance ? <input type="hidden" name="insurance" value={fixedInsurance.name} /> : null}
 

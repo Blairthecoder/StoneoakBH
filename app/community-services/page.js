@@ -1,5 +1,6 @@
 import { pages } from "@/lib/pages";
 import Link from "next/link";
+import SecureFormLink from "@/components/SecureFormLink";
 import CTA from "@/components/CTA";
 import PageHero from "@/components/PageHero";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -68,6 +69,7 @@ export default function CommunityServicesPage() {
             <Link className="button" href="/start">Ask about eligibility</Link>
             <Link className="button button-outline" href="/refer-a-client">Refer Someone</Link>
           </div>
+          <p className="centered note">Ready to share details now? Complete the secure <SecureFormLink program="community" />.</p>
           <p className="centered note">Community services work with {programs.community.coverage}. Looking for counseling instead? See <Link className="inline-link" href="/telehealth">online counseling</Link>.</p>
         </div>
       </section>

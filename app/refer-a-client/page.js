@@ -4,6 +4,7 @@ import CTA from "@/components/CTA";
 import PageHero from "@/components/PageHero";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import NetlifyForm from "@/components/NetlifyForm";
+import SecureFormLink from "@/components/SecureFormLink";
 import { services, site } from "@/lib/site";
 
 export const metadata = { title: "Refer Someone: Schools, Doctors & Agencies", description: "Schools, doctors, case managers, and community partners can refer someone to StoneOak for online counseling in Texas or Medicaid community services in Houston.", alternates: { canonical: "/refer-a-client" } };
@@ -18,7 +19,7 @@ export default function ReferClientPage() {
         <p>Please confirm that the parent, guardian, or client is aware of the referral and agrees to be contacted. Our team reviews service fit, location, insurance or Medicaid eligibility, and next steps. Counseling is online anywhere in Texas; community services are for eligible individuals in Greater Houston.</p>
         <ol className="steps-list">
           <li><span>1</span><div><h3>Send Your Contact Details</h3><p>Use the partner form so our intake team can reach you. No client health information is needed here.</p></div></li>
-          <li><span>2</span><div><h3>Share the Secure Intake</h3><p>The parent, guardian, or client completes the <Link className="text-link" href="/start">secure intake form</Link> directly.</p></div></li>
+          <li><span>2</span><div><h3>Share the Secure Intake</h3><p>The parent, guardian, or client completes secure intake directly. Share the <SecureFormLink program="counseling" /> for counseling or the <SecureFormLink program="community" /> for Medicaid community services.</p></div></li>
           <li><span>3</span><div><h3>Coordinate the Next Step</h3><p>With appropriate consent in place, we coordinate documentation and keep you informed.</p></div></li>
         </ol>
         <p>Questions about referral workflow? Call <a className="text-link" href={site.phoneHref} data-track="click-to-call">{site.phone}</a>.</p>
