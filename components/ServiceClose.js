@@ -1,10 +1,9 @@
 import Link from "next/link";
-import { owners, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 // Closing block for the services pages. One clear action, the phone number at full size,
-// and the facts a visitor can check (leadership, NPI) instead of a generic CTA band.
+// and the facts a visitor can check (licensed clinicians, NPI) instead of a generic CTA band.
 export default function ServiceClose({ community = false, primary, email = false }) {
-  const lead = owners[0];
   const [label, href] = primary || (community ? ["Ask about eligibility", "/start"] : ["Ask about counseling", "/telehealth#request"]);
   return (
     <section className="sv-close" aria-labelledby="sv-close-title">
@@ -23,7 +22,7 @@ export default function ServiceClose({ community = false, primary, email = false
             : <> Referring a client? <Link href="/refer-a-client">Refer someone</Link></>}</p>
         </div>
         <ul className="sv-close-facts">
-          <li><strong>Nurse practitioner-led</strong><span>Founded by {lead.name}.</span><Link href="/about#owners">Meet our leadership</Link></li>
+          <li><strong>Texas-licensed clinicians</strong><span>Matched to your needs, availability, and expertise.</span><Link href="/clinicians">How we match you</Link></li>
           <li><strong>Registered provider</strong><span>NPI {site.npi}, listed with CMS.</span><a href={site.npiRegistryUrl} target="_blank" rel="noreferrer">Verify our NPI</a></li>
           {community
             ? <li><strong>Referring someone?</strong><span>Schools, doctors, and agencies can refer with permission.</span><Link href="/refer-a-client">Refer someone</Link></li>

@@ -81,16 +81,20 @@
   var TeamPreview = createClass({
     render: function () {
       var self = this, d = toJS(this.props.entry.get("data")) || {};
-      return h("section", { className: "section owner-section" }, h("div", { className: "shell" }, h("div", { className: "owner-grid" },
-        (d.members || []).map(function (m, i) {
+      var list = d.members || [];
+      if (!list.length) return h("section", { className: "section" }, h("div", { className: "shell" }, h("p", {}, "No clinician profiles yet. The site shows a 'coming soon' message until profiles are added.")));
+      return h("section", { className: "section" }, h("div", { className: "shell cl-grid" },
+        list.map(function (m, i) {
           var initials = String(m.name || "").split(",")[0].split(/\s+/).map(function (w) { return w[0] || ""; }).join("").slice(0, 2).toUpperCase();
-          return h("article", { className: "owner-card", key: i },
-            h("div", { className: "owner-head" },
-              m.photo ? h("img", { className: "owner-photo", src: self.props.getAsset(m.photo).toString(), alt: "" }) : h("div", { className: "owner-monogram" }, initials),
-              h("div", {}, h("h3", {}, m.name), h("p", { className: "owner-role" }, m.role))),
-            h("ul", {}, (m.credentials || []).map(function (c, j) { return h("li", { key: j }, c); })),
-            h("div", { className: "owner-story" }, h("h4", {}, m.heading), h("p", {}, m.story)));
-        }))));
+          return h("article", { className: "cl-card", key: i },
+            h("div", { className: "cl-photo" }, m.photo ? h("img", { src: self.props.getAsset(m.photo).toString(), alt: "", style: { width: "100%", height: "100%", objectFit: "cover" } }) : h("span", {}, initials)),
+            h("div", { className: "cl-body" },
+              h("h3", { className: "cl-name" }, m.name),
+              m.title ? h("p", { className: "cl-title" }, m.title) : null,
+              m.license ? h("p", { className: "cl-license" }, m.license) : null,
+              m.workingWithMe ? h("blockquote", { className: "cl-quote" }, h("p", {}, m.workingWithMe)) : null,
+              h("ul", { className: "cl-chips" }, (m.specialties || []).map(function (c, j) { return h("li", { key: j }, c); }))));
+        })));
     },
   });
 

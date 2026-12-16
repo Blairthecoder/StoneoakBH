@@ -13,6 +13,7 @@ import { faqSchema, orgId } from "@/lib/schema";
 import { postsForTopic } from "@/lib/blog";
 import { telehealthFaqs } from "@/lib/telehealth";
 import OnlineBenefits from "@/components/OnlineBenefits";
+import FirstSession from "@/components/FirstSession";
 import { insurances, programs, services, site } from "@/lib/site";
 
 export const metadata = {
@@ -84,6 +85,7 @@ export default function TelehealthPage() {
       <OnlineBenefits title="Benefits of Online Counseling" lede="Secure video sessions from wherever you are in Texas.">
         <p className="note">Read more: <Link className="inline-link" href="/blog/benefits-of-telehealth-behavioral-health">the benefits of telehealth</Link> and <Link className="inline-link" href="/blog/does-online-therapy-work">does online therapy work?</Link></p>
       </OnlineBenefits>
+      <FirstSession />
       <section className="section">
         <div className="shell faq-grid">
           <div><p className="eyebrow">Online Counseling FAQs</p><h2>Questions About Online Counseling</h2><p>See also our <Link className="text-link" href="/insurance">insurance page</Link>.</p></div>

@@ -277,22 +277,29 @@ collections:
                 - { name: image, label: Photo, widget: image, choose_url: false, hint: "JPG or PNG, ideally under 2 MB." }
                 - { name: alt, label: Photo description, widget: string, required: false, hint: "Describe the photo for screen readers and Google, e.g. A counselor meeting with a teen online." }
       - name: team
-        label: Team Profiles
+        label: Clinician Profiles
         file: content/settings/team.json
-        description: "Shown on the About page and the home page."
+        description: "Clinician profiles for /clinicians and the matching service pages. Leave the list empty until profiles are approved; the site then shows a 'coming soon' state and keeps /clinicians out of Google. Only enter credentials and license numbers you have confirmed."
         fields:
           - name: members
-            label: Team members
-            label_singular: Team member
+            label: Clinicians
+            label_singular: Clinician
             widget: list
+            required: false
             summary: "{{fields.name}}"
             fields:
-              - { name: name, label: Name and credentials, widget: string, hint: "e.g. Tamar Batton, PMHNP" }
-              - { name: role, label: Role, widget: string }
+              - { name: name, label: Name and credentials, widget: string, hint: "e.g. First Last, LPC" }
+              - { name: title, label: Title, widget: string, required: false, hint: "e.g. Licensed Professional Counselor" }
               - { name: photo, label: Headshot, widget: image, required: false, choose_url: false, hint: "Square photo works best. If empty, initials are shown." }
-              - { name: credentials, label: Credentials, label_singular: Credential, widget: list, field: { name: credential, label: Credential, widget: string } }
-              - { name: heading, label: Story heading, widget: string }
-              - { name: story, label: Story, widget: text }
+              - { name: photoAlt, label: Headshot description, widget: string, required: false }
+              - { name: license, label: License, widget: string, required: false, hint: "Type, state and number as shown on the board's lookup, e.g. LPC, Texas #00000" }
+              - { name: licenseBoard, label: Licensing board, widget: select, required: false, options: ["Texas Behavioral Health Executive Council", "Texas Board of Nursing"] }
+              - { name: licenseLookupUrl, label: Direct license lookup link, widget: string, required: false, hint: "Optional. A direct link to this clinician's record; otherwise the board's search page is used." }
+              - { name: workingWithMe, label: What working with me feels like, widget: text, required: false, hint: "One or two sentences in the clinician's own words." }
+              - { name: specialties, label: Areas of focus, label_singular: Area, widget: list, required: false, field: { name: specialty, label: Area, widget: string } }
+              - { name: populations, label: Works with, label_singular: Group, widget: list, required: false, field: { name: population, label: Group, widget: string }, hint: "e.g. Children, Teens, Adults" }
+              - { name: languages, label: Languages, label_singular: Language, widget: list, required: false, field: { name: language, label: Language, widget: string } }
+              - { name: services, label: Services, widget: select, multiple: true, required: false, options: [{ label: "Adult Counseling", value: adult-counseling }, { label: "Child & Teen Counseling", value: child-teen-counseling }, { label: "Targeted Case Management", value: targeted-case-management }, { label: "Skills Development Training", value: skills-training }, { label: "Psychosocial Rehabilitation", value: psychosocial-rehabilitation }], hint: "Profiles appear on the matching service pages." }
 
   - name: settings
     label: Business Info

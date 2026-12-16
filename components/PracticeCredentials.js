@@ -6,7 +6,7 @@ export default function PracticeCredentials({ detailed = false }) {
         ["Organization NPI", site.npi],
         ["Registry status", "Active organization record"],
         ["Registered taxonomy", `${site.taxonomy} (${site.taxonomyCode})`],
-        ["Authorized official", site.authorizedOfficial],
+        ["Legal name", site.legalName],
       ]
     : [
         ["Organization NPI", site.npi],

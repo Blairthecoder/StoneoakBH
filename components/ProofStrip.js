@@ -1,15 +1,14 @@
 import Link from "next/link";
 import { therapyApproaches } from "@/lib/approaches";
-import { insurances, owners, site, logoDims } from "@/lib/site";
+import { insurances, site, logoDims } from "@/lib/site";
 
 // Verifiable facts only, from the practice intake form. Each tile shows the evidence
-// (the person, the logos, the methods) instead of describing it.
+// (the registry record, the logos, the methods) instead of describing it.
 // Add reviews here once the practice supplies real, consented testimonials.
 
 const plans = insurances.filter((i) => i.scope === "counseling" && i.logo);
 
 export default function ProofStrip({ title = "Why people choose StoneOak", compact = false }) {
-  const lead = owners[0];
   return (
     <section className="section proof-section" aria-labelledby="proof-title">
       <div className="shell">
@@ -20,10 +19,10 @@ export default function ProofStrip({ title = "Why people choose StoneOak", compa
         <div className="proof-bento">
           <article className="proof-tile proof-lead">
             <div>
-              <h3>Nurse practitioner-led</h3>
-              <p>Founded by {lead.name}, a psychiatric mental health nurse practitioner and registered nurse.</p>
+              <h3>A registered behavioral health practice</h3>
+              <p>{site.legalName} is an active organization in the CMS NPI Registry, with Texas-licensed clinicians whose licenses you can look up.</p>
             </div>
-            <p className="proof-links"><Link href="/about#owners">Meet our leadership</Link><a href={site.npiRegistryUrl} target="_blank" rel="noreferrer">Verify our NPI ({site.npi})</a></p>
+            <p className="proof-links"><Link href="/about#care-model">How care works</Link><a href={site.npiRegistryUrl} target="_blank" rel="noreferrer">Verify our NPI ({site.npi})</a></p>
           </article>
 
           <div className="proof-row">

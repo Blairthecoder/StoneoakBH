@@ -3,7 +3,6 @@ import { therapyApproaches } from "@/lib/approaches";
 import Image from "next/image";
 import Link from "next/link";
 import CTA from "@/components/CTA";
-import OwnerProfiles from "@/components/OwnerProfiles";
 import CarePath from "@/components/CarePath";
 import ProofStrip from "@/components/ProofStrip";
 import FactsStrip from "@/components/FactsStrip";
@@ -113,7 +112,6 @@ export default function Home() {
         </div>
       </div>
 
-      <OwnerProfiles compact embedded />
       </section>
 
       <section className="section faq-preview">
