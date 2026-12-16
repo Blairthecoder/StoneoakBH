@@ -19,10 +19,10 @@ export default function ProofStrip({ title = "Why people choose StoneOak", compa
         <div className="proof-bento">
           <article className="proof-tile proof-lead">
             <div>
-              <h3>A registered behavioral health practice</h3>
-              <p>{site.legalName} is an active organization in the CMS NPI Registry, with Texas-licensed clinicians whose licenses you can look up.</p>
+              <h3>Licensed clinicians. Verifiable credentials.</h3>
+              <p>Every StoneOak clinician is licensed in Texas, and you can look up each license yourself. {site.legalName} is also listed in the CMS NPI Registry.</p>
             </div>
-            <p className="proof-links"><Link href="/about#care-model">How care works</Link><a href={site.npiRegistryUrl} target="_blank" rel="noreferrer">Verify our NPI ({site.npi})</a></p>
+            <p className="proof-links"><Link href="/clinicians#verify-a-license">Look up a license</Link><a href={site.npiRegistryUrl} target="_blank" rel="noreferrer">Verify our NPI ({site.npi})</a></p>
           </article>
 
           <div className="proof-row">
