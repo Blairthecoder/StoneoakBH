@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { site, logoDims } from "@/lib/site";
+import IntakeCTA from "@/components/IntakeCTA";
+import { ctas, site, logoDims } from "@/lib/site";
 
 // "Find your care path": three short questions, one at a time, then a plain answer.
 // Facts come from the practice intake form only. Nothing here is saved or sent.
@@ -45,8 +46,8 @@ function resolve({ who, need, plan }) {
       program: "community",
       note: "Medicaid community service. Delivered at home, in the community, or by telehealth, as applicable.",
       fit,
-      steps: ["Ask about eligibility online or by phone. No health details needed to start.", "Our team explains the Medicaid eligibility and enrollment steps.", "When eligible, services are planned around your goals."],
-      cta: { href: "/community-services", label: "Ask about eligibility" },
+      steps: ["Apply on our secure community services form, or call us with questions first.", "Our team explains the Medicaid eligibility and enrollment steps.", "When eligible, services are planned around your goals."],
+      cta: { href: ctas.community.href, label: ctas.community.label },
     };
   }
   const service = youth ? ["Child & Teen Counseling", "child-teen-counseling", "My child or teen"] : ["Adult Counseling", "adult-counseling", "Myself"];
@@ -55,15 +56,19 @@ function resolve({ who, need, plan }) {
     : plan === "medicaid" ? { tone: "warn", text: "Counseling does not currently accept Medicaid. You may qualify for community services, or ask about additional payment options." }
     : plan === "other" ? { tone: "neutral", text: "Ask about additional payment options. We explain what is available before you schedule." }
     : { tone: "neutral", text: "Not sure? We can check your plan for you, free." };
-  const query = new URLSearchParams({ for: service[2], service: service[0], ...(plan ? { plan: PLAN_LABEL[plan] } : {}) }).toString();
+  // Pre-fill the counseling inquiry form (JotForm unique names: whoAre, howDo, whatIs11).
+  const prefill = new URLSearchParams({ whoAre: youth ? "Child or Adolescent" : "Myself" });
+  if (COUNSELING_PLANS.includes(plan)) { prefill.set("howDo", "Private or employer-sponsored insurance"); prefill.set("whatIs11", PLAN_LABEL[plan]); }
+  else if (plan === "medicaid") prefill.set("howDo", "Medicaid");
+  else if (plan) prefill.set("howDo", "Not Sure");
   return {
     path: `Online ${service[0]}`,
     service: service[1],
     program: "counseling",
     note: "Secure video for clients located anywhere in Texas. No wait list. Free consultation.",
     fit,
-    steps: ["Send a short request. It takes about a minute.", "We verify your insurance and match you with a clinician based on needs, availability, and expertise.", "Meet by secure video from home and set goals together."],
-    cta: { href: `/telehealth?${query}#request`, label: "Ask about counseling" },
+    steps: ["Request an appointment on our secure form. It takes about 3 minutes.", "We verify your insurance and match you with a clinician based on needs, availability, and expertise.", "Meet by secure video from home and set goals together."],
+    cta: { href: `${ctas.counseling.href}?${prefill}`, label: ctas.counseling.label },
   };
 }
 
@@ -188,7 +193,7 @@ export default function CarePath({ heading = "h2" }) {
             {result.fit && <p className={`cp-fit cp-fit-${result.fit.tone}`}>{result.fit.text}</p>}
             <ol className="cp-steps">{result.steps.map((s) => <li key={s}>{s}</li>)}</ol>
             <div className="cp-actions">
-              <Link className="button cp-cta" href={result.cta.href}>{result.cta.label}</Link>
+              <IntakeCTA program={result.program} className="button cp-cta" href={result.cta.href} />
               <a className="cp-call" href={site.phoneHref} data-track="click-to-call">Or call {site.phone}</a>
             </div>
             <p className="cp-more">

@@ -13,7 +13,7 @@ export const metadata = { title: "Online Counseling FAQs: Insurance & Cost", des
 export default function FAQPage() {
   return <>
     <Breadcrumbs items={[["FAQs", "/faq"]]} />
-    <PageHero eyebrow={pages.faq.eyebrow} title={pages.faq.title} intro={pages.faq.intro}  actions={[["Ask about counseling", "/telehealth#request"], ["Verify my insurance", "/insurance#verify"]]} phone />
+    <PageHero eyebrow={pages.faq.eyebrow} title={pages.faq.title} intro={pages.faq.intro}  actions={["counseling", ["Verify my insurance", "/insurance#verify"]]} phone />
     <section className="section"><div className="shell narrow"><FaqSearch items={faqs} /></div></section>
     <section className="section soft-section" id="myths"><div className="shell faq-grid"><div><p className="eyebrow">Myths vs. Facts</p><h2>Common Myths About Counseling</h2></div><FaqList items={myths.map(([m, f]) => [m, f])} /></div></section>
     <CTA />

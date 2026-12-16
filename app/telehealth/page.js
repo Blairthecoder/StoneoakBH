@@ -46,7 +46,7 @@ export default function TelehealthPage() {
   return (
     <>
       <Breadcrumbs items={[["Online Counseling", "/telehealth"]]} />
-      <PageHero eyebrow={pages.telehealth.eyebrow} title={pages.telehealth.title} intro={pages.telehealth.intro}  actions={[["Ask about counseling", "#request"], ["Verify my insurance", "/insurance#verify"]]} phone />
+      <PageHero eyebrow={pages.telehealth.eyebrow} title={pages.telehealth.title} intro={pages.telehealth.intro}  actions={["counseling", ["Verify my insurance", "/insurance#verify"]]} phone />
       <section className="section">
         <div className="shell">
           <div className="section-heading centered"><p className="eyebrow">How It Works</p><h2>Getting Started With Online Counseling</h2></div>

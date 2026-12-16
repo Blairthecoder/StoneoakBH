@@ -7,6 +7,7 @@ import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import { faqSchema } from "@/lib/schema";
 import { approachFaqs, therapyApproaches } from "@/lib/approaches";
+import IntakeCTA from "@/components/IntakeCTA";
 
 export const metadata = {
   title: { absolute: "Therapy Approaches: CBT, TI-CBT, DBT & ACT | StoneOak" },
@@ -18,7 +19,7 @@ export default function TherapyApproachesPage() {
   return (
     <>
       <Breadcrumbs items={[["Therapy Approaches", "/therapy-approaches"]]} />
-      <PageHero eyebrow={pages.therapyApproaches.eyebrow} title={pages.therapyApproaches.title} intro={pages.therapyApproaches.intro}  actions={[["Ask about counseling", "/telehealth#request"], ["Verify my insurance", "/insurance#verify"]]} phone />
+      <PageHero eyebrow={pages.therapyApproaches.eyebrow} title={pages.therapyApproaches.title} intro={pages.therapyApproaches.intro}  actions={["counseling", ["Verify my insurance", "/insurance#verify"]]} phone />
       <section className="section">
         <div className="shell">
           <div className="approach-list">
@@ -51,7 +52,7 @@ export default function TherapyApproachesPage() {
           <article>
             <p className="eyebrow small">Neurodiversity</p>
             <h2>Care That Fits How You Think</h2>
-            <p>Autistic, ADHD, and other neurodivergent clients and families are welcome. We focus on strengths, supports, and self-advocacy rather than changing who you are. <Link className="inline-link" href="/telehealth#request">Ask about counseling</Link></p>
+            <p>Autistic, ADHD, and other neurodivergent clients and families are welcome. We focus on strengths, supports, and self-advocacy rather than changing who you are. <IntakeCTA program="counseling" className="inline-link" /></p>
           </article>
         </div>
       </section>

@@ -27,7 +27,7 @@ export default function ServiceAreaPage() {
   return (
     <>
       <Breadcrumbs items={[["Service Area", "/service-area"]]} />
-      <PageHero eyebrow={pages.serviceArea.eyebrow} title={pages.serviceArea.title} intro={pages.serviceArea.intro}  actions={[["Ask about counseling", "/telehealth#request"], ["Ask about community services", "/start"]]} phone />
+      <PageHero eyebrow={pages.serviceArea.eyebrow} title={pages.serviceArea.title} intro={pages.serviceArea.intro}  actions={["counseling", "community"]} phone />
       <section className="section">
         <div className="shell values-grid">
           <article><p className="eyebrow small">Statewide</p><h2>Online Counseling Anywhere in Texas</h2><p>Children, teens, and adults located anywhere in Texas can meet a StoneOak clinician by secure video, from Houston to rural communities. <Link className="inline-link" href="/telehealth">How online counseling works</Link></p></article>

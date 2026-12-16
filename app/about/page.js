@@ -6,6 +6,7 @@ import FirstSession from "@/components/FirstSession";
 import LiteYouTube from "@/components/LiteYouTube";
 import ServiceClose from "@/components/ServiceClose";
 import { clinicians, faithStatement, insurances, licenseBoards, mission, orgStory, photos, site, values } from "@/lib/site";
+import IntakeCTA from "@/components/IntakeCTA";
 
 export const metadata = {
   title: "About Us: Mission, Values & Our Care Model",
@@ -49,7 +50,7 @@ export default function AboutPage() {
             <h1>{pages.about.title}</h1>
             <p className="lede">{pages.about.intro}</p>
             <div className="sv-hero-actions">
-              <Link className="button" href="/telehealth#request">Ask about counseling</Link>
+              <IntakeCTA program="counseling" className="button" />
               <a className="button button-outline" href="#care-model">How we work</a>
             </div>
             <a className="sv-hero-call" href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a>

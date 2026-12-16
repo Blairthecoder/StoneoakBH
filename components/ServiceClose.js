@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
+import IntakeCTA, { CtaNote } from "@/components/IntakeCTA";
 
 // Closing block for the services pages. One clear action, the phone number at full size,
 // and the facts a visitor can check (licensed clinicians, NPI) instead of a generic CTA band.
-export default function ServiceClose({ community = false, primary, email = false }) {
-  const [label, href] = primary || (community ? ["Ask about eligibility", "/start"] : ["Ask about counseling", "/telehealth#request"]);
+export default function ServiceClose({ community = false, email = false }) {
+  const program = community ? "community" : "counseling";
   return (
     <section className="sv-close" aria-labelledby="sv-close-title">
       <div className="shell sv-close-grid">
@@ -14,11 +15,12 @@ export default function ServiceClose({ community = false, primary, email = false
             ? "Community services have a separate eligibility process. Our team explains each step and current availability."
             : "No wait list for online counseling. Ask about a free consultation and we will verify your benefits before you start."}</p>
           <div className="sv-close-actions">
-            <Link className="button button-light" href={href}>{label}</Link>
+            <IntakeCTA program={program} className="button button-light" />
             <a className="sv-close-phone" href={site.phoneHref} data-track="click-to-call"><span>Or call</span> {site.phone}</a>
           </div>
+          <CtaNote program={program} className="light" />
           <p className="sv-close-hours">{site.hours}.{email && <> Email <a href={`mailto:${site.email}`}>{site.email}</a>.</>}{community
-            ? <> Looking for counseling instead? <Link href="/telehealth#request">Ask about counseling</Link></>
+            ? <> Looking for counseling instead? <IntakeCTA className="">Request an appointment</IntakeCTA></>
             : <> Referring a client? <Link href="/refer-a-client">Refer someone</Link></>}</p>
         </div>
         <ul className="sv-close-facts">

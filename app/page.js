@@ -12,6 +12,7 @@ import { BenefitsRow } from "@/components/OnlineBenefits";
 import ApproachExplorer from "@/components/ApproachExplorer";
 import FaqList from "@/components/FaqList";
 import { faqs, faithStatement, photos, programs, services, site } from "@/lib/site";
+import IntakeCTA, { CtaNote } from "@/components/IntakeCTA";
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -32,9 +33,10 @@ export default function Home() {
             <h1>{pages.home.title}</h1>
             <p className="lede">{pages.home.intro}</p>
             <div className="button-row">
-              <Link className="button button-square" href="/telehealth#request">Ask about counseling</Link>
+              <IntakeCTA program="counseling" className="button button-square" />
               <Link className="button button-square button-ghost-light" href="#care-path">Find your care path</Link>
             </div>
+            <CtaNote />
             <p className="hero-tool-link">Prefer to talk? <a href={site.phoneHref} data-track="click-to-call">Call {site.phone}</a></p>
           </div>
         </div>
