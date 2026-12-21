@@ -11,7 +11,7 @@ import { site } from "@/lib/site";
 const sans = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
 const serif = Marcellus({ subsets: ["latin"], weight: "400", variable: "--font-serif", display: "swap" });
 
-const GTM_ID = "GTM-PPDR59R2";
+const GTM_ID = "GTM-W86MQWZ4";
 const enableGtm = process.env.NEXT_PUBLIC_DEPLOY_CONTEXT !== "preview";
 
 const defaultTitle = "Online Counseling in Houston & Across Texas | StoneOak";
